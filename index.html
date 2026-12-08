@@ -848,6 +848,14 @@ html.xm .side{padding-top:60px}
   .lang .icon-btn{padding:0 9px;gap:5px}
   .icon-btn{width:40px;height:40px}
 }
+
+.art.img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.more .vids{display:grid;gap:8px;margin-top:10px}
+.more .vids video{width:100%;max-height:360px;border-radius:12px;background:#000}
+.thumb video{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.contact .dev{color:var(--ink);font-weight:700}.contact .dev b{color:var(--muted);font-weight:600}
+.contact .dev{display:block}
+.contact span:not(.dev)+.dev{margin-top:6px}
 </style>
 
 
@@ -993,12 +1001,6 @@ html.xm .side{padding-top:60px}
           </svg>
           <div class="hero-slides" id="heroSlides" role="group" aria-label="Maktab rasmlari" hidden></div>
         </div>
-        <div class="quick">
-          <button type="button" class="qc" data-go="bellashuvlar"><span class="tile o" data-ic="trophy"></span>Bilim kuchdir</button>
-          <button type="button" class="qc" data-go="yangiliklar"><span class="tile b" data-ic="users"></span>Bir jamoa<br>— bir maqsad</button>
-          <button type="button" class="qc" data-go="reyting"><span class="tile g" data-ic="chart"></span>Natija sening qo'lingda</button>
-          <button type="button" class="qc" data-go="profil"><span class="tile o" data-ic="star"></span>Sen qila olasan</button>
-        </div>
         <button type="button" class="askbar" data-go="savollar">
           <span class="tile b" data-ic="help"></span>
           <span class="grow">Savollaringiz bormi?<small>Maktab haqida tez-tez beriladigan savollarga javob toping.</small></span>
@@ -1113,7 +1115,6 @@ html.xm .side{padding-top:60px}
           </div>
           <div class="tbl-foot">
             <button type="button" class="link" id="rankMore"><span>To'liq reytingni ko'rish</span><span data-ic="arrow"></span></button>
-            <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="76" width="72" height="16" rx="4" fill="#2a63e6"/><path d="M48 80l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" fill="#fff"/><path d="M30 12h36v22a18 18 0 0 1-36 0z" fill="#f5b301"/><path d="M30 18h-10v6a12 12 0 0 0 10 12M66 18h10v6a12 12 0 0 1-10 12" fill="none" stroke="#f5b301" stroke-width="5" stroke-linecap="round"/><rect x="44" y="52" width="8" height="14" fill="#e3a100"/><rect x="34" y="64" width="28" height="12" rx="3" fill="#e3a100"/></svg>
           </div>
         </div>
       </section>
@@ -1134,9 +1135,10 @@ html.xm .side{padding-top:60px}
           <button type="button" class="btn small" id="helpBtn" aria-expanded="false" aria-controls="contactBox"><span>Bog'lanish</span><span data-ic="arrow"></span></button>
         </div>
         <div class="card contact" id="contactBox" hidden>
-          <b>Kelajak Lideri</b>
           <span>Telegram: <a href="https://t.me/myschool_N33" target="_blank" rel="noopener">@myschool_N33</a></span>
           <span>Instagram: <a href="https://instagram.com/myschool_33" target="_blank" rel="noopener">myschool_33</a></span>
+          <span class="dev"><b>Idea developer:</b> Mag'jan Manatov</span>
+          <span class="dev"><b>Coder:</b> Azamat Daribayev</span>
         </div>
       </section>
 
@@ -1182,6 +1184,7 @@ html.xm .side{padding-top:60px}
           <label>To'liq matn<textarea class="field" id="aMore" rows="7" placeholder="Batafsil yozing..."></textarea></label>
           <label>Havola (masalan, Telegram kanal)<input class="field" id="aLink" type="text" inputmode="url" maxlength="300" autocomplete="off" placeholder="https://t.me/..."></label>
           <label>Rasmlar (6 tagacha)<input type="file" id="aImgs" accept="image/*" multiple></label>
+          <label id="aVidRow" hidden>Videolar (2 tagacha, har biri 6 MB gacha)<input type="file" id="aVid" accept="video/*" multiple></label>
           <p class="hint">Birinchi rasm muqova bo'ladi. Rasmlar avtomatik kichraytiriladi.</p>
           <div class="thumbs" id="aThumbs"></div>
           <div class="adm-btns">
@@ -2251,11 +2254,13 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
 
   /* ---------- Toggle helpers ---------- */
   function moreBtn(id){return '<button type="button" class="link" data-toggle="more-'+id+'" aria-expanded="false" aria-controls="more-'+id+'"><span>'+tr('Batafsil')+'</span>'+ic('arrow')+'</button>'}
-  function moreBox(id,t,imgs,link){
+  function moreBox(id,t,imgs,link,vids){
     var lk=link?'<br><a class="lnk-btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+ic('arrow')+'<span>'+tr('Havolani ochish')+'</span></a>':'';
-    return '<div class="more" id="more-'+id+'" hidden>'+t+lk+'</div>';
+    var vh=(vids&&vids.length)?'<div class="vids">'+vids.map(function(u){return '<video src="'+u+'" controls playsinline preload="metadata"></video>';}).join('')+'</div>':'';
+    return '<div class="more" id="more-'+id+'" hidden>'+t+vh+lk+'</div>';
   }
   function thumb(n){
+    if((!n.imgs||!n.imgs.length)&&n.vids&&n.vids.length) return '<div class="art img"><video src="'+n.vids[0]+'" controls playsinline preload="metadata"></video></div>';
     if(!n.imgs||!n.imgs.length) return art(n.theme,n.icon);
     if(n.imgs.length<2) return '<div class="art img"><img src="'+n.imgs[0]+'" alt=""></div>';
     return '<div class="art img gal" data-gal="0">'+n.imgs.map(function(u,i){return '<img src="'+u+'" alt=""'+(i?' class="" loading="lazy"':' class="on"')+'>'}).join('')+
@@ -2271,13 +2276,13 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   /* ---------- News ---------- */
   function feat(n){
     return '<article class="card feat"><div class="feat-art">'+thumb(n)+'<span class="badge">'+ic('bolt')+locDate(n.date)+'</span></div>'+
-      '<div class="feat-body"><h2>'+n.title+'</h2><p>'+n.text+'</p>'+moreBtn(n.id)+moreBox(n.id,n.more,n.imgs,n.link)+'</div></article>';
+      '<div class="feat-body"><h2>'+n.title+'</h2><p>'+n.text+'</p>'+moreBtn(n.id)+moreBox(n.id,n.more,n.imgs,n.link,n.vids)+'</div></article>';
   }
   function mini(n){
-    return '<article class="card mini">'+thumb(n)+'<div><span class="date">'+locDate(n.date)+'</span><h3>'+n.title+'</h3>'+moreBtn(n.id)+'</div>'+moreBox(n.id,n.more,n.imgs,n.link)+'</article>';
+    return '<article class="card mini">'+thumb(n)+'<div><span class="date">'+locDate(n.date)+'</span><h3>'+n.title+'</h3>'+moreBtn(n.id)+'</div>'+moreBox(n.id,n.more,n.imgs,n.link,n.vids)+'</article>';
   }
   function row(n){
-    return '<article class="card row">'+thumb(n)+'<div style="min-width:0"><span class="date">'+locDate(n.date)+'</span><h3>'+n.title+'</h3><p>'+n.text+'</p></div><div class="act">'+moreBtn(n.id)+'</div>'+moreBox(n.id,n.more,n.imgs,n.link)+'</article>';
+    return '<article class="card row">'+thumb(n)+'<div style="min-width:0"><span class="date">'+locDate(n.date)+'</span><h3>'+n.title+'</h3><p>'+n.text+'</p></div><div class="act">'+moreBtn(n.id)+'</div>'+moreBox(n.id,n.more,n.imgs,n.link,n.vids)+'</article>';
   }
   function renderNews(){
     var q=$('#newsQ').value.trim().toLowerCase(), box=$('#newsBox');
@@ -2506,6 +2511,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   window.__msPubAvatar=pubAvatar;
 
 /* ---------- Theme toggle + profile photo viewer ---------- */
+  D["Idea developer:"]={ru:'Идея и разработка:',en:'Idea developer:',kk:'Идея авторы:'}; D["Coder:"]={ru:'Программист:',en:'Coder:',kk:'Бағдарламашы:'};
   D["Barcha maktablar"]={ru:'Все школы',en:'All schools',kk:'Барлық мектептер'};
   ICONS.sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
   ICONS.moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
@@ -2634,7 +2640,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
       var cat=String(x.cat||''); cat=cats?(cats.indexOf(cat)>-1?cat:cats[0]):'';
       var mo=String(x.month||''); mo=CFG[type].month?(MONTHS.indexOf(mo)>-1?mo:MONTHS[new Date().getMonth()]):'';
       return {id:x.id,ts:+x.ts||0,school:String(x.school||SCH0).slice(0,40),date:String(x.date||''),cat:cat,month:mo,title:String(x.title),text:String(x.text||''),more:String(x.more||''),
-        link:cleanLink(x.link),imgs:(Array.isArray(x.imgs)?x.imgs:[]).filter(function(u){return typeof u==='string'&&u.indexOf('data:image/')===0}).slice(0,6)};
+        vids:(Array.isArray(x.vids)?x.vids:[]).filter(function(u){return typeof u==='string'&&u.indexOf('data:video/')===0}).slice(0,2),link:cleanLink(x.link),imgs:(Array.isArray(x.imgs)?x.imgs:[]).filter(function(u){return typeof u==='string'&&u.indexOf('data:image/')===0}).slice(0,6)};
     });
   }
   function cleanLink(u){ u=String(u||'').trim(); if(!u) return ''; if(!/^[a-z][a-z0-9+.-]*:/i.test(u)&&/^[^\s\/]+\.[^\s]+$/.test(u)) u='https://'+u; return /^(https?:\/\/|tg:\/\/|mailto:|tel:)[^\s]+$/i.test(u)?u.slice(0,300):''; }
@@ -2707,7 +2713,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   function visibleItem(p){ if(isAdmin){ if(!restricted()) return true; var s0=p.school||SCH0; return s0==='*'||mineSch(s0); } var sc=p.school||SCH0; if(sc==='*') return true; var k=mySchKey(); return !!k&&schKey(sc)===k; }
   function rebuildAll(){
     NEWS=store.news.filter(visibleItem).sort(byNew).map(function(p){
-      return {id:'p'+p.id,theme:'school',icon:'news',date:p.date,title:esc(p.title),text:esc(p.text),more:br(p.more),imgs:p.imgs,link:p.link};
+      return {id:'p'+p.id,theme:'school',icon:'news',date:p.date,title:esc(p.title),text:esc(p.text),more:br(p.more),imgs:p.imgs,vids:p.vids,link:p.link};
     }).concat(BASE_NEWS);
     EVENTS=store.events.filter(visibleItem).sort(byNew).map(function(p){
       var c=EVCAT[p.cat]||EVCAT.Sport;
@@ -2738,10 +2744,12 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   if(!hasLocal&&!(window.MYSCHOOL_AUTH&&window.MYSCHOOL_AUTH.dbUrl)) loadNewsJson();
 
   $('#aMonth').innerHTML=MONTHS.map(function(m){return '<option value="'+m+'">'+m.charAt(0).toUpperCase()+m.slice(1)+'</option>'}).join('');
-  var draft={editId:null,imgs:[]};
+  var draft={editId:null,imgs:[],vids:[]};
   function renderThumbs(){
     $('#aThumbs').innerHTML=draft.imgs.map(function(u,i){
       return '<div class="thumb"><img src="'+u+'" alt=""><button type="button" data-rm="'+i+'" aria-label="Rasmni olib tashlash">×</button></div>';
+    }).join('')+draft.vids.map(function(u,i){
+      return '<div class="thumb"><video src="'+u+'" muted preload="metadata"></video><button type="button" data-rmv="'+i+'" aria-label="Videoni olib tashlash">×</button></div>';
     }).join('');
   }
   function renderAdmin(){
@@ -2775,7 +2783,8 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     else if(dl){ var i=+dl.getAttribute('data-scdel'); if(!confirm("Bu maktabni ro'yxatdan olib tashlaysizmi? Foydalanuvchilarning avvalgi ma'lumoti o'zgarmaydi.")) return; schoolsChange(function(a){ a.splice(i,1); return a; }); }
   });
   function resetDraft(){
-    draft={editId:null,imgs:[]};
+    draft={editId:null,imgs:[],vids:[]};
+    $('#aVid').value='';
     ['#aTitle','#aText','#aMore','#aDate','#aLink'].forEach(function(k){ $(k).value=''; });
     $('#aImgs').value=''; $('#aSave').textContent='Joylash'; $('#aCancel').hidden=true; renderThumbs();
   }
@@ -2820,7 +2829,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     var c=CFG[cur];
     $('#aTitle').placeholder=c.ph;
     fillASchool();
-    $('#aCatRow').hidden=!c.cats; $('#aMonthRow').hidden=!c.month; $('#aDateRow').hidden=!c.date;
+    $('#aVidRow').hidden=cur!=='news'; $('#aCatRow').hidden=!c.cats; $('#aMonthRow').hidden=!c.month; $('#aDateRow').hidden=!c.date;
     if(c.cats) $('#aCat').innerHTML=c.cats.map(function(x){return '<option value="'+x+'">'+x+'</option>'}).join('');
     if(c.date){ $('#aDateLbl').textContent=c.dateLbl; $('#aDate').placeholder=c.datePh; }
     $('#aListTitle').textContent=c.list;
@@ -2856,8 +2865,17 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     this.value='';
   });
   $('#aThumbs').addEventListener('click',function(e){
+    var v=e.target.closest('[data-rmv]'); if(v){ draft.vids.splice(+v.getAttribute('data-rmv'),1); renderThumbs(); return; }
     var b=e.target.closest('[data-rm]'); if(!b) return;
     draft.imgs.splice(+b.getAttribute('data-rm'),1); renderThumbs();
+  });
+  $('#aVid').addEventListener('change',function(){
+    var files=Array.prototype.slice.call(this.files).filter(function(f){ return /^video\//.test(f.type); }), room=2-draft.vids.length; this.value='';
+    if(!files.length) return; if(room<=0){ toast("Eng ko'pi bilan 2 ta video"); return; }
+    files=files.slice(0,room);
+    if(files.some(function(f){ return f.size>6*1024*1024; })){ toast("Video juda katta (6 MB gacha)"); return; }
+    Promise.all(files.map(function(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(r.result); }; r.onerror=rej; r.readAsDataURL(f); }); }))
+      .then(function(a){ draft.vids=draft.vids.concat(a); renderThumbs(); }).catch(function(){ toast("Videoni o'qib bo'lmadi"); });
   });
   $('#aSave').addEventListener('click',function(){
     var c=CFG[cur], title=$('#aTitle').value.trim(), more=$('#aMore').value.trim(), text=$('#aText').value.trim(), date=$('#aDate').value.trim();
@@ -2868,10 +2886,10 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     var cat=c.cats?$('#aCat').value:'', month=c.month?$('#aMonth').value:'', school=restricted()?admSch():($('#aSchool').value||SCH0);
     var prev=JSON.stringify(store), editing=draft.editId, arr=store[cur];
     if(editing){
-      arr.forEach(function(p){ if(p.id===editing){ p.school=school; p.title=title; p.text=text; p.more=more; p.imgs=draft.imgs.slice(); p.link=link; p.cat=cat; p.month=month; if(c.date) p.date=date; } });
+      arr.forEach(function(p){ if(p.id===editing){ p.school=school; p.title=title; p.text=text; p.more=more; p.imgs=draft.imgs.slice(); p.vids=cur==='news'?draft.vids.slice():[]; p.link=link; p.cat=cat; p.month=month; if(c.date) p.date=date; } });
     }else{
       var now=new Date();
-      arr.unshift({id:now.getTime().toString(36),ts:now.getTime(),school:school,date:c.date?date:fmtDate(now),cat:cat,month:month,title:title,text:text,more:more,imgs:draft.imgs.slice(),link:link});
+      arr.unshift({id:now.getTime().toString(36),ts:now.getTime(),school:school,date:c.date?date:fmtDate(now),cat:cat,month:month,title:title,text:text,more:more,imgs:draft.imgs.slice(),vids:cur==='news'?draft.vids.slice():[],link:link});
     }
     if(!savePosts()){ store=JSON.parse(prev); toast("Xotira to'ldi. Rasmlarni kamaytiring."); return; }
     rebuildAll(); resetDraft();
@@ -2882,7 +2900,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     var ed=e.target.closest('[data-aedit]'), dl=e.target.closest('[data-adel]');
     if(ed){
       var p=store[cur].filter(function(x){return x.id===ed.getAttribute('data-aedit')})[0]; if(!p) return;
-      draft={editId:p.id,imgs:p.imgs.slice()};
+      draft={editId:p.id,imgs:p.imgs.slice(),vids:(p.vids||[]).slice()};
       $('#aSchool').value=p.school||SCH0; $('#aTitle').value=p.title; $('#aLink').value=p.link||''; $('#aText').value=p.text; $('#aMore').value=p.more; $('#aDate').value=CFG[cur].date?p.date:'';
       if(CFG[cur].cats) $('#aCat').value=p.cat;
       if(CFG[cur].month) $('#aMonth').value=p.month;
@@ -2913,7 +2931,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   function normArr(v){ if(Array.isArray(v)) return v; if(v&&typeof v==='object') return Object.keys(v).sort(function(a,b){return a-b}).map(function(k){return v[k]}); return []; }
   function fromRemote(d){
     var o={news:normArr(d.news),events:normArr(d.events),inits:normArr(d.inits),classes:d.classes?normArr(d.classes):null,heroes:normArr(d.heroes),students:normArr(d.students),pts:normArr(d.pts),faq:d.faq?normArr(d.faq):null,heroText:(d.heroText&&typeof d.heroText==='object')?d.heroText:{},schools:d.schools?normArr(d.schools):[]};
-    ['news','events','inits'].forEach(function(k){ o[k].forEach(function(x){ if(x&&typeof x==='object'&&x.imgs) x.imgs=normArr(x.imgs); }); });
+    ['news','events','inits'].forEach(function(k){ o[k].forEach(function(x){ if(x&&typeof x==='object'){ if(x.imgs) x.imgs=normArr(x.imgs); if(x.vids) x.vids=normArr(x.vids); } }); });
     return o;
   }
   var remoteOk=!FB.url, pubBusy=false, pubDirty=false, lastUpd=0;
