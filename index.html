@@ -10,7 +10,7 @@ content="MySchool — maktab musobaqalarida ro‘yxatdan o‘tish, natijalarni k
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<script>try{var __t=localStorage.getItem('myschool-theme');if(__t)document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
+<script>document.documentElement.classList.add('xm');try{var __t=localStorage.getItem('myschool-theme');if(__t)document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
 <style>
 /* Layout: navy sidebar + content column on computers (880px and up); top bar + bottom tab bar on phones. */
 :root{
@@ -705,13 +705,11 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
 
 /* Floating "Savollar" button (phones) */
 .fab{display:none;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;width:56px;height:56px;border:0;border-radius:50%;background:var(--blue);color:#fff;place-items:center;padding:0;box-shadow:0 8px 22px rgba(42,99,230,.4)}
-.fab .ic{width:26px;height:30px;stroke-width:2.6}
+.fab .ic{width:28px;height:28px;stroke-width:2.2}
 .fab:active{transform:scale(.94)}
 :root[data-theme="dark"] .fab{background:#3b6fe0;color:#fff}
-@media (max-width:879px){
-  .fab{display:grid}
-  body[data-v="savollar"] .fab,body[data-v="admin"] .fab,body[data-v="arizalar"] .fab{display:none}
-}
+body[data-v="tashabbuslar"] .fab{display:grid}
+@media (min-width:880px){.fab{bottom:28px}}
 .fab{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
 .fab.drag{transform:scale(1.18);box-shadow:0 14px 34px rgba(42,99,230,.55);transition:none}
 .fab{z-index:26}
@@ -734,6 +732,67 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
 .udots .dots{width:34px;height:34px}
 .udots .dots svg{width:18px;height:18px;fill:currentColor;stroke:none}
 .udots .umenu{min-width:200px;z-index:35}
+
+/* ===== Initiatives: icon filter pills ===== */
+.tabs-f.ico{flex-wrap:nowrap;gap:10px}
+.tabs-f.ico button{flex:1 1 0;min-width:0;height:54px;padding:0;display:grid;place-items:center;border-color:var(--line);box-shadow:var(--shadow);color:var(--ink)}
+.tabs-f.ico button .ic{width:26px;height:26px}
+.tabs-f.ico button[aria-pressed="true"]{color:#fff;background:var(--blue);border-color:var(--blue)}
+
+/* ===== My idea page ===== */
+.top .back{border:0;background:none;box-shadow:none;width:38px;height:38px;flex:none}
+.top .back .ic{width:24px;height:24px}
+.idea-wrap{max-width:760px}
+.idea-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 18px 22px 24px;margin:4px 0 20px;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,var(--blue-soft),var(--hero-b))}
+.idea-hero h1{font-size:clamp(26px,6.5vw,36px);font-weight:800;letter-spacing:-.02em}
+.idea-hero p{margin-top:6px;color:var(--muted);font-weight:600;font-size:14px;max-width:34ch}
+.idea-art{width:clamp(84px,24vw,130px);height:auto;flex:none}
+.idea-lbl{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:800;font-size:15px}
+.idea-lbl .tile{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);flex:none}
+.idea-lbl .tile .ic{width:18px;height:18px}
+.idea-lbl i{color:var(--red);font-style:normal}
+.idea-cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.idea-cats button{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+.idea-cats button .ic{width:20px;height:20px}
+.idea-cats button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.idea-card{padding:20px}
+.idea-card .field{padding-right:16px}
+.idea-card textarea.field{min-height:112px}
+.idea-cnt{margin:4px 0 16px;text-align:right;color:var(--muted);font-weight:700;font-size:13px}
+.idea-drop{display:grid;justify-items:center;gap:4px;padding:22px 14px;border:1.5px dashed var(--blue);border-radius:16px;background:var(--surface-2);color:var(--blue);font-weight:700;text-align:center;cursor:pointer}
+.idea-drop.over{background:var(--blue-soft)}
+.idea-drop .ic{width:40px;height:40px;stroke-width:1.6}
+.idea-drop small{color:var(--muted);font-weight:600;font-size:13px}
+.idea-card .thumbs{margin-top:12px}
+.btn.idea-send{width:100%;margin-top:18px;padding:16px;font-size:17px;background:var(--blue);box-shadow:0 10px 24px rgba(42,99,230,.32)}
+.btn.idea-send[disabled]{opacity:.6;cursor:wait}
+.idea-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--muted);font-weight:600;font-size:13.5px;text-align:center}
+.idea-note .ic{width:18px;height:18px}
+.idea-adm{padding:16px 18px;display:grid;gap:6px;max-width:760px}
+.idea-adm h3{font-size:17px;font-weight:800}
+.idea-adm p{font-size:14px}
+.idea-adm .idea-by{color:var(--muted);font-weight:700;font-size:13px}
+.idea-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* ===== New Year look (remove the "xm" class on <html> to switch it off) ===== */
+html.xm{--xm-branch:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2044%22%3E%3Cpath%20d%3D%22M0%205Q40%208%2098%2020%22%20fill%3D%22none%22%20stroke%3D%22%236b4a2b%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%225.2%22%20x2%3D%221.4%22%20y2%3D%2216.4%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%225.2%22%20x2%3D%224.4%22%20y2%3D%2215.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%225.2%22%20x2%3D%225%22%20y2%3D%221.2%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%226%22%20y1%3D%225.5%22%20x2%3D%226.3%22%20y2%3D%2218.5%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%226%22%20y1%3D%225.5%22%20x2%3D%222.0%22%20y2%3D%2219.6%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%226%22%20y1%3D%225.5%22%20x2%3D%228%22%20y2%3D%221.5%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%229%22%20y1%3D%225.9%22%20x2%3D%224.8%22%20y2%3D%2219.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%229%22%20y1%3D%225.9%22%20x2%3D%225.1%22%20y2%3D%2216.6%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%229%22%20y1%3D%225.9%22%20x2%3D%2211%22%20y2%3D%221.9%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%226.2%22%20x2%3D%2211.3%22%20y2%3D%2222.8%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%226.2%22%20x2%3D%228.6%22%20y2%3D%2218.0%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%226.2%22%20x2%3D%2214%22%20y2%3D%222.2%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2215%22%20y1%3D%226.6%22%20x2%3D%2216.1%22%20y2%3D%2224.2%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2215%22%20y1%3D%226.6%22%20x2%3D%2215.7%22%20y2%3D%2219.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2215%22%20y1%3D%226.6%22%20x2%3D%2217%22%20y2%3D%222.6%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2218%22%20y1%3D%227.0%22%20x2%3D%2222.3%22%20y2%3D%2217.3%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2218%22%20y1%3D%227.0%22%20x2%3D%2221.2%22%20y2%3D%2219.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2218%22%20y1%3D%227.0%22%20x2%3D%2220%22%20y2%3D%223.0%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2221%22%20y1%3D%227.4%22%20x2%3D%2217.8%22%20y2%3D%2218.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2221%22%20y1%3D%227.4%22%20x2%3D%2219.3%22%20y2%3D%2223.9%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2221%22%20y1%3D%227.4%22%20x2%3D%2223%22%20y2%3D%223.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2224%22%20y1%3D%227.8%22%20x2%3D%2221.1%22%20y2%3D%2222.4%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2224%22%20y1%3D%227.8%22%20x2%3D%2225.3%22%20y2%3D%2220.8%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2224%22%20y1%3D%227.8%22%20x2%3D%2226%22%20y2%3D%223.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2227%22%20y1%3D%228.2%22%20x2%3D%2227.4%22%20y2%3D%2218.7%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2227%22%20y1%3D%228.2%22%20x2%3D%2223.0%22%20y2%3D%2219.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2227%22%20y1%3D%228.2%22%20x2%3D%2229%22%20y2%3D%224.2%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2230%22%20y1%3D%228.6%22%20x2%3D%2231.6%22%20y2%3D%2222.0%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2230%22%20y1%3D%228.6%22%20x2%3D%2228.3%22%20y2%3D%2223.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2230%22%20y1%3D%228.6%22%20x2%3D%2232%22%20y2%3D%224.6%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2233%22%20y1%3D%229.1%22%20x2%3D%2232.6%22%20y2%3D%2221.5%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2233%22%20y1%3D%229.1%22%20x2%3D%2235.6%22%20y2%3D%2224.7%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2233%22%20y1%3D%229.1%22%20x2%3D%2235%22%20y2%3D%225.1%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2236%22%20y1%3D%229.5%22%20x2%3D%2233.7%22%20y2%3D%2224.1%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2236%22%20y1%3D%229.5%22%20x2%3D%2236.2%22%20y2%3D%2226.5%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2236%22%20y1%3D%229.5%22%20x2%3D%2238%22%20y2%3D%225.5%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2239%22%20y1%3D%2210.0%22%20x2%3D%2241.1%22%20y2%3D%2222.3%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2239%22%20y1%3D%2210.0%22%20x2%3D%2243.3%22%20y2%3D%2220.9%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2239%22%20y1%3D%2210.0%22%20x2%3D%2241%22%20y2%3D%226.0%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2242%22%20y1%3D%2210.4%22%20x2%3D%2241.3%22%20y2%3D%2226.5%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2242%22%20y1%3D%2210.4%22%20x2%3D%2238.9%22%20y2%3D%2224.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2242%22%20y1%3D%2210.4%22%20x2%3D%2244%22%20y2%3D%226.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%2210.9%22%20x2%3D%2240.9%22%20y2%3D%2226.2%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%2210.9%22%20x2%3D%2247.4%22%20y2%3D%2225.5%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%2210.9%22%20x2%3D%2247%22%20y2%3D%226.9%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2248%22%20y1%3D%2211.4%22%20x2%3D%2251.4%22%20y2%3D%2223.9%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2248%22%20y1%3D%2211.4%22%20x2%3D%2249.8%22%20y2%3D%2226.1%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2248%22%20y1%3D%2211.4%22%20x2%3D%2250%22%20y2%3D%227.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2251%22%20y1%3D%2211.9%22%20x2%3D%2251.7%22%20y2%3D%2225.5%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2251%22%20y1%3D%2211.9%22%20x2%3D%2254.1%22%20y2%3D%2229.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2251%22%20y1%3D%2211.9%22%20x2%3D%2253%22%20y2%3D%227.9%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2254%22%20y1%3D%2212.3%22%20x2%3D%2253.8%22%20y2%3D%2227.6%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2254%22%20y1%3D%2212.3%22%20x2%3D%2250.0%22%20y2%3D%2227.9%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2254%22%20y1%3D%2212.3%22%20x2%3D%2256%22%20y2%3D%228.3%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2257%22%20y1%3D%2212.8%22%20x2%3D%2258.3%22%20y2%3D%2230.8%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2257%22%20y1%3D%2212.8%22%20x2%3D%2259.9%22%20y2%3D%2225.1%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2257%22%20y1%3D%2212.8%22%20x2%3D%2259%22%20y2%3D%228.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2213.3%22%20x2%3D%2259.0%22%20y2%3D%2228.7%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2213.3%22%20x2%3D%2255.7%22%20y2%3D%2227.0%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2213.3%22%20x2%3D%2262%22%20y2%3D%229.3%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2263%22%20y1%3D%2213.8%22%20x2%3D%2260.0%22%20y2%3D%2224.8%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2263%22%20y1%3D%2213.8%22%20x2%3D%2259.0%22%20y2%3D%2230.0%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2263%22%20y1%3D%2213.8%22%20x2%3D%2265%22%20y2%3D%229.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2266%22%20y1%3D%2214.3%22%20x2%3D%2262.7%22%20y2%3D%2226.3%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2266%22%20y1%3D%2214.3%22%20x2%3D%2265.0%22%20y2%3D%2231.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2266%22%20y1%3D%2214.3%22%20x2%3D%2268%22%20y2%3D%2210.3%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2269%22%20y1%3D%2214.8%22%20x2%3D%2265.2%22%20y2%3D%2228.4%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2269%22%20y1%3D%2214.8%22%20x2%3D%2269.4%22%20y2%3D%2231.9%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2269%22%20y1%3D%2214.8%22%20x2%3D%2271%22%20y2%3D%2210.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2272%22%20y1%3D%2215.4%22%20x2%3D%2274.9%22%20y2%3D%2232.3%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2272%22%20y1%3D%2215.4%22%20x2%3D%2270.0%22%20y2%3D%2228.7%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2272%22%20y1%3D%2215.4%22%20x2%3D%2274%22%20y2%3D%2211.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2275%22%20y1%3D%2215.9%22%20x2%3D%2273.7%22%20y2%3D%2233.0%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2275%22%20y1%3D%2215.9%22%20x2%3D%2279.1%22%20y2%3D%2227.1%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2275%22%20y1%3D%2215.9%22%20x2%3D%2277%22%20y2%3D%2211.9%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2278%22%20y1%3D%2216.4%22%20x2%3D%2275.1%22%20y2%3D%2228.3%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2278%22%20y1%3D%2216.4%22%20x2%3D%2275.6%22%20y2%3D%2230.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2278%22%20y1%3D%2216.4%22%20x2%3D%2280%22%20y2%3D%2212.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2281%22%20y1%3D%2216.9%22%20x2%3D%2281.8%22%20y2%3D%2229.0%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2281%22%20y1%3D%2216.9%22%20x2%3D%2276.5%22%20y2%3D%2230.3%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2281%22%20y1%3D%2216.9%22%20x2%3D%2283%22%20y2%3D%2212.9%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%2217.5%22%20x2%3D%2282.8%22%20y2%3D%2232.0%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%2217.5%22%20x2%3D%2288.1%22%20y2%3D%2233.0%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%2217.5%22%20x2%3D%2286%22%20y2%3D%2213.5%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2287%22%20y1%3D%2218.0%22%20x2%3D%2287.1%22%20y2%3D%2232.9%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2287%22%20y1%3D%2218.0%22%20x2%3D%2288.6%22%20y2%3D%2228.4%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2287%22%20y1%3D%2218.0%22%20x2%3D%2289%22%20y2%3D%2214.0%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2290%22%20y1%3D%2218.5%22%20x2%3D%2293.6%22%20y2%3D%2234.8%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2290%22%20y1%3D%2218.5%22%20x2%3D%2293.4%22%20y2%3D%2234.9%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2290%22%20y1%3D%2218.5%22%20x2%3D%2292%22%20y2%3D%2214.5%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2293%22%20y1%3D%2219.1%22%20x2%3D%2292.0%22%20y2%3D%2232.3%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2293%22%20y1%3D%2219.1%22%20x2%3D%2289.4%22%20y2%3D%2234.2%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2293%22%20y1%3D%2219.1%22%20x2%3D%2295%22%20y2%3D%2215.1%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2296%22%20y1%3D%2219.6%22%20x2%3D%2292.1%22%20y2%3D%2230.2%22%20stroke%3D%22%23237a43%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2296%22%20y1%3D%2219.6%22%20x2%3D%2293.4%22%20y2%3D%2230.9%22%20stroke%3D%22%231c6b3c%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2296%22%20y1%3D%2219.6%22%20x2%3D%2298%22%20y2%3D%2215.6%22%20stroke%3D%22%232a8a4c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.5%22%20rx%3D%225%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%228.8%22%20rx%3D%225%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cellipse%20cx%3D%2262%22%20cy%3D%2212.7%22%20rx%3D%225%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cellipse%20cx%3D%2286%22%20cy%3D%2216.8%22%20rx%3D%225%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cline%20x1%3D%2226%22%20y1%3D%228.1%22%20x2%3D%2226%22%20y2%3D%2216.4%22%20stroke%3D%22%23d9c27a%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2224.4%22%20y%3D%2215.2%22%20width%3D%223.2%22%20height%3D%222%22%20rx%3D%22.6%22%20fill%3D%22%23caa23a%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23e53e3e%22%2F%3E%3Ccircle%20cx%3D%2224.8%22%20cy%3D%2218.7%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%2258%22%20y1%3D%2213.0%22%20x2%3D%2258%22%20y2%3D%2221.4%22%20stroke%3D%22%23d9c27a%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2256.4%22%20y%3D%2220.2%22%20width%3D%223.2%22%20height%3D%222%22%20rx%3D%22.6%22%20fill%3D%22%23caa23a%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2225%22%20r%3D%224%22%20fill%3D%22%23f6c343%22%2F%3E%3Ccircle%20cx%3D%2256.8%22%20cy%3D%2223.7%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%2217.5%22%20x2%3D%2284%22%20y2%3D%2220.4%22%20stroke%3D%22%23d9c27a%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2282.4%22%20y%3D%2219.2%22%20width%3D%223.2%22%20height%3D%222%22%20rx%3D%22.6%22%20fill%3D%22%23caa23a%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2224%22%20r%3D%224%22%20fill%3D%22%234a90e2%22%2F%3E%3Ccircle%20cx%3D%2282.8%22%20cy%3D%2222.7%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");--xm-hat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2030%22%3E%3Cpath%20d%3D%22M4%2023C6%2010%2014%203%2024%204c3%20.5%205%203%205%206-2-1-4%200-4%202%201%204%203%207%204%2011z%22%20fill%3D%22%23d7263d%22%2F%3E%3Cpath%20d%3D%22M4%2023C6%2010%2014%203%2024%204c-6%203-11%209-12%2019z%22%20fill%3D%22%23f04a5e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%229.5%22%20r%3D%223.6%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2221%22%20width%3D%2228%22%20height%3D%227.5%22%20rx%3D%223.75%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2225.2%22%20width%3D%2228%22%20height%3D%223.3%22%20rx%3D%221.6%22%20fill%3D%22%23e6ecf7%22%2F%3E%3C%2Fsvg%3E")}
+.xm-lights{display:none}
+html.xm .xm-lights{display:block;position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;z-index:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%2226%22%20viewBox%3D%220%200%20112%2026%22%3E%3Cpath%20d%3D%22M0%201Q28%2015%2056%201Q84%2015%20112%201%22%20fill%3D%22none%22%20stroke%3D%22%235d7a70%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") repeat-x 0 0/112px 26px}
+html.xm .xm-lights i{position:absolute;inset:0;background-repeat:repeat-x;background-size:112px 26px}
+html.xm .xm-lights i:first-child{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%2226%22%20viewBox%3D%220%200%20112%2026%22%3E%3Cline%20x1%3D%2214%22%20y1%3D%226.3%22%20x2%3D%2214%22%20y2%3D%229.3%22%20stroke%3D%22%234b5f58%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2213.3%22%20r%3D%227%22%20fill%3D%22%23ff5a5f%22%20opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2213.3%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23ff5a5f%22%2F%3E%3Cellipse%20cx%3D%2213.1%22%20cy%3D%2212.1%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%2242%22%20y1%3D%226.3%22%20x2%3D%2242%22%20y2%3D%229.3%22%20stroke%3D%22%234b5f58%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2213.3%22%20r%3D%227%22%20fill%3D%22%234fb3ff%22%20opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%2242%22%20cy%3D%2213.3%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%234fb3ff%22%2F%3E%3Cellipse%20cx%3D%2241.1%22%20cy%3D%2212.1%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%226.3%22%20x2%3D%2270%22%20y2%3D%229.3%22%20stroke%3D%22%234b5f58%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2213.3%22%20r%3D%227%22%20fill%3D%22%2347d98b%22%20opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%2270%22%20cy%3D%2213.3%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%2347d98b%22%2F%3E%3Cellipse%20cx%3D%2269.1%22%20cy%3D%2212.1%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%2298%22%20y1%3D%226.3%22%20x2%3D%2298%22%20y2%3D%229.3%22%20stroke%3D%22%234b5f58%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2213.3%22%20r%3D%227%22%20fill%3D%22%23ff9ad5%22%20opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%2298%22%20cy%3D%2213.3%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23ff9ad5%22%2F%3E%3Cellipse%20cx%3D%2297.1%22%20cy%3D%2212.1%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");animation:xmTw 1.8s ease-in-out infinite}
+html.xm .xm-lights i:last-child{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%2226%22%20viewBox%3D%220%200%20112%2026%22%3E%3Cline%20x1%3D%2228%22%20y1%3D%228%22%20x2%3D%2228%22%20y2%3D%2211%22%20stroke%3D%22%234b5f58%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2215%22%20r%3D%227%22%20fill%3D%22%23ffd34d%22%20opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%2228%22%20cy%3D%2215%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23ffd34d%22%2F%3E%3Cellipse%20cx%3D%2227.1%22%20cy%3D%2213.8%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%228%22%20x2%3D%2284%22%20y2%3D%2211%22%20stroke%3D%22%234b5f58%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2215%22%20r%3D%227%22%20fill%3D%22%23fff0a8%22%20opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%2284%22%20cy%3D%2215%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23fff0a8%22%2F%3E%3Cellipse%20cx%3D%2283.1%22%20cy%3D%2213.8%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");animation:xmTw 1.8s ease-in-out .9s infinite}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.3}}
+html.xm .top::before,html.xm .top::after{content:"";position:absolute;top:0;width:84px;height:37px;background:var(--xm-branch) no-repeat 0 0/100% 100%;pointer-events:none;z-index:0}
+html.xm .top::before{left:0}
+html.xm .top::after{right:0;transform:scaleX(-1)}
+html.xm .top-in{z-index:1}
+html.xm .content{padding-top:20px}
+html.xm .logo{position:relative}
+html.xm .logo::before{content:"";position:absolute;left:-6px;top:-10px;width:26px;height:24px;background:var(--xm-hat) no-repeat center/contain;transform:rotate(-16deg);z-index:3;pointer-events:none}
+html.xm .top .logo::before{width:23px;height:21px;left:-5px;top:-9px}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:9001;pointer-events:none}
+@media (max-width:480px){html.xm .top::before,html.xm .top::after{width:62px;height:27px}}
+@media (prefers-reduced-motion:reduce){html.xm .xm-lights i{animation:none}}
 </style>
 
 
@@ -825,7 +884,7 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
 
   <div class="main">
     <header class="top">
-      <div class="top-in">
+      <div class="top-in"><button type="button" class="icon-btn back" id="topBack" data-go="tashabbuslar" aria-label="Orqaga" hidden><span data-ic="back"></span></button>
         <div class="logo"><span class="logo-mark" id="logoMark2"></span><span>MySchool</span></div>
         <div class="top-gap"></div>
         <div class="lang"><button type="button" class="icon-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Til"><span id="langIc"></span><span id="langCode">UZ</span></button><ul class="lmenu" id="langMenu" hidden></ul></div><button type="button" class="icon-btn" id="bell" aria-label="Bildirishnomalar" aria-expanded="false" aria-controls="notes"><span id="bellIc"></span><span class="dot" id="bellDot"></span></button>
@@ -835,7 +894,7 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
           <ul id="noteList"></ul><p class="note-empty" id="noteEmpty" hidden>Hozircha bildirishnomalar yo'q.</p>
         </div>
       </div>
-    </header>
+    <div class="xm-lights" aria-hidden="true"><i></i><i></i></div></header>
 
     <main class="content">
       <!-- Asosiy -->
@@ -929,13 +988,43 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
             <p>Maktabdagi loyihalar, kurslar va klublar. O'zingga yoqqanini tanla va qo'shil.</p>
           </div>
         </div>
-        <div class="tabs-f" id="tbFilter" role="group" aria-label="Turi bo'yicha">
-          <button type="button" data-tb="all" aria-pressed="true">Barchasi</button>
-          <button type="button" data-tb="loyiha" aria-pressed="false">Loyihalar</button>
-          <button type="button" data-tb="kurs" aria-pressed="false">Kurslar</button>
-          <button type="button" data-tb="klub" aria-pressed="false">Klublar</button>
+        <div class="tabs-f ico" id="tbFilter" role="group" aria-label="Turi bo'yicha">
+          <button type="button" data-tb="all" aria-pressed="true" aria-label="Barchasi"><span data-ic="grid"></span></button>
+          <button type="button" data-tb="loyiha" aria-pressed="false" aria-label="Loyihalar"><span data-ic="book"></span></button>
+          <button type="button" data-tb="kurs" aria-pressed="false" aria-label="Kurslar"><span data-ic="cap"></span></button>
+          <button type="button" data-tb="klub" aria-pressed="false" aria-label="Klublar"><span data-ic="users"></span></button>
         </div>
         <div class="list" id="tbBox"></div>
+      </section>
+
+      <!-- Mening g'oyam (opened from the round button in Tashabbuslar) -->
+      <section class="view" data-view="goya" hidden>
+        <div class="idea-wrap">
+          <div class="idea-hero"><div><h1>Mening g'oyam</h1><p>Maktab rivoji uchun o'z g'oyangizni taklif qiling!</p></div><svg class="idea-art" viewBox="0 0 150 140" aria-hidden="true"><defs><radialGradient id="bulbG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6b8"/><stop offset="1" stop-color="#ffc21a"/></radialGradient></defs>
+<circle cx="88" cy="60" r="52" fill="#fff" opacity=".35"/>
+<path d="M22 24l14 9M12 46l17 3M30 8l7 14" stroke="#ffc94d" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M88 8c-27 0-46 19-46 44 0 17 8 25 16 35 4 5 5 9 5 15h50c0-6 1-10 5-15 8-10 16-18 16-35 0-25-19-44-46-44z" fill="url(#bulbG)"/>
+<path d="M76 92V72c-6-4-10-8-10-14 0-6 5-10 11-10s11 4 11 10-4 10-10 14v20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="104" width="44" height="11" rx="5" fill="#3a5ab8"/><rect x="69" y="117" width="38" height="10" rx="5" fill="#2c4690"/><rect x="77" y="127" width="22" height="8" rx="4" fill="#223874"/></svg></div>
+          <div class="idea-lbl"><span class="tile" data-ic="grid"></span><span>Kategoriya</span><i>*</i></div>
+          <div class="idea-cats" id="gCats" role="group" aria-label="Kategoriya"></div>
+          <div class="card idea-card">
+            <div class="idea-lbl"><span class="tile" data-ic="edit"></span><label for="gTitle">G'oyaning nomi</label><i>*</i></div>
+            <input class="field" id="gTitle" maxlength="100" autocomplete="off" placeholder="Masalan: Yangi IT klubi tashkil etish">
+            <div class="idea-lbl" style="margin-top:18px"><span class="tile" data-ic="news"></span><label for="gDesc">G'oyaning tavsifi</label><i>*</i></div>
+            <textarea class="field" id="gDesc" rows="4" maxlength="1000" placeholder="G'oyangizni batafsil yozing..."></textarea>
+            <div class="idea-cnt" id="gDescN">0 / 1000</div>
+            <div class="idea-lbl"><span class="tile" data-ic="info"></span><label for="gExtra">Qo'shimcha ma'lumot</label></div>
+            <textarea class="field" id="gExtra" rows="3" maxlength="500" placeholder="Agar qo'shimcha ma'lumot bo'lsa, yozing..."></textarea>
+            <div class="idea-cnt" id="gExtraN">0 / 500</div>
+            <div class="idea-lbl"><span class="tile" data-ic="image"></span><span>Rasm (ixtiyoriy)</span></div>
+            <label class="idea-drop" id="gDrop" for="gFile"><span data-ic="upload"></span><span>Faylni tanlang yoki shu yerga tashlang</span><small>(Rasm, 3 tagacha)</small></label>
+            <input class="vh" type="file" id="gFile" accept="image/*" multiple>
+            <div class="thumbs" id="gThumbs"></div>
+          </div>
+          <button type="button" class="btn idea-send" id="gSend"><span data-ic="send"></span><span>Yuborish</span></button>
+          <p class="idea-note"><span data-ic="info"></span><span>Sizning g'oyangiz maktab ma'muriyatiga yuboriladi.</span></p>
+        </div>
       </section>
 
       <!-- Reyting -->
@@ -1027,6 +1116,7 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
           <button type="button" data-atype="news" aria-pressed="true">Yangiliklar</button>
           <button type="button" data-atype="events" aria-pressed="false">Bellashuvlar</button>
           <button type="button" data-atype="inits" aria-pressed="false">Tashabbuslar</button>
+          <button type="button" data-atype="ideas" aria-pressed="false">G'oyalar</button>
           <button type="button" data-atype="rating" aria-pressed="false">Reyting</button>
           <button type="button" data-atype="hero" aria-pressed="false">Bosh sahifa</button>
           <button type="button" data-atype="users" aria-pressed="false">Foydalanuvchilar</button>
@@ -1096,7 +1186,7 @@ select.e.field{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
   </div>
 
   <nav class="tabs" id="tabs" aria-label="Pastki menyu"></nav>
-  <button type="button" class="fab" data-go="savollar" aria-label="Savollar"><svg class="ic" viewBox="6 4 12 16" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 0 1 6.8 1.1c0 2.3-3.4 3-3.4 5"/><line x1="12" y1="18.6" x2="12.01" y2="18.6"/></svg></button>
+  <button type="button" class="fab" data-go="goya" aria-label="Mening g'oyam"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></button>
 </div>
 <div class="modal" id="guestModal" hidden>
   <div class="card adm" role="dialog" aria-modal="true" aria-labelledby="gmT">
@@ -1809,7 +1899,27 @@ O'chirib bo'lmadi. Firebase qoidalarini tekshiring.|Не удалось удал
 Demo rejim: arizalar faqat shu brauzerda saqlanadi.|Демо-режим: заявки хранятся только в этом браузере.|Demo mode: applications are stored in this browser only.|Демо режимі: өтінімдер тек осы браузерде сақталады.
 Demo rejim: foydalanuvchilar faqat shu brauzerda ko'rinadi. Hammasini ko'rish uchun Firebase ulang.|Демо-режим: пользователи видны только в этом браузере. Подключите Firebase, чтобы видеть всех.|Demo mode: users are visible in this browser only. Connect Firebase to see everyone.|Демо режимі: пайдаланушылар тек осы браузерде көрінеді. Барлығын көру үшін Firebase қосыңыз.
 Bu sinfda hali o'quvchi yo'q. Pastdagi “O'quvchilar va sinflar” bo'limidan qo'shing.|В этом классе пока нет учеников. Добавьте их в разделе «Ученики и классы» ниже.|No students in this class yet. Add them in “Students and classes” below.|Бұл сыныпта әлі оқушы жоқ. Төмендегі «Оқушылар мен сыныптар» бөлімінен қосыңыз.
-Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лидері`;
+Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лидері
+Mening g'oyam|Моя идея|My idea|Менің идеям
+Maktab rivoji uchun o'z g'oyangizni taklif qiling!|Предложите свою идею для развития школы!|Suggest your own idea for the school's growth!|Мектептің дамуы үшін өз идеяңызды ұсыныңыз!
+Kategoriya|Категория|Category|Санат
+Boshqa|Другое|Other|Басқа
+G'oyaning nomi|Название идеи|Idea title|Идея атауы
+Masalan: Yangi IT klubi tashkil etish|Например: создать новый IT-клуб|E.g. Start a new IT club|Мысалы: жаңа IT клубын ашу
+G'oyaning tavsifi|Описание идеи|Idea description|Идея сипаттамасы
+G'oyangizni batafsil yozing...|Опишите вашу идею подробно...|Describe your idea in detail...|Идеяңызды толық жазыңыз...
+Qo'shimcha ma'lumot|Дополнительная информация|Additional information|Қосымша ақпарат
+Agar qo'shimcha ma'lumot bo'lsa, yozing...|Если есть дополнительная информация, напишите...|If there is extra information, write it...|Қосымша ақпарат болса, жазыңыз...
+Rasm (ixtiyoriy)|Фото (необязательно)|Picture (optional)|Сурет (міндетті емес)
+Faylni tanlang yoki shu yerga tashlang|Выберите файл или перетащите сюда|Choose a file or drop it here|Файлды таңдаңыз немесе осында тастаңыз
+(Rasm, 3 tagacha)|(Фото, до 3)|(Pictures, up to 3)|(Сурет, 3-ке дейін)
+Sizning g'oyangiz maktab ma'muriyatiga yuboriladi.|Ваша идея будет отправлена администрации школы.|Your idea will be sent to the school administration.|Сіздің идеяңыз мектеп әкімшілігіне жіберіледі.
+G'oyangiz yuborildi. Rahmat!|Идея отправлена. Спасибо!|Your idea was sent. Thank you!|Идеяңыз жіберілді. Рахмет!
+G'oya nomi va tavsifini yozing|Напишите название и описание идеи|Enter the idea title and description|Идея атауы мен сипаттамасын жазыңыз
+Mehmon sifatida g'oya yuborib bo'lmaydi. Avval tizimdan chiqib, ro'yxatdan o'ting.|Гости не могут отправлять идеи. Сначала выйдите и зарегистрируйтесь.|Guests cannot send ideas. Please log out and register first.|Қонақтар идея жібере алмайды. Алдымен шығып, тіркеліңіз.
+Orqaga|Назад|Back|Артқа
+Eng ko'pi bilan 3 ta rasm|Не более 3 фото|At most 3 pictures|Ең көбі 3 сурет
+Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалось отправить. Проверьте интернет и попробуйте ещё раз.|Could not send. Check your connection and try again.|Жіберу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.`;
   ADT.split('\n').forEach(function(r){ var p=r.split('|'); if(p.length===4) D[p[0].trim()]={ru:p[1].trim(),en:p[2].trim(),kk:p[3].trim()}; });
   function trL(s){
     if(lang==='uz'||!s) return s;
@@ -1894,6 +2004,17 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
     phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
     camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'
   };
+  Object.assign(ICONS,{
+    grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+    cap:'<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+    rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+    image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    upload:'<polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>',
+    send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+    info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    back:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'
+  });
   function ic(n,c){return '<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
   function art(theme,icon){return '<div class="art t-'+theme+'">'+ic(icon)+'</div>'}
 
@@ -1931,7 +2052,7 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
     $('#tabs').innerHTML=VIEWS.filter(function(v){return v.tab}).map(function(v){
       return '<button type="button" data-go="'+v.id+'" aria-label="'+tr(v.label)+'">'+ic(v.icon)+'<span>'+tr(v.tab)+'</span></button>';
     }).join('');
-    $$('#nav [data-go],#tabs [data-go]').forEach(function(b){ if(b.getAttribute('data-go')===curView) b.setAttribute('aria-current','page'); });
+    $$('#nav [data-go],#tabs [data-go]').forEach(function(b){ if(b.getAttribute('data-go')===(curView==='goya'?'tashabbuslar':curView)) b.setAttribute('aria-current','page'); });
   }
   buildNav();
 
@@ -1963,17 +2084,18 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
     re.sch=''; rs.sch=''; rs.cls=null;
     syncAdminNav(); applyType(); fillProfile(); rebuildAll();
   };
-  function valid(id){return id==='admin'||VIEWS.some(function(v){return v.id===id})}
+  function valid(id){return id==='admin'||id==='goya'||VIEWS.some(function(v){return v.id===id})}
   var pendAps='';
   function show(id){
     var prev=curView;
     if(!valid(id)) id='asosiy';
     if((id==='admin'||id==='arizalar')&&!isAdmin){ if(curView!==id&&document.documentElement.classList.contains('authed')) toast(tr("Admin paneliga faqat admin hisobi kira oladi.")); id='asosiy'; try{ location.hash='asosiy'; }catch(e){} }
+    if(id==='goya'&&(GUEST||isAdmin)){ guestBlock(isAdmin?'admin':'idea'); id='tashabbuslar'; try{ location.hash='tashabbuslar'; }catch(e){} }
     $$('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==id});
     $$('#nav [data-go],#tabs [data-go]').forEach(function(b){
-      if(b.getAttribute('data-go')===id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+      if(b.getAttribute('data-go')===(id==='goya'?'tashabbuslar':id)) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
-    closeNotes(); closeLang(); closeUser(); curView=id; document.body.setAttribute('data-v',id);
+    closeNotes(); closeLang(); closeUser(); curView=id; document.body.setAttribute('data-v',id); var tbk=$('#topBack'); if(tbk) tbk.hidden=id!=='goya';
     if(id==='bellashuvlar'||id==='tashabbuslar') refreshApps();
     if(id==='arizalar'){ if(pendAps){ apSel=pendAps; apFil='all'; } else if(prev!=='arizalar'){ apSel=''; apFil='all'; } renderApps(); }
     window.scrollTo(0,0);
@@ -2569,6 +2691,7 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
     }).join('');
   }
   function renderAdmin(){
+    if(cur==='ideas') return renderIdeasEditor();
     if(cur==='schools') return renderSchoolsEditor();
     if(cur==='faq') return renderFaqEditor();
     if(cur==='users') return renderUsers();
@@ -2609,6 +2732,11 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
     as.innerHTML=schoolList().map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('')+'<option value="*">Barcha maktablar</option>'; if(keep) as.value=keep;
   }
   function applyType(){
+    if(cur==='ideas'){
+      $('#aForm').hidden=true; $('#aListTitle').textContent="G'oyalar";
+      $$('#aTabs button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-atype')===cur)); });
+      renderIdeasEditor(); return;
+    }
     if(cur==='hero'){
       $('#aForm').hidden=true; $('#aListTitle').textContent='Bosh sahifa rasmi';
       $$('#aTabs button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-atype')===cur)); });
@@ -2852,7 +2980,7 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
   function guestBlock(why){
     var adm=why==='admin';
     $('#gmT').textContent=tr(adm?'Admin hisobi':"Ro'yxatdan o'ting"); $('#gmOut').hidden=adm;
-    $('#gmMsg').textContent=tr(adm?"Admin hisobi bellashuv va tashabbuslarda qatnasha olmaydi, faqat e'lon qila oladi.":why==='profile'?"Mehmon profilini o'zgartirib bo'lmaydi. Avval tizimdan chiqib, ro'yxatdan o'ting.":"Mehmon sifatida ariza topshirib bo'lmaydi. Avval tizimdan chiqib, ro'yxatdan o'ting.");
+    $('#gmMsg').textContent=tr(adm?"Admin hisobi bellashuv va tashabbuslarda qatnasha olmaydi, faqat e'lon qila oladi.":why==='idea'?"Mehmon sifatida g'oya yuborib bo'lmaydi. Avval tizimdan chiqib, ro'yxatdan o'ting.":why==='profile'?"Mehmon profilini o'zgartirib bo'lmaydi. Avval tizimdan chiqib, ro'yxatdan o'ting.":"Mehmon sifatida ariza topshirib bo'lmaydi. Avval tizimdan chiqib, ro'yxatdan o'ting.");
     $('#guestModal').hidden=false; $('#gmOut').focus();
   }
   function closeGm(){ $('#guestModal').hidden=true; }
@@ -3305,6 +3433,92 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
     rebuildAll(); if(!FB.url) toast(sv?'Bosh sahifa rasmlari saqlandi (faqat shu brauzerda)':'Standart rasm qaytarildi');
   });
 
+  /* ---------- My idea (opened from the round button in Tashabbuslar) ---------- */
+  var IDEA_CATS=[['klub','Klublar','users','klub'],['kurs','Kurslar','cap','kurs'],['loyiha','Loyihalar','rocket','loyiha'],['boshqa','Boshqa','dots','ijod']];
+  var idea={cat:'klub',imgs:[]}, IDEA_MAX=3, ideasCache=[];
+  var IDEAS={
+    create:function(a){
+      if(!FB.url){ var m=lsGet('myschool-ideas'); m[a.id]=a; lsSet('myschool-ideas',m); return Promise.resolve(); }
+      return ensureToken().then(function(){ return fetch(FB.url+'/ideas/'+a.id+'.json?auth='+token,{method:'PUT',body:JSON.stringify(a)}); }).then(okj);
+    },
+    list:function(){
+      if(!FB.url){ var m=lsGet('myschool-ideas'); return Promise.resolve(Object.keys(m).map(function(k){return m[k]})); }
+      return ensureToken().then(function(){ return fetch(FB.url+'/ideas.json?auth='+token); }).then(okj).then(function(d){ d=d||{}; return Object.keys(d).map(function(k){return d[k]}); });
+    },
+    remove:function(id){
+      if(!FB.url){ var m=lsGet('myschool-ideas'); delete m[id]; lsSet('myschool-ideas',m); return Promise.resolve(); }
+      return ensureToken().then(function(){ return fetch(FB.url+'/ideas/'+id+'.json?auth='+token,{method:'DELETE'}); }).then(okj);
+    }
+  };
+  function drawIdeaCats(){
+    $('#gCats').innerHTML=IDEA_CATS.map(function(c){ return '<button type="button" data-gc="'+c[0]+'" aria-pressed="'+(idea.cat===c[0])+'">'+ic(c[2])+'<span>'+c[1]+'</span></button>'; }).join('');
+  }
+  function drawIdeaThumbs(){
+    $('#gThumbs').innerHTML=idea.imgs.map(function(u,i){ return '<div class="thumb"><img src="'+u+'" alt=""><button type="button" data-grm="'+i+'" aria-label="Rasmni olib tashlash">×</button></div>'; }).join('');
+  }
+  function ideaCount(){ $('#gDescN').textContent=$('#gDesc').value.length+' / 1000'; $('#gExtraN').textContent=$('#gExtra').value.length+' / 500'; }
+  function addIdeaFiles(files){
+    files=Array.prototype.slice.call(files||[]).filter(function(f){ return /^image\//.test(f.type); });
+    var room=IDEA_MAX-idea.imgs.length; if(!files.length) return;
+    if(room<=0){ toast("Eng ko'pi bilan 3 ta rasm"); return; }
+    Promise.all(files.slice(0,room).map(function(f){ return readImg(f,900); })).then(function(r){ idea.imgs=idea.imgs.concat(r); drawIdeaThumbs(); })
+      .catch(function(){ toast("Rasmni o'qib bo'lmadi"); });
+  }
+  $('#gCats').addEventListener('click',function(e){ var b=e.target.closest('[data-gc]'); if(!b) return; idea.cat=b.getAttribute('data-gc'); drawIdeaCats(); });
+  $('#gDesc').addEventListener('input',ideaCount); $('#gExtra').addEventListener('input',ideaCount);
+  $('#gFile').addEventListener('change',function(){ addIdeaFiles(this.files); this.value=''; });
+  $('#gThumbs').addEventListener('click',function(e){ var b=e.target.closest('[data-grm]'); if(!b) return; idea.imgs.splice(+b.getAttribute('data-grm'),1); drawIdeaThumbs(); });
+  (function(){
+    var dz=$('#gDrop');
+    ['dragenter','dragover'].forEach(function(n){ dz.addEventListener(n,function(e){ e.preventDefault(); dz.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(n){ dz.addEventListener(n,function(e){ e.preventDefault(); dz.classList.remove('over'); }); });
+    dz.addEventListener('drop',function(e){ if(e.dataTransfer) addIdeaFiles(e.dataTransfer.files); });
+  })();
+  $('#gSend').addEventListener('click',function(){
+    if(GUEST||isAdmin){ guestBlock(isAdmin?'admin':'idea'); return; }
+    var title=$('#gTitle').value.trim(), desc=$('#gDesc').value.trim(), extra=$('#gExtra').value.trim(), btn=this;
+    if(title.length<3||desc.length<10){ toast("G'oya nomi va tavsifini yozing"); return; }
+    var uidv=''; try{ uidv=localStorage.getItem('myschool-uid')||''; }catch(e){}
+    var a={id:rid(),uid:uidv,cat:idea.cat,title:title,desc:desc,extra:extra,imgs:idea.imgs.slice(),name:profile.name,klass:normKlass(profile.klass),school:profile.school||'',phone:profile.phone||'',email:profile.email||'',ts:Date.now()};
+    btn.disabled=true;
+    IDEAS.create(a).then(function(){
+      idea={cat:'klub',imgs:[]}; ['#gTitle','#gDesc','#gExtra'].forEach(function(s){ $(s).value=''; });
+      drawIdeaCats(); drawIdeaThumbs(); ideaCount(); toast("G'oyangiz yuborildi. Rahmat!"); go('tashabbuslar');
+    }).catch(function(){ token=''; toast("Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."); }).then(function(){ btn.disabled=false; });
+  });
+  drawIdeaCats(); ideaCount();
+
+  /* admin: ideas that students sent */
+  function ideaCard(i){
+    var c=IDEA_CATS.filter(function(x){return x[0]===i.cat})[0]||IDEA_CATS[3];
+    var ims=normArr(i.imgs).filter(function(u){ return typeof u==='string'&&u.indexOf('data:image/')===0; });
+    return '<div class="card idea-adm"><div class="idea-top"><span class="chip '+c[3]+'">'+esc(c[1])+'</span><span class="date">'+fmtTs(i.ts)+'</span></div>'+
+      '<h3>'+esc(i.title||'—')+'</h3><p class="idea-by">'+esc(i.name||'—')+(i.klass?' · '+esc(i.klass):'')+(i.school?' · '+esc(i.school):'')+(i.phone?' · '+esc(i.phone):'')+'</p>'+
+      '<p>'+br(i.desc||'')+'</p>'+(i.extra?'<p class="idea-by">Qo\'shimcha: '+br(i.extra)+'</p>':'')+
+      (ims.length?'<div class="gallery">'+ims.map(function(u){ return '<img src="'+u+'" alt="">'; }).join('')+'</div>':'')+
+      '<div class="adm-btns"><button type="button" class="pill" data-idel="'+esc(i.id)+'">O\'chirish</button></div></div>';
+  }
+  function renderIdeasEditor(){
+    var l=$('#aList'), note=FB.url?'':'<p class="hint">Demo rejim: g\'oyalar faqat shu brauzerda saqlanadi.</p>';
+    l.innerHTML=note+'<p class="card empty">Yuklanmoqda...</p>';
+    IDEAS.list().then(function(arr){
+      if(cur!=='ideas') return;
+      arr=arr.filter(function(i){ return i&&i.id&&(!restricted()||mineSch(i.school)); }).sort(byNew); ideasCache=arr;
+      l.innerHTML=note+(arr.length?'<p class="ap-sum">Jami '+arr.length+' g\'oya</p>'+arr.map(ideaCard).join(''):'<p class="card empty">Hali g\'oya yuborilmagan.</p>');
+    }).catch(function(){
+      if(cur!=='ideas') return; token='';
+      l.innerHTML=note+'<p class="card empty">G\'oyalarni yuklab bo\'lmadi. Firebase qoidalarini tekshiring.</p><div class="adm-btns"><button type="button" class="btn small" data-ideaload>Qayta urinish</button></div>';
+    });
+  }
+  $('#aList').addEventListener('click',function(e){
+    if(cur!=='ideas') return;
+    if(e.target.closest('[data-ideaload]')){ renderIdeasEditor(); return; }
+    var d=e.target.closest('[data-idel]'); if(!d) return;
+    if(!confirm("Buni o'chirasizmi?")) return;
+    var id=d.getAttribute('data-idel'); d.disabled=true;
+    IDEAS.remove(id).then(function(){ toast("O'chirildi"); renderIdeasEditor(); }).catch(function(){ token=''; d.disabled=false; toast("O'chirib bo'lmadi. Firebase qoidalarini tekshiring."); });
+  });
+
   /* ---------- Clicks ---------- */
   document.addEventListener('click',function(e){
     if(!e.target.closest('.top-in')) closeNotes(); if(!e.target.closest('.lang')) closeLang(); if(!e.target.closest('.userwrap')) closeUser();
@@ -3417,6 +3631,52 @@ Kelajak Lideri|Лидер будущего|Future Leader|Болашақ Лиде
   fab.addEventListener('click',function(e){ if(noClick){ e.stopPropagation(); e.preventDefault(); } },true);
   window.addEventListener('resize',load);
   load();
+})();
+</script>
+
+
+<script>
+/* New Year snow (switch off by removing the "xm" class on <html>) */
+(function(){
+  if(!document.documentElement.classList.contains('xm')) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.createElement('canvas'); c.id='snow'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+  var g=c.getContext('2d'), W=0, H=0, dpr=Math.min(window.devicePixelRatio||1,2), fl=[], raf=0, last=0;
+  function mk(init){
+    var star=Math.random()<.4;
+    return {x:Math.random()*W,y:init?Math.random()*H:-14,r:star?3+Math.random()*4:1.3+Math.random()*2.4,s:.35+Math.random()*.9,d:Math.random()*6.28,w:.4+Math.random()*.9,a:.6+Math.random()*.4,star:star,rot:Math.random()*3,vr:(Math.random()-.5)*.02};
+  }
+  function size(){
+    W=window.innerWidth; H=window.innerHeight; c.width=W*dpr; c.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(70,Math.max(30,W/16)));
+    while(fl.length<n) fl.push(mk(true)); fl.length=n;
+  }
+  function dark(){ var t=document.documentElement.getAttribute('data-theme'); return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches); }
+  function frame(t){
+    var dt=last?Math.min(50,t-last):16.7; last=t; var k=dt/16.7, dk=dark();
+    g.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){
+      var f=fl[i];
+      f.y+=f.s*k; f.x+=Math.sin(t*.001*f.w+f.d)*.35*k; f.rot+=f.vr*k;
+      if(f.y>H+14||f.x<-20||f.x>W+20){ fl[i]=mk(false); continue; }
+      if(f.star){
+        g.save(); g.translate(f.x,f.y); g.rotate(f.rot); g.lineCap='round'; g.lineWidth=1.3;
+        g.strokeStyle=dk?'rgba(255,255,255,'+f.a+')':'rgba(110,150,225,'+f.a+')';
+        g.beginPath();
+        for(var j=0;j<3;j++){ var an=j*Math.PI/3, dx=Math.cos(an)*f.r, dy=Math.sin(an)*f.r; g.moveTo(-dx,-dy); g.lineTo(dx,dy); }
+        g.stroke(); g.restore();
+      }else{
+        g.beginPath(); g.arc(f.x,f.y,f.r,0,6.283); g.fillStyle='rgba(255,255,255,'+f.a+')'; g.fill();
+        if(!dk){ g.lineWidth=1; g.strokeStyle='rgba(120,160,230,.55)'; g.stroke(); }
+      }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(!raf){ last=0; raf=requestAnimationFrame(frame); } }
+  function stop(){ cancelAnimationFrame(raf); raf=0; }
+  size(); window.addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
+  start();
 })();
 </script>
 
