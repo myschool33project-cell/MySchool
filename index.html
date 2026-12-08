@@ -823,6 +823,31 @@ html.xm .side{padding-top:60px}
 .pod2.r1 .blk{height:150px}.pod2.r2 .blk{height:116px}.pod2.r3 .blk{height:100px}
 .pod2 .blk img{display:block;height:100%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 @media (max-width:879px){.pod2.r1 .blk{height:124px}.pod2.r2 .blk{height:96px}.pod2.r3 .blk{height:82px}}
+
+/* podium images: always fully visible, scaled to the block */
+.pod2 .blk{position:relative;display:block}
+.pod2 .blk img{position:absolute;left:4px;right:4px;top:8px;bottom:8px;width:calc(100% - 8px);height:calc(100% - 16px);max-width:none;object-fit:contain}
+/* phones: bigger logo, roomier top buttons (trees stay the same size) */
+@media (max-width:879px){
+  html.xm{--xp:34px;--xq:22px}
+  html.xm .top .logo{--m:46px}
+  .top .logo-mark{width:46px;height:46px;border-radius:12px}
+  .top .logo{font-size:19px;gap:8px}
+  .icon-btn{width:42px;height:42px}
+  .lang{margin-right:4px}
+  .lang .icon-btn{padding:0 12px;gap:6px;font-size:13px}
+  .top-in{gap:8px}
+  .user .av{width:36px;height:36px}
+}
+@media (max-width:420px){
+  html.xm{--xp:30px;--xq:18px}
+  html.xm .top .logo{--m:42px}
+  .top .logo-mark{width:42px;height:42px}
+  .top .logo{font-size:17px;gap:6px}
+  .top-in{gap:5px}
+  .lang .icon-btn{padding:0 9px;gap:5px}
+  .icon-btn{width:40px;height:40px}
+}
 </style>
 
 
