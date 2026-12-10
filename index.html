@@ -919,6 +919,17 @@ html.xm .side{padding-top:60px}
 .tst .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .tst .bar i{display:block;height:100%;background:var(--brand)}
 .tst .num{width:84px}
+.modal .adm.rd{width:min(900px,100%);height:100%;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.rd-body{flex:1;min-height:0;overflow:auto;background:var(--line);border-radius:12px;padding:8px}
+.rd-body canvas{display:block;width:100%;height:auto;margin:0 auto 8px;background:#fff;border-radius:4px}
+.rd-body pre{white-space:pre-wrap;margin:0;padding:14px;background:var(--surface);color:var(--ink);font:15px/1.6 inherit;border-radius:8px}
+.bk{display:flex;gap:14px;align-items:flex-start}
+.bk-cover{width:96px;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:8px;flex:none;background:var(--line);box-shadow:0 4px 12px rgba(8,17,41,.18)}
+.bk-ph{display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--brand-text)}
+.bk-i{min-width:0;flex:1}.bk-i h3{margin:6px 0 2px}.bk-i p{margin:0}
+.bk .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bk .pill[disabled]{opacity:.55;cursor:default}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:600}
 .admdock{margin:0 0 16px;padding:12px 14px}
 .admdock>summary{cursor:pointer;font-weight:800;color:var(--brand-text);list-style:none}
 .admdock>summary::-webkit-details-marker{display:none}
@@ -1128,8 +1139,9 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
           <label>Muallif<input class="field" id="lbAuthor" maxlength="80"></label>
           <label>Toifa<select class="field" id="lbCat"><option value="til">Tillar</option><option value="talim">Ta'lim</option><option value="imtihon">Imtihonga tayyorgarlik</option><option value="badiiy">Badiiy adabiyot</option></select></label>
           <label>O'qish havolasi (ixtiyoriy)<input class="field" id="lbUrl" type="url" placeholder="https://"></label>
-          <label>Kitob fayli (PDF yoki TXT) &mdash; AI o'zi tahlil qilib, bob bo'yicha test tuzadi<input class="field" id="lbFile" type="file" accept=".pdf,.txt,text/plain,application/pdf"></label>
-          <button type="button" class="btn" id="lbAdd">Qo'shish va AI tahlili</button>
+          <label>Kitob fayli (PDF yoki TXT)<input class="field" id="lbFile" type="file" accept=".pdf,.txt,text/plain,application/pdf"></label>
+          <label class="chk"><input type="checkbox" id="lbAi"> <span>AI test ham tuzsin (ixtiyoriy, uzoq davom etadi)</span></label>
+          <button type="button" class="btn" id="lbAdd">Joylash</button>
           <button type="button" class="btn ghost" id="lbRetry" hidden>Tayyor kitobni qayta joylash</button>
           <p class="hint" id="lbProg" aria-live="polite"></p>
         </div>
@@ -1352,6 +1364,12 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
   <div class="card adm tst" role="dialog" aria-modal="true" aria-labelledby="tstT">
     <div class="tst-h"><img id="tstBot" alt=""><h2 id="tstT"></h2><button type="button" class="icon-btn" id="tstX" aria-label="Yopish">&#10005;</button></div>
     <div id="tstBody"></div>
+  </div>
+</div>
+<div class="modal" id="rdModal" hidden>
+  <div class="card adm rd" role="dialog" aria-modal="true" aria-labelledby="rdT">
+    <div class="tst-h"><h2 id="rdT"></h2><button type="button" class="pill" id="rdDl">Yuklab olish</button><button type="button" class="icon-btn" id="rdX" aria-label="Yopish">&#10005;</button></div>
+    <div class="rd-body" id="rdBody"></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1760,6 +1778,19 @@ window.fmtPhone=function(d){ return '+998 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.
   var SCH0='33-maktab';
   function schKey(x){ x=String(x||'').trim().toLowerCase(); var m=/\d+/.exec(x); return m?m[0]:x; }
   `Yuklanmoqda|Загрузка|Loading|Жүктелуде
+Kitob fayli (PDF yoki TXT)|Файл книги (PDF или TXT)|Book file (PDF or TXT)|Кітап файлы (PDF немесе TXT)
+AI test ham tuzsin (ixtiyoriy, uzoq davom etadi)|ИИ также составит тест (необязательно, долго)|Also make an AI test (optional, takes long)|ЖИ тест те құрсын (міндетті емес, ұзаққа созылады)
+Kitob faylini tanlang yoki havola yozing|Выберите файл книги или укажите ссылку|Choose a book file or enter a link|Кітап файлын таңдаңыз немесе сілтеме жазыңыз
+Fayl juda katta (25 MB gacha)|Файл слишком большой (до 25 МБ)|The file is too large (up to 25 MB)|Файл тым үлкен (25 МБ дейін)
+Muqova tayyorlanmoqda|Готовится обложка|Preparing the cover|Мұқаба дайындалуда
+Fayl yuklanmoqda|Файл загружается|Uploading the file|Файл жүктелуде
+AI test tuza olmadi, kitob testsiz joylandi|ИИ не смог составить тест, книга опубликована без теста|The AI could not make a test, the book was published without one|ЖИ тест құра алмады, кітап тестсіз жарияланды
+Fayl yuklanmadi. Internetni va Firebase qoidalarida bookfiles yozish ruxsatini tekshiring.|Файл не загрузился. Проверьте интернет и разрешение на запись bookfiles в правилах Firebase.|The file was not uploaded. Check the internet and the write permission for bookfiles in the Firebase rules.|Файл жүктелмеді. Интернетті және Firebase ережелеріндегі bookfiles жазу рұқсатын тексеріңіз.
+Kitobni ochib bo'lmadi|Не удалось открыть книгу|Could not open the book|Кітапты ашу мүмкін болмады
+O'qish|Читать|Read|Оқу
+Yuklab olish|Скачать|Download|Жүктеп алу
+Test topshirish|Пройти тест|Take the test|Тест тапсыру
+Test: tez kunda|Тест: скоро|Test: coming soon|Тест: жақында
 Tayyor kitobni qayta joylash|Опубликовать готовую книгу ещё раз|Publish the ready book again|Дайын кітапты қайта жариялау
 Ba'zi qismlar tahlil qilinmadi|Некоторые части не удалось проанализировать|Some parts could not be analysed|Кейбір бөліктер талданбады
 AI kitobdan test tuza olmadi. Boshqa fayl bilan urinib ko'ring.|ИИ не смог составить тест по книге. Попробуйте другой файл.|The AI could not make a test from this book. Try another file.|ЖИ кітаптан тест құра алмады. Басқа файлмен көріңіз.
@@ -3819,8 +3850,9 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   }
   function libDel(id){
     delete TSTS[id];
+    delete BKB[id]; try{ localStorage.removeItem('myschool-bk-'+id); }catch(e){}
     if(!FB.url){ var m=lsGet('myschool-lib'); delete m[id]; lsPut('myschool-lib',m); var t=lsGet('myschool-tests'); delete t[id]; lsPut('myschool-tests',t); return Promise.resolve(); }
-    return ensureToken().then(function(){ return Promise.all(['library','tests'].map(function(p){ return fetch(FB.url+'/'+p+'/'+id+'.json?auth='+token,{method:'DELETE'}).then(okj); })); });
+    return ensureToken().then(function(){ return Promise.all(['library','tests','bookfiles'].map(function(p){ return fetch(FB.url+'/'+p+'/'+id+'.json?auth='+token,{method:'DELETE'}).then(okj); })); });
   }
   function renderLib(){
     var cb=$('#libCats'); if(!cb||tbCat!=='lib') return;
@@ -3828,19 +3860,80 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     cb.innerHTML=LIB_CATS.map(function(c){ return '<button type="button" class="pill" data-lc="'+c[0]+'" aria-pressed="'+(libCat===c[0])+'">'+tr(c[1])+'</button>'; }).join('');
     var r=LIBR.filter(function(b){ return libCat==='all'||b.cat===libCat; });
     $('#libBox').innerHTML=!r.length?'<p class="card empty">'+tr("Bu bo'limda hozircha kitoblar yo'q.")+'</p>':r.map(function(b){
-      var cn=(LIB_CATS.filter(function(c){return c[0]===b.cat})[0]||['',''])[1];
-      return '<article class="card ev"><div style="min-width:0">'+(cn?'<span class="chip">'+tr(cn)+'</span>':'')+'<h3>'+esc(b.title||'')+'</h3>'+(b.author?'<p>'+esc(b.author)+'</p>':'')+(b.ch?'<p class="hint">'+b.ch+' '+tr('bob')+' · '+(b.q||0)+' '+tr('savol')+'</p>':'')+'</div>'+
-        '<div class="act">'+(b.url?'<a class="pill" href="'+esc(b.url)+'" target="_blank" rel="noopener">'+tr("O'qish")+'</a>':'')+
-        (b.ch?'<button type="button" class="pill solid" data-tst="'+esc(b.id)+'">'+tr('Test topshirish')+'</button>':'')+
-        (isAdmin?'<button type="button" class="pill" data-ldel="'+esc(b.id)+'">'+tr("O'chirish")+'</button>':'')+'</div></article>';
+      var cn=(LIB_CATS.filter(function(c){return c[0]===b.cat})[0]||['',''])[1], id=esc(b.id);
+      var cov=b.cover?'<img class="bk-cover" src="'+esc(b.cover)+'" alt="" loading="lazy">':'<div class="bk-cover bk-ph" aria-hidden="true">'+esc(String(b.title||'?').charAt(0).toUpperCase())+'</div>';
+      return '<article class="card bk">'+cov+'<div class="bk-i">'+(cn?'<span class="chip">'+tr(cn)+'</span>':'')+'<h3>'+esc(b.title||'')+'</h3>'+(b.author?'<p>'+esc(b.author)+'</p>':'')+(b.ch?'<p class="hint">'+b.ch+' '+tr('bob')+' · '+(b.q||0)+' '+tr('savol')+'</p>':'')+
+        '<div class="act">'+((b.fp||b.url)?'<button type="button" class="pill solid" data-rd="'+id+'">'+tr("O'qish")+'</button>':'')+
+        (b.fp?'<button type="button" class="pill" data-dl="'+id+'">'+tr('Yuklab olish')+'</button>':'')+
+        (b.ch?'<button type="button" class="pill" data-tst="'+id+'">'+tr('Test topshirish')+'</button>':'<button type="button" class="pill" disabled>'+tr('Test: tez kunda')+'</button>')+
+        (isAdmin?'<button type="button" class="pill" data-ldel="'+id+'">'+tr("O'chirish")+'</button>':'')+'</div></div></article>';
     }).join('');
   }
   var norm=function(s){ return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(); };
   function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
   var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  function pdfLib(){ return (window.pdfjsLib?Promise.resolve():loadScript(PDFJS+'pdf.min.js')).then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'; }); }
+  /* ---- the book file itself: stored in pieces in /bookfiles/<id>/<n> (base64), cover = first PDF page as a small JPEG ---- */
+  var BK_CH=4000000, BK_MAX=25*1024*1024, BKB={};
+  function b64OfFile(f){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]||''); }; r.onerror=no; r.readAsDataURL(f); }); }
+  function coverOf(f){
+    if(!/\.pdf$/i.test(f.name)) return Promise.resolve('');
+    return pdfLib().then(function(){ return f.arrayBuffer(); }).then(function(buf){ return pdfjsLib.getDocument({data:buf}).promise; }).then(function(pdf){ return pdf.getPage(1); }).then(function(pg){
+      var v=pg.getViewport({scale:1}), vp=pg.getViewport({scale:300/v.width}), c=document.createElement('canvas'), x=c.getContext('2d');
+      c.width=Math.round(vp.width); c.height=Math.round(vp.height); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+      return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){ return c.toDataURL('image/jpeg',0.72); });
+    }).catch(function(){ return ''; });
+  }
+  function fileSave(id,b64){
+    var parts=[]; for(var i=0;i<b64.length;i+=BK_CH) parts.push(b64.slice(i,i+BK_CH));
+    if(!FB.url){ try{ localStorage.setItem('myschool-bk-'+id,b64); return Promise.resolve(parts.length); }catch(e){ return Promise.reject(new Error('big')); } }
+    var p=ensureToken();
+    parts.forEach(function(x,i){ p=p.then(function(){ return fetch(FB.url+'/bookfiles/'+id+'/'+i+'.json?auth='+token,{method:'PUT',body:JSON.stringify(x)}).then(okj); }); });
+    return p.then(function(){ return parts.length; });
+  }
+  function toBlob(s,m){ var bin=atob(s), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new Blob([u],{type:m||'application/pdf'}); }
+  function bookBlob(b){
+    if(BKB[b.id]) return BKB[b.id];
+    var p;
+    if(!FB.url){ var s0=null; try{ s0=localStorage.getItem('myschool-bk-'+b.id); }catch(e){} p=s0?Promise.resolve(toBlob(s0,b.mime)):Promise.reject(new Error('nofile')); }
+    else{ var ps=[]; for(var i=0;i<(b.fp||0);i++) ps.push(fetch(FB.url+'/bookfiles/'+b.id+'/'+i+'.json',{cache:'no-store'}).then(okj)); p=Promise.all(ps).then(function(a){ if(a.some(function(x){return typeof x!=='string'})) throw new Error('nofile'); return toBlob(a.join(''),b.mime); }); }
+    BKB[b.id]=p; p.catch(function(){ delete BKB[b.id]; }); return p;
+  }
+  function bookOf(id){ return LIBR.filter(function(b){return b.id===id})[0]; }
+  /* ---- reader: PDF pages are drawn as you scroll; TXT is shown as text ---- */
+  var RD={};
+  function openRead(id){
+    var b=bookOf(id); if(!b) return;
+    if(!b.fp){ if(b.url) window.open(b.url,'_blank','noopener'); return; }
+    closeRead(); var tok={}; RD={tok:tok,id:id};
+    $('#rdT').textContent=b.title||''; $('#rdModal').hidden=false; var body=$('#rdBody'); body.innerHTML='<p class="hint">'+tr('Yuklanmoqda')+'...</p>';
+    bookBlob(b).then(function(bl){
+      if(RD.tok!==tok) return;
+      if(!/pdf/i.test(bl.type)) return bl.text().then(function(t){ if(RD.tok===tok) body.innerHTML='<pre>'+esc(t)+'</pre>'; });
+      return pdfLib().then(function(){ return bl.arrayBuffer(); }).then(function(buf){ return pdfjsLib.getDocument({data:buf}).promise; }).then(function(pdf){
+        if(RD.tok!==tok) return;
+        body.innerHTML=''; var w=Math.max(280,Math.min(body.clientWidth-16,860)), dpr=Math.min(2,window.devicePixelRatio||1);
+        var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target; io.unobserve(c);
+          pdf.getPage(+c.getAttribute('data-p')).then(function(pg){ var v=pg.getViewport({scale:1}), vp=pg.getViewport({scale:w*dpr/v.width}); c.width=Math.round(vp.width); c.height=Math.round(vp.height); pg.render({canvasContext:c.getContext('2d'),viewport:vp}); });
+        }); },{root:body,rootMargin:'800px 0px'});
+        for(var n=1;n<=pdf.numPages;n++){ var c=document.createElement('canvas'); c.setAttribute('data-p',n); c.width=w; c.height=Math.round(w*1.414); body.appendChild(c); io.observe(c); }
+        RD.io=io;
+      });
+    }).catch(function(){ if(RD.tok===tok) body.innerHTML='<p class="card empty">'+tr("Kitobni ochib bo'lmadi")+'</p>'; });
+  }
+  function closeRead(){ if(RD.io) RD.io.disconnect(); RD={}; $('#rdModal').hidden=true; $('#rdBody').innerHTML=''; }
+  function dlBook(id){
+    var b=bookOf(id); if(!b) return; if(!b.fp){ if(b.url) window.open(b.url,'_blank','noopener'); return; }
+    toast(tr('Yuklanmoqda')+'...');
+    bookBlob(b).then(function(bl){ var a=document.createElement('a'), u=URL.createObjectURL(bl); a.href=u; a.download=b.fn||((b.title||'book')+(/pdf/i.test(bl.type)?'.pdf':'.txt')); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },60000); })
+      .catch(function(){ toast(tr("Kitobni ochib bo'lmadi")); });
+  }
+  $('#rdX').addEventListener('click',closeRead);
+  $('#rdDl').addEventListener('click',function(){ if(RD.id) dlBook(RD.id); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('#rdModal').hidden) closeRead(); });
   function fileText(f,prog){
     if(!/\.pdf$/i.test(f.name)) return f.text();
-    return (window.pdfjsLib?Promise.resolve():loadScript(PDFJS+'pdf.min.js')).then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'; return f.arrayBuffer(); })
+    return pdfLib().then(function(){ return f.arrayBuffer(); })
       .then(function(buf){ return pdfjsLib.getDocument({data:buf}).promise; }).then(function(pdf){
         var out=[], p=Promise.resolve();
         for(var n=1;n<=pdf.numPages;n++){ (function(n){ p=p.then(function(){ return pdf.getPage(n); }).then(function(pg){ return pg.getTextContent(); }).then(function(c){ out.push(c.items.map(function(i){return i.str}).join(' ')); prog(tr("PDF o'qilmoqda")+' '+n+'/'+pdf.numPages); }); })(n); }
@@ -3903,26 +3996,39 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   $('#lbRetry').addEventListener('click',function(){ if(lbBusy||!isAdmin) return; lbBusy=true; this.disabled=true; var me=this; lbPublish(function(m){ $('#lbProg').textContent=m; }).then(function(){ lbBusy=false; me.disabled=false; }); });
   $('#lbAdd').addEventListener('click',function(){
     if(lbBusy||!isAdmin) return;
-    var title=$('#lbTitle').value.trim(), f=$('#lbFile').files[0], P=function(m){ $('#lbProg').textContent=m; };
+    var title=$('#lbTitle').value.trim(), f=$('#lbFile').files[0], useAi=!!(f&&$('#lbAi').checked), P=function(m){ $('#lbProg').textContent=m; };
     if(!title){ toast(tr('Kitob nomini yozing')); return; }
+    if(!f&&!$('#lbUrl').value.trim()){ toast(tr('Kitob faylini tanlang yoki havola yozing')); return; }
+    if(f&&f.size>BK_MAX){ toast(tr('Fayl juda katta (25 MB gacha)')); return; }
     var key='';
-    if(f){
+    if(useAi){
       if(!AI_URL){ toast(tr('AI server ulanmagan (AI_URL)')); return; }
       key=sessionStorage.getItem('ms-aikey')||prompt('AI server admin kaliti')||''; if(!key) return; try{ sessionStorage.setItem('ms-aikey',key); }catch(e){}
     }
     lbBusy=true; $('#lbAdd').disabled=true; var wl=null; try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){ wl=w; },function(){}); }catch(e){}
-    (f?fileText(f,P).then(function(t){ t=t.trim(); if(t.length<500) throw new Error('empty'); return analyze(chunkText(t,28000),key,P); }):Promise.resolve([])).then(function(ch){
-      if(f&&!ch.length) throw new Error('nochap');
-      var b={id:'b'+Date.now().toString(36),title:title,author:$('#lbAuthor').value.trim(),cat:$('#lbCat').value,url:$('#lbUrl').value.trim(),ch:ch.length,q:ch.reduce(function(a,c){return a+c.questions.length},0),ts:Date.now()};
-      var skip=ch.skipped||0; lbPend={b:b,t:{chapters:ch}}; lsPut('myschool-lbpend',lbPend);
-      ['lbTitle','lbAuthor','lbUrl','lbFile'].forEach(function(i){ $('#'+i).value=''; });
-      return lbPublish(P).then(function(ok){ if(ok&&skip) toast(tr("Kitob qo'shildi")+'. '+tr("Ba'zi qismlar tahlil qilinmadi")+': '+skip); });
-    })
-    .catch(function(e){ P(''); var m=e&&e.message; toast(m==='empty'?tr("Faylda matn topilmadi (skaner qilingan PDF?)"):m==='nochap'?tr("AI kitobdan test tuza olmadi. Boshqa fayl bilan urinib ko'ring."):tr('Xatolik: AI tahlili bajarilmadi')+' ('+(m||'')+')'); })
+    var b={id:'b'+Date.now().toString(36),title:title,author:$('#lbAuthor').value.trim(),cat:$('#lbCat').value,url:$('#lbUrl').value.trim(),ch:0,q:0,ts:Date.now()}, tests={chapters:[]}, note='', p=Promise.resolve();
+    if(f){
+      b.mime=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':'text/plain'); b.fn=f.name;
+      p=p.then(function(){ P(tr('Muqova tayyorlanmoqda')+'...'); return coverOf(f); }).then(function(c){ b.cover=c; P(tr('Fayl yuklanmoqda')+'...'); return b64OfFile(f); })
+        .then(function(s64){ return fileSave(b.id,s64); }).then(function(n){ b.fp=n; });
+      if(useAi) p=p.then(function(){
+        return fileText(f,P).then(function(t){ t=t.trim(); if(t.length<500) throw new Error('empty'); return analyze(chunkText(t,28000),key,P); }).then(function(ch){
+          if(!ch.length){ note=tr('AI test tuza olmadi, kitob testsiz joylandi'); return; }
+          tests={chapters:ch}; b.ch=ch.length; b.q=ch.reduce(function(a,c){return a+c.questions.length},0); if(ch.skipped) note=tr("Ba'zi qismlar tahlil qilinmadi")+': '+ch.skipped;
+        },function(){ note=tr('AI test tuza olmadi, kitob testsiz joylandi'); });
+      });
+    }
+    p.then(function(){
+      lbPend={b:b,t:tests}; lsPut('myschool-lbpend',lbPend);
+      ['lbTitle','lbAuthor','lbUrl','lbFile'].forEach(function(i){ $('#'+i).value=''; }); $('#lbAi').checked=false;
+      return lbPublish(P).then(function(ok){ if(ok&&note) toast(tr("Kitob qo'shildi")+'. '+note); });
+    }).catch(function(e){ P(''); toast(e&&e.message==='big'?tr('Fayl juda katta (25 MB gacha)'):tr("Fayl yuklanmadi. Internetni va Firebase qoidalarida bookfiles yozish ruxsatini tekshiring.")); })
     .then(function(){ lbBusy=false; $('#lbAdd').disabled=false; try{ wl&&wl.release(); }catch(e){} });
   });
   $('#libBox').addEventListener('click',function(e){
     var t=e.target.closest('[data-tst]'); if(t){ openTst(t.getAttribute('data-tst')); return; }
+    var rd=e.target.closest('[data-rd]'); if(rd){ openRead(rd.getAttribute('data-rd')); return; }
+    var dl=e.target.closest('[data-dl]'); if(dl){ dlBook(dl.getAttribute('data-dl')); return; }
     var d=e.target.closest('[data-ldel]'); if(d&&confirm(tr("Kitob va testlari o'chirilsinmi?"))) libDel(d.getAttribute('data-ldel')).then(function(){ libLoad(renderInits); }).catch(function(){ toast(tr("O'chirib bo'lmadi")); });
   });
   /* --- test sheet: book -> chapter -> count + difficulty -> quiz --- */
