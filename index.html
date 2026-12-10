@@ -906,7 +906,6 @@ html.xm .side{padding-top:60px}
 .fab.ai.drag,.fab.ai.over{animation:none}
 @keyframes aiBob{50%{margin-top:-4px}}
 @media (min-width:880px){.fab.ai{bottom:100px}}
-body[data-v="kutubxona"] .fab.ai{display:grid}
 /* AI test sheet */
 .tst{display:flex;flex-direction:column;gap:12px}
 .tst-h{display:flex;align-items:center;gap:10px}
@@ -920,6 +919,14 @@ body[data-v="kutubxona"] .fab.ai{display:grid}
 .tst .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .tst .bar i{display:block;height:100%;background:var(--brand)}
 .tst .num{width:84px}
+.admdock{margin:0 0 16px;padding:12px 14px}
+.admdock>summary{cursor:pointer;font-weight:800;color:var(--brand-text);list-style:none}
+.admdock>summary::-webkit-details-marker{display:none}
+.admdock>summary::before{content:"\2699\FE0F  "}
+.admdock[open]>summary{margin-bottom:12px}
+.admdock.full{padding:0;border:0;background:none;box-shadow:none}
+.admdock.full>summary{display:none}
+.uact{font-size:12.5px;margin-top:8px;line-height:1.7}
 </style>
 
 
@@ -1109,11 +1116,24 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
           </div>
         </div>
         <div class="tabs-f ico" id="tbFilter" role="group" aria-label="Turi bo'yicha">
-          <button type="button" data-tb="loyiha" aria-pressed="true" aria-label="Loyihalar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 5.5 5 10l-2 4H9l-2-4c0-4.5 2-8 5-10z"/><circle cx="12" cy="10" r="2"/><path d="M9 16l-3 4 4-1M15 16l3 4-4-1"/></svg></button>
+          <button type="button" data-tb="lib" aria-pressed="true" aria-label="Kutubxona"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zM9 4h3v16H9zM14.5 5.2l2.9-.8 3.6 15-2.9.8z"/><path d="M3 20h18"/></svg></button>
+          <button type="button" data-tb="loyiha" aria-pressed="false" aria-label="Loyihalar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 5.5 5 10l-2 4H9l-2-4c0-4.5 2-8 5-10z"/><circle cx="12" cy="10" r="2"/><path d="M9 16l-3 4 4-1M15 16l3 4-4-1"/></svg></button>
           <button type="button" data-tb="kurs" aria-pressed="false" aria-label="Kurslar"><span data-ic="cap"></span></button>
           <button type="button" data-tb="klub" aria-pressed="false" aria-label="Klublar"><span data-ic="users"></span></button>
         </div>
-        <p class="tb-lbl" id="tbLbl">Loyihalar</p>
+        <p class="tb-lbl" id="tbLbl">Kutubxona</p>
+        <div class="card adm" id="libAdm" hidden>
+          <b>Kitob qo'shish</b>
+          <label>Nomi<input class="field" id="lbTitle" maxlength="120"></label>
+          <label>Muallif<input class="field" id="lbAuthor" maxlength="80"></label>
+          <label>Toifa<select class="field" id="lbCat"><option value="til">Tillar</option><option value="talim">Ta'lim</option><option value="imtihon">Imtihonga tayyorgarlik</option><option value="badiiy">Badiiy adabiyot</option></select></label>
+          <label>O'qish havolasi (ixtiyoriy)<input class="field" id="lbUrl" type="url" placeholder="https://"></label>
+          <label>Kitob fayli (PDF yoki TXT) &mdash; AI o'zi tahlil qilib, bob bo'yicha test tuzadi<input class="field" id="lbFile" type="file" accept=".pdf,.txt,text/plain,application/pdf"></label>
+          <button type="button" class="btn" id="lbAdd">Qo'shish va AI tahlili</button>
+          <p class="hint" id="lbProg" aria-live="polite"></p>
+        </div>
+        <div class="lib-cats" id="libCats"></div>
+        <div class="list" id="libBox"></div>
         <div class="list" id="tbBox"></div>
         <div class="tb-ideas" id="tbIdeas" hidden></div>
       </section>
@@ -1146,23 +1166,6 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
           <button type="button" class="btn idea-send" id="gSend"><span data-ic="send"></span><span>Yuborish</span></button>
           <p class="idea-note"><span data-ic="info"></span><span>Sizning g'oyangiz maktab ma'muriyatiga yuboriladi.</span></p>
         </div>
-      </section>
-
-      <!-- Kutubxona -->
-      <section class="view" data-view="kutubxona" hidden>
-        <div class="head"><div><h1>Kutubxona</h1><p>Kitoblar va o'quv materiallari. Istalgan kitob bo'yicha AI yordamida bobma-bob test ishlang.</p></div></div>
-        <div class="card adm" id="libAdm" hidden>
-          <b>Kitob qo'shish</b>
-          <label>Nomi<input class="field" id="lbTitle" maxlength="120"></label>
-          <label>Muallif<input class="field" id="lbAuthor" maxlength="80"></label>
-          <label>Toifa<select class="field" id="lbCat"><option value="til">Tillar</option><option value="talim">Ta'lim</option><option value="imtihon">Imtihonga tayyorgarlik</option><option value="badiiy">Badiiy adabiyot</option></select></label>
-          <label>O'qish havolasi (ixtiyoriy)<input class="field" id="lbUrl" type="url" placeholder="https://"></label>
-          <label>Kitob fayli (PDF yoki TXT) &mdash; AI o'zi tahlil qilib, bob bo'yicha test tuzadi<input class="field" id="lbFile" type="file" accept=".pdf,.txt,text/plain,application/pdf"></label>
-          <button type="button" class="btn" id="lbAdd">Qo'shish va AI tahlili</button>
-          <p class="hint" id="lbProg" aria-live="polite"></p>
-        </div>
-        <div class="lib-cats" id="libCats"></div>
-        <div class="list" id="libBox"></div>
       </section>
 
       <!-- Reyting -->
@@ -1244,6 +1247,7 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
             <button type="button" class="btn ghost small" id="aOut">Chiqish</button>
           </div>
         </div>
+        <details class="card admdock full" id="admDock" open><summary>Admin</summary>
         <div class="tabs-f" id="aTabs" role="group" aria-label="Bo'lim">
           <button type="button" data-atype="news" aria-pressed="true">Yangiliklar</button>
           <button type="button" data-atype="events" aria-pressed="false">Bellashuvlar</button>
@@ -1253,6 +1257,7 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
           <button type="button" data-atype="hero" aria-pressed="false">Bosh sahifa</button>
           <button type="button" data-atype="users" aria-pressed="false">Foydalanuvchilar</button>
           <button type="button" data-owner data-atype="schools" aria-pressed="false">Maktablar</button>
+          <button type="button" data-atype="faq" aria-pressed="false">Savollar</button>
         </div>
         <div class="card adm" id="aForm">
           <label>Maktab<select class="field" id="aSchool"></select></label>
@@ -1274,6 +1279,7 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
         </div>
         <h2 class="sub" id="aListTitle">Siz joylagan yangiliklar</h2>
         <div id="aList"></div>
+        </details>
         
       </section>
 
@@ -1484,6 +1490,16 @@ window.fmtPhone=function(d){ return '+998 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.
     if(!DBU||!fb||!fb.currentUser) return Promise.resolve(true);
     return fb.currentUser.getIdToken().then(function(t){ return fetch(DBU+'/users/'+encodeURIComponent(u.uid)+'.json?auth='+t,{method:'PATCH',body:JSON.stringify(r)}).then(function(x){ if(!x.ok) console.warn('MySchool: user not saved (HTTP '+x.status+'). Check Firebase Realtime Database rules.'); return x.ok; }); }).catch(function(e){ console.warn('MySchool: user save failed',e); return false; });
   }
+  /* Activity: each visit is saved as /activity/<uid>/<visit> = {s:start, e:last time seen}, so the admin can see when a user was active */
+  (function(){
+    var vid=Date.now().toString(36), t0=Date.now(), last=0;
+    function beat(){
+      var u=cur; if(demo||!u||!u.uid||document.hidden||!DBU||!fb||!fb.currentUser||isAdminUser(u)) return;
+      var n=Date.now(); if(n-last<50000) return; last=n;
+      fb.currentUser.getIdToken().then(function(t){ return fetch(DBU+'/activity/'+encodeURIComponent(u.uid)+'/'+vid+'.json?auth='+t,{method:'PUT',body:JSON.stringify({s:t0,e:n})}); }).catch(function(){});
+    }
+    setInterval(beat,60000); document.addEventListener('visibilitychange',beat); setTimeout(beat,5000);
+  })();
   /* resolves {ok:true,data:<record or null>}; ok:false means the database could not be reached */
   function remoteGet(u){
     if(demo||!DBU||!fb||!fb.currentUser) return Promise.resolve({ok:false,data:null});
@@ -1743,6 +1759,12 @@ window.fmtPhone=function(d){ return '+998 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.
   var SCH0='33-maktab';
   function schKey(x){ x=String(x||'').trim().toLowerCase(); var m=/\d+/.exec(x); return m?m[0]:x; }
   `Yuklanmoqda|Загрузка|Loading|Жүктелуде
+Admin: bosh sahifa, foydalanuvchilar va faollik|Админ: главная, пользователи и активность|Admin: main page, users and activity|Әкімші: басты бет, пайдаланушылар және белсенділік
+Admin: yangilik qo'shish va tahrirlash|Админ: добавление и редактирование новостей|Admin: add and edit news|Әкімші: жаңалық қосу және өңдеу
+Admin: bellashuv qo'shish va tahrirlash|Админ: добавление и редактирование соревнований|Admin: add and edit competitions|Әкімші: жарыс қосу және өңдеу
+Admin: tashabbus va g'oyalarni boshqarish|Админ: управление инициативами и идеями|Admin: manage initiatives and ideas|Әкімші: бастамалар мен идеяларды басқару
+Admin: ball berish va reytingni boshqarish|Админ: начисление баллов и управление рейтингом|Admin: give points and manage the rating|Әкімші: ұпай беру және рейтингті басқару
+Admin: savollarni qo'shish, javob berish va o'chirish|Админ: добавление, ответы и удаление вопросов|Admin: add, answer and remove questions|Әкімші: сұрақ қосу, жауап беру және өшіру
 Katta orzular kichik qadamlar bilan|Большие мечты начинаются с|Big dreams start with|Үлкен армандар
 boshlanadi!|маленьких шагов!|small steps!|кішкентай қадамдардан басталады!
 Katta orzular kichik qadamlar bilan boshlanadi!|Большие мечты начинаются с маленьких шагов!|Big dreams start with small steps!|Үлкен армандар кішкентай қадамдардан басталады!
@@ -2179,7 +2201,6 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     {id:'yangiliklar',label:'Yangiliklar',tab:'Yangilik',icon:'news'},
     {id:'bellashuvlar',label:'Kelayotgan bellashuvlar',tab:'Bellashuv',icon:'trophy'},
     {id:'tashabbuslar',label:'Tashabbuslar',tab:'Tashabbus',icon:'bulb'},
-    {id:'kutubxona',label:'Kutubxona',tab:'Kutubxona',icon:'book'},
     {id:'reyting',label:'Reyting',tab:'Natijalar',icon:'chart'},
     {id:'savollar',label:'Savollar',tab:null,icon:'help'},
     {id:'profil',label:'Mening profilim',tab:'Profil',icon:'user'},
@@ -2190,7 +2211,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     $('#nav').innerHTML=VIEWS.filter(function(v){return v.id!=='arizalar'}).map(function(v){
       return '<button type="button" data-go="'+v.id+'">'+ic(v.icon)+'<span>'+tr(v.label)+'</span></button>';
     }).join('');
-    $('#tabs').innerHTML=['asosiy','yangiliklar','tashabbuslar','bellashuvlar','kutubxona','reyting'].map(function(id){
+    $('#tabs').innerHTML=['asosiy','yangiliklar','tashabbuslar','bellashuvlar','reyting'].map(function(id){
       var v=VIEWS.filter(function(x){return x.id===id})[0];
       if(id==='tashabbuslar') return '<button type="button" class="tab-c" data-go="'+v.id+'" aria-label="'+tr(v.label)+'"><span class="cb">'+ic(v.icon)+'</span></button>';
       return '<button type="button" data-go="'+v.id+'" aria-label="'+tr(v.label)+'">'+ic(v.icon)+'<span>'+tr(v.tab)+'</span></button>';
@@ -2209,14 +2230,16 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   function mineSch(x){ return schKey(x||SCH0)===admKey(); }
   function syncAdminNav(){
     var b=$('#nav [data-go="arizalar"]'); if(b) b.hidden=!isAdmin;
-    $$('[data-go="admin"]').forEach(function(x){ x.hidden=!isAdmin; x.style.display=isAdmin?'':'none'; });
+    $$('[data-go="admin"]').forEach(function(x){ x.hidden=true; x.style.display='none'; });
+    $$('[data-go="profil"]').forEach(function(x){ x.hidden=!!isAdmin; x.style.display=isAdmin?'none':''; });
     $$('#aTabs [data-owner]').forEach(function(x){ x.hidden=!isOwner(); });
     var pc=$('#pfCard'); if(pc) pc.classList.toggle('adm',!!isAdmin);
     var pe=$('#pfEdit'); if(pe) pe.hidden=isAdmin&&!isOwner();
     if(!isOwner()&&cur==='schools'){ cur='news'; applyType(); }
+    try{ dockTo(curView); }catch(e){}
   }
   window.__msSetAdmin=function(v){
-    v=!!v&&!GUEST; if(v===isAdmin) return; isAdmin=v; syncAdminNav();
+    v=!!v&&!GUEST; if(v===isAdmin) return; isAdmin=v; syncAdminNav(); if(v&&(curView==='admin'||curView==='profil')) go('asosiy'); else dockTo(curView);
     if(!v&&(curView==='admin'||curView==='arizalar')) go('asosiy');
     if(typeof rebuildAll==='function'){ try{ rebuildAll(); }catch(e){} }
   };
@@ -2225,7 +2248,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     profile.name='Admin'; profile.klass=''; profile.school=(sc==='*')?'':sc;
     try{ localStorage.setItem('myschool-profile',JSON.stringify(profile)); }catch(e){}
     re.sch=''; rs.sch=''; rs.cls=null;
-    syncAdminNav(); applyType(); fillProfile(); rebuildAll();
+    syncAdminNav(); applyType(); fillProfile(); rebuildAll(); dockTo(curView);
   };
   function valid(id){return id==='admin'||id==='goya'||VIEWS.some(function(v){return v.id===id})}
   var pendAps='';
@@ -2233,6 +2256,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     var prev=curView;
     if(!valid(id)) id='asosiy';
     if((id==='admin'||id==='arizalar')&&!isAdmin){ if(curView!==id&&document.documentElement.classList.contains('authed')) toast(tr("Admin paneliga faqat admin hisobi kira oladi.")); id='asosiy'; try{ location.hash='asosiy'; }catch(e){} }
+    if(isAdmin&&(id==='admin'||id==='profil')){ id='asosiy'; try{ location.hash='asosiy'; }catch(e){} }
     if(id==='goya'&&(GUEST||isAdmin)){ guestBlock(isAdmin?'admin':'idea'); id='tashabbuslar'; try{ location.hash='tashabbuslar'; }catch(e){} }
     $$('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==id});
     $$('#nav [data-go],#tabs [data-go]').forEach(function(b){
@@ -2240,8 +2264,8 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     });
     closeNotes(); closeLang(); closeUser(); curView=id; document.body.setAttribute('data-v',id); var tbk=$('#topBack'); if(tbk) tbk.hidden=id!=='goya';
     if(id==='bellashuvlar'||id==='tashabbuslar') refreshApps();
-    if(id==='tashabbuslar') loadTbIdeas();
-    if(id==='kutubxona'){ renderLib(); libLoad(renderLib); }
+    if(id==='tashabbuslar'){ loadTbIdeas(); libLoad(renderInits); }
+    dockTo(id);
     if(id==='arizalar'){ if(pendAps){ apSel=pendAps; apFil='all'; } else if(prev!=='arizalar'){ apSel=''; apFil='all'; } renderApps(); }
     window.scrollTo(0,0);
   }
@@ -2400,11 +2424,13 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
 
   /* ---------- Initiatives ---------- */
   var INITS=[];
-  var tbCat='loyiha', libCat='all';
-  var TB_LBL={loyiha:'Loyihalar',kurs:'Kurslar',klub:'Klublar'};
+  var tbCat='lib', libCat='all';
+  var TB_LBL={lib:'Kutubxona',loyiha:'Loyihalar',kurs:'Kurslar',klub:'Klublar'};
   var LIB_CATS=[['all','Barchasi'],['til','Tillar'],['talim',"Ta'lim"],['imtihon',"Imtihonga tayyorgarlik"],['badiiy','Badiiy adabiyot']];
   function renderInits(){
     $('#tbLbl').textContent=tr(TB_LBL[tbCat]||'');
+    var isLib=tbCat==='lib'; $('#libAdm').hidden=!(isLib&&isAdmin); $('#libCats').hidden=!isLib; $('#libBox').hidden=!isLib; $('#tbBox').hidden=isLib;
+    if(isLib){ renderLib(); return; }
     var r=INITS.filter(function(t){return tbCat==='all'||t.cls===tbCat});
     $('#tbBox').innerHTML=!r.length?'<p class="card empty">'+tr("Hozircha tashabbuslar yo'q.")+'</p>':r.map(function(t){
       return '<article class="card ev">'+thumb(t)+'<div style="min-width:0"><span class="chip '+t.cls+'">'+tr(t.cat)+'</span><h3>'+t.title+'</h3>'+
@@ -3387,7 +3413,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
       '<span class="date">Telefon: '+esc(u.phone||'—')+'</span>'+
       '<span class="date">Google email: '+esc(u.email||'—')+'</span>'+
       '<span class="date">Ro\'yxatdan o\'tgan: '+fmtTs(u.ts)+' · Oxirgi kirish: '+fmtTs(u.lastLogin)+'</span></div>'+
-      (u.uid?'<div class="act"><button type="button" class="pill'+(u.banned?'':' solid')+'" data-uban="'+esc(u.uid)+'">'+(u.banned?'Blokdan chiqarish':'Bloklash')+'</button>'+(FB.url&&isOwner()?'<button type="button" class="pill" data-udel="'+esc(u.uid)+'">O\'chirish</button>':'')+'</div>':'')+dots+'</div>';
+      (u.uid?'<div class="act"><button type="button" class="pill'+(u.banned?'':' solid')+'" data-uban="'+esc(u.uid)+'">'+(u.banned?'Blokdan chiqarish':'Bloklash')+'</button>'+(FB.url&&isOwner()?'<button type="button" class="pill" data-udel="'+esc(u.uid)+'">O\'chirish</button>':'')+'<button type="button" class="pill" data-uact="'+esc(u.uid)+'">Faollik</button></div><div class="uact" hidden></div>':'')+dots+'</div>';
   }
   /* VIP: only the main admin can give or take it away (the Firebase rules enforce this too) */
   function setVip(uid,on){
@@ -3734,6 +3760,39 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     }
   });
 
+  /* ---------- Admin tools inside each section ---------- */
+  var DOCK={asosiy:['hero','users','schools'],savollar:['faq'],yangiliklar:['news'],bellashuvlar:['events'],tashabbuslar:['inits','ideas'],reyting:['rating']};
+  var DOCK_LBL={asosiy:'Admin: bosh sahifa, foydalanuvchilar va faollik',yangiliklar:"Admin: yangilik qo'shish va tahrirlash",bellashuvlar:"Admin: bellashuv qo'shish va tahrirlash",tashabbuslar:"Admin: tashabbus va g'oyalarni boshqarish",reyting:'Admin: ball berish va reytingni boshqarish',savollar:"Admin: savollarni qo'shish, javob berish va o'chirish"};
+  function dockTo(id){
+    var d=$('#admDock'); if(!d||!DOCK) return;
+    var types=DOCK[id], home=$('[data-view="admin"]');
+    if(!isAdmin||!types){
+      if(home&&d.parentNode!==home){ home.appendChild(d); }
+      d.classList.add('full'); d.open=true;
+      $$('#aTabs button').forEach(function(b){ b.hidden=b.hasAttribute('data-owner')&&!isOwner(); }); $('#aTabs').hidden=false;
+      return;
+    }
+    var sec=$('[data-view="'+id+'"]'), moved=d.parentNode!==sec;
+    if(moved){ sec.insertBefore(d,sec.children[1]||null); d.open=true; }
+    d.classList.remove('full'); d.firstElementChild.textContent=tr(DOCK_LBL[id]);
+    types=types.filter(function(t){ var b=$('#aTabs [data-atype="'+t+'"]'); return b&&!(b.hasAttribute('data-owner')&&!isOwner()); });
+    $$('#aTabs button').forEach(function(b){ b.hidden=types.indexOf(b.getAttribute('data-atype'))<0; });
+    $('#aTabs').hidden=types.length<2;
+    if(types.indexOf(cur)<0){ cur=types[0]; applyType(); } else if(moved) applyType();
+  }
+  $('#aList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-uact]'); if(!b) return;
+    var box=b.parentNode.nextElementSibling; if(!box||!box.classList.contains('uact')) return;
+    if(!box.hidden){ box.hidden=true; return; }
+    box.hidden=false; box.textContent=tr('Yuklanmoqda')+'...';
+    if(!FB.url){ box.textContent=tr('Demo rejim: faollik tarixi yoq.'); return; }
+    ensureToken().then(function(){ return fetch(FB.url+'/activity/'+encodeURIComponent(b.getAttribute('data-uact'))+'.json?auth='+token); }).then(okj).then(function(d){
+      var a=Object.keys(d||{}).map(function(k){return d[k]}).sort(function(x,y){return y.s-x.s});
+      if(!a.length){ box.textContent=tr("Faollik tarixi hali yo'q."); return; }
+      box.innerHTML='<b>'+tr('Oxirgi faollik')+': '+fmtTs(a[0].e)+'</b><br>'+a.slice(0,15).map(function(v){ return fmtTs(v.s)+' &rarr; '+Math.max(1,Math.round((v.e-v.s)/60000))+' '+tr('daq'); }).join('<br>');
+    }).catch(function(){ box.textContent=tr('Yuklab olinmadi. Firebase qoidalarini tekshiring.'); });
+  });
+
   /* ---------- Library + AI tests ---------- */
   /* Set your AI server address here (see ai-server/worker.js), e.g. 'https://myschool-ai.yourname.workers.dev' */
   var AI_URL=(window.MS_AI_URL||'https://damp-heart-ce79.myschool33-project.workers.dev').replace(/\/$/,'');
@@ -3759,7 +3818,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     return ensureToken().then(function(){ return Promise.all(['library','tests'].map(function(p){ return fetch(FB.url+'/'+p+'/'+id+'.json?auth='+token,{method:'DELETE'}).then(okj); })); });
   }
   function renderLib(){
-    var cb=$('#libCats'); if(!cb) return;
+    var cb=$('#libCats'); if(!cb||tbCat!=='lib') return;
     $('#libAdm').hidden=!isAdmin;
     cb.innerHTML=LIB_CATS.map(function(c){ return '<button type="button" class="pill" data-lc="'+c[0]+'" aria-pressed="'+(libCat===c[0])+'">'+tr(c[1])+'</button>'; }).join('');
     var r=LIBR.filter(function(b){ return libCat==='all'||b.cat===libCat; });
@@ -3779,7 +3838,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     return (window.pdfjsLib?Promise.resolve():loadScript(PDFJS+'pdf.min.js')).then(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'; return f.arrayBuffer(); })
       .then(function(buf){ return pdfjsLib.getDocument({data:buf}).promise; }).then(function(pdf){
         var out=[], p=Promise.resolve();
-        for(var n=1;n<=pdf.numPages;n++){ (function(n){ p=p.then(function(){ return pdf.getPage(n); }).then(function(pg){ return pg.getTextContent(); }).then(function(c){ out.push(c.items.map(function(i){return i.str}).join(' ')); if(n%10===0) prog(tr("PDF o'qilmoqda")+' '+n+'/'+pdf.numPages); }); })(n); }
+        for(var n=1;n<=pdf.numPages;n++){ (function(n){ p=p.then(function(){ return pdf.getPage(n); }).then(function(pg){ return pg.getTextContent(); }).then(function(c){ out.push(c.items.map(function(i){return i.str}).join(' ')); prog(tr("PDF o'qilmoqda")+' '+n+'/'+pdf.numPages); }); })(n); }
         return p.then(function(){ return out.join('\n\n'); });
       });
   }
@@ -3794,6 +3853,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   }
   function aiPost(text,prev,i,n,key,tries){
     return fetch(AI_URL+'/chunk',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({text:text,prev:prev,part:i+1,parts:n})}).then(function(r){
+      if((r.status===429||r.status>=500)&&tries<5){ var pe=$('#lbProg'); if(pe) pe.textContent=tr('AI band, qayta urinilmoqda')+' ('+(tries+1)+'/5)'; }
       if((r.status===429||r.status>=500)&&tries<5) return new Promise(function(ok){ setTimeout(ok,2500*Math.pow(2,tries)); }).then(function(){ return aiPost(text,prev,i,n,key,tries+1); });
       if(!r.ok) throw new Error('AI '+r.status); return r.json();
     });
@@ -3801,6 +3861,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   /* The book is cut into sections; each section is analysed in turn (with retry/back-off if the AI limit is hit) and chapters that continue across sections are merged. */
   function analyze(chunks,key,prog){
     var chapters=[], i=0;
+    prog(tr('AI tahlil qilmoqda')+' 0/'+chunks.length+' ('+tr('kuting, bir necha daqiqa ketishi mumkin')+')');
     function one(){
       if(i>=chunks.length) return Promise.resolve(chapters);
       var prev=chapters.length?chapters[chapters.length-1].title:'';
@@ -3831,13 +3892,13 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
       if(f&&!ch.length) throw new Error('nochap');
       var b={id:'b'+Date.now().toString(36),title:title,author:$('#lbAuthor').value.trim(),cat:$('#lbCat').value,url:$('#lbUrl').value.trim(),ch:ch.length,q:ch.reduce(function(a,c){return a+c.questions.length},0),ts:Date.now()};
       P(tr('Saqlanmoqda')+'...'); return libSave(b,{chapters:ch});
-    }).then(function(){ P(''); toast(tr("Kitob qo'shildi")); ['lbTitle','lbAuthor','lbUrl','lbFile'].forEach(function(i){ $('#'+i).value=''; }); libLoad(renderLib); })
-    .catch(function(e){ P(''); toast(e&&e.message==='empty'?tr("Faylda matn topilmadi (skaner qilingan PDF?)"):tr('Xatolik: AI tahlili bajarilmadi')); })
+    }).then(function(){ P(''); toast(tr("Kitob qo'shildi")); ['lbTitle','lbAuthor','lbUrl','lbFile'].forEach(function(i){ $('#'+i).value=''; }); libLoad(renderInits); })
+    .catch(function(e){ P(''); toast(e&&e.message==='empty'?tr("Faylda matn topilmadi (skaner qilingan PDF?)"):tr('Xatolik: AI tahlili bajarilmadi')+' ('+((e&&e.message)||'')+')'); })
     .then(function(){ lbBusy=false; $('#lbAdd').disabled=false; });
   });
   $('#libBox').addEventListener('click',function(e){
     var t=e.target.closest('[data-tst]'); if(t){ openTst(t.getAttribute('data-tst')); return; }
-    var d=e.target.closest('[data-ldel]'); if(d&&confirm(tr("Kitob va testlari o'chirilsinmi?"))) libDel(d.getAttribute('data-ldel')).then(function(){ libLoad(renderLib); }).catch(function(){ toast(tr("O'chirib bo'lmadi")); });
+    var d=e.target.closest('[data-ldel]'); if(d&&confirm(tr("Kitob va testlari o'chirilsinmi?"))) libDel(d.getAttribute('data-ldel')).then(function(){ libLoad(renderInits); }).catch(function(){ toast(tr("O'chirib bo'lmadi")); });
   });
   /* --- test sheet: book -> chapter -> count + difficulty -> quiz --- */
   var T={}, tb=$('#tstBody');
