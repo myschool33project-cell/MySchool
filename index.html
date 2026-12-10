@@ -1130,6 +1130,7 @@ v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q
           <label>O'qish havolasi (ixtiyoriy)<input class="field" id="lbUrl" type="url" placeholder="https://"></label>
           <label>Kitob fayli (PDF yoki TXT) &mdash; AI o'zi tahlil qilib, bob bo'yicha test tuzadi<input class="field" id="lbFile" type="file" accept=".pdf,.txt,text/plain,application/pdf"></label>
           <button type="button" class="btn" id="lbAdd">Qo'shish va AI tahlili</button>
+          <button type="button" class="btn ghost" id="lbRetry" hidden>Tayyor kitobni qayta joylash</button>
           <p class="hint" id="lbProg" aria-live="polite"></p>
         </div>
         <div class="lib-cats" id="libCats"></div>
@@ -1759,6 +1760,10 @@ window.fmtPhone=function(d){ return '+998 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.
   var SCH0='33-maktab';
   function schKey(x){ x=String(x||'').trim().toLowerCase(); var m=/\d+/.exec(x); return m?m[0]:x; }
   `Yuklanmoqda|Загрузка|Loading|Жүктелуде
+Tayyor kitobni qayta joylash|Опубликовать готовую книгу ещё раз|Publish the ready book again|Дайын кітапты қайта жариялау
+Ba'zi qismlar tahlil qilinmadi|Некоторые части не удалось проанализировать|Some parts could not be analysed|Кейбір бөліктер талданбады
+AI kitobdan test tuza olmadi. Boshqa fayl bilan urinib ko'ring.|ИИ не смог составить тест по книге. Попробуйте другой файл.|The AI could not make a test from this book. Try another file.|ЖИ кітаптан тест құра алмады. Басқа файлмен көріңіз.
+Kitob va testlar tayyor, lekin saqlanmadi. Internetni va Firebase qoidalarida library/tests yozish ruxsatini tekshiring.|Книга и тесты готовы, но не сохранились. Проверьте интернет и разрешение на запись library/tests в правилах Firebase.|The book and tests are ready but were not saved. Check the internet and the write permission for library/tests in the Firebase rules.|Кітап пен тесттер дайын, бірақ сақталмады. Интернетті және Firebase ережелеріндегі library/tests жазу рұқсатын тексеріңіз.
 Admin: bosh sahifa, foydalanuvchilar va faollik|Админ: главная, пользователи и активность|Admin: main page, users and activity|Әкімші: басты бет, пайдаланушылар және белсенділік
 Admin: yangilik qo'shish va tahrirlash|Админ: добавление и редактирование новостей|Admin: add and edit news|Әкімші: жаңалық қосу және өңдеу
 Admin: bellashuv qo'shish va tahrirlash|Админ: добавление и редактирование соревнований|Admin: add and edit competitions|Әкімші: жарыс қосу және өңдеу
@@ -3858,6 +3863,13 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
       if(!r.ok) throw new Error('AI '+r.status); return r.json();
     });
   }
+  function fixQ(q){
+    if(!q||!q.q||!Array.isArray(q.options)||q.options.length<2) return null;
+    var a=q.answer; if(typeof a==='string'){ var t=a.trim(); a=/^[A-Za-z]$/.test(t)?t.toUpperCase().charCodeAt(0)-65:(/^\d+$/.test(t)?+t:q.options.indexOf(t)); }
+    if(typeof a!=='number'||a<0||a>=q.options.length) return null;
+    var d=String(q.difficulty||'').toLowerCase(); if(!/^(easy|medium|hard)$/.test(d)) d='medium';
+    return {q:String(q.q),options:q.options.map(String),answer:a,difficulty:d,explanation:q.explanation||''};
+  }
   /* The book is cut into sections; each section is analysed in turn (with retry/back-off if the AI limit is hit) and chapters that continue across sections are merged. */
   function analyze(chunks,key,prog){
     var chapters=[], i=0;
@@ -3867,17 +3879,28 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
       var prev=chapters.length?chapters[chapters.length-1].title:'';
       return aiPost(chunks[i],prev,i,chunks.length,key,0).then(function(r){
         (r.chapters||[]).forEach(function(c){
-          var qs=(c.questions||[]).filter(function(q){ return q&&q.q&&Array.isArray(q.options)&&q.options.length>1&&q.answer>=0&&q.answer<q.options.length&&/^(easy|medium|hard)$/.test(q.difficulty); });
+          var qs=(c.questions||[]).map(fixQ).filter(Boolean);
           if(!c.title||!qs.length) return;
           var last=chapters[chapters.length-1];
           if(last&&norm(last.title)===norm(c.title)) last.questions=last.questions.concat(qs); else chapters.push({id:'c'+(chapters.length+1),title:c.title,questions:qs});
         });
         i++; prog(tr('AI tahlil qilmoqda')+' '+i+'/'+chunks.length); return one();
-      });
+      },function(){ chapters.skipped=(chapters.skipped||0)+1; i++; prog(tr('AI tahlil qilmoqda')+' '+i+'/'+chunks.length); return one(); });
     }
     return one();
   }
-  var lbBusy=false;
+  var lbBusy=false, lbPend=lsGet('myschool-lbpend'); if(!lbPend||!lbPend.b) lbPend=null;
+  function lbRetryUI(){ var r=$('#lbRetry'); if(r) r.hidden=!lbPend; }
+  /* Publishing is a separate step: if it fails, the analysed book and its tests are kept and can be published again without a new AI run. */
+  function lbPublish(P){
+    if(!lbPend) return Promise.resolve(false);
+    P(tr('Saqlanmoqda')+'...');
+    return libSave(lbPend.b,lbPend.t).then(function(){
+      lbPend=null; try{ localStorage.removeItem('myschool-lbpend'); }catch(e){} lbRetryUI(); P(''); toast(tr("Kitob qo'shildi")); libLoad(renderInits); return true;
+    },function(){ lbRetryUI(); P(tr("Kitob va testlar tayyor, lekin saqlanmadi. Internetni va Firebase qoidalarida library/tests yozish ruxsatini tekshiring.")); return false; });
+  }
+  lbRetryUI();
+  $('#lbRetry').addEventListener('click',function(){ if(lbBusy||!isAdmin) return; lbBusy=true; this.disabled=true; var me=this; lbPublish(function(m){ $('#lbProg').textContent=m; }).then(function(){ lbBusy=false; me.disabled=false; }); });
   $('#lbAdd').addEventListener('click',function(){
     if(lbBusy||!isAdmin) return;
     var title=$('#lbTitle').value.trim(), f=$('#lbFile').files[0], P=function(m){ $('#lbProg').textContent=m; };
@@ -3887,14 +3910,16 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
       if(!AI_URL){ toast(tr('AI server ulanmagan (AI_URL)')); return; }
       key=sessionStorage.getItem('ms-aikey')||prompt('AI server admin kaliti')||''; if(!key) return; try{ sessionStorage.setItem('ms-aikey',key); }catch(e){}
     }
-    lbBusy=true; $('#lbAdd').disabled=true;
+    lbBusy=true; $('#lbAdd').disabled=true; var wl=null; try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){ wl=w; },function(){}); }catch(e){}
     (f?fileText(f,P).then(function(t){ t=t.trim(); if(t.length<500) throw new Error('empty'); return analyze(chunkText(t,28000),key,P); }):Promise.resolve([])).then(function(ch){
       if(f&&!ch.length) throw new Error('nochap');
       var b={id:'b'+Date.now().toString(36),title:title,author:$('#lbAuthor').value.trim(),cat:$('#lbCat').value,url:$('#lbUrl').value.trim(),ch:ch.length,q:ch.reduce(function(a,c){return a+c.questions.length},0),ts:Date.now()};
-      P(tr('Saqlanmoqda')+'...'); return libSave(b,{chapters:ch});
-    }).then(function(){ P(''); toast(tr("Kitob qo'shildi")); ['lbTitle','lbAuthor','lbUrl','lbFile'].forEach(function(i){ $('#'+i).value=''; }); libLoad(renderInits); })
-    .catch(function(e){ P(''); toast(e&&e.message==='empty'?tr("Faylda matn topilmadi (skaner qilingan PDF?)"):tr('Xatolik: AI tahlili bajarilmadi')+' ('+((e&&e.message)||'')+')'); })
-    .then(function(){ lbBusy=false; $('#lbAdd').disabled=false; });
+      var skip=ch.skipped||0; lbPend={b:b,t:{chapters:ch}}; lsPut('myschool-lbpend',lbPend);
+      ['lbTitle','lbAuthor','lbUrl','lbFile'].forEach(function(i){ $('#'+i).value=''; });
+      return lbPublish(P).then(function(ok){ if(ok&&skip) toast(tr("Kitob qo'shildi")+'. '+tr("Ba'zi qismlar tahlil qilinmadi")+': '+skip); });
+    })
+    .catch(function(e){ P(''); var m=e&&e.message; toast(m==='empty'?tr("Faylda matn topilmadi (skaner qilingan PDF?)"):m==='nochap'?tr("AI kitobdan test tuza olmadi. Boshqa fayl bilan urinib ko'ring."):tr('Xatolik: AI tahlili bajarilmadi')+' ('+(m||'')+')'); })
+    .then(function(){ lbBusy=false; $('#lbAdd').disabled=false; try{ wl&&wl.release(); }catch(e){} });
   });
   $('#libBox').addEventListener('click',function(e){
     var t=e.target.closest('[data-tst]'); if(t){ openTst(t.getAttribute('data-tst')); return; }
