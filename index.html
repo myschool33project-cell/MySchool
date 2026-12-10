@@ -317,26 +317,58 @@ tr.me td{color:var(--brand-text)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* Loader: open book */
-#loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:var(--bg);transition:opacity .6s ease,visibility .6s ease}
+/* Loader: book opens on its spine, then a ball lands on it */
+#loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 42%,#f8a752,#e8761c 55%,#c4570b);transition:opacity .6s ease,visibility .6s ease}
 #loader.hide{opacity:0;visibility:hidden}
-.book{position:relative;width:170px;height:112px;perspective:700px}
-.book::before{content:"";position:absolute;inset:-6px;background:var(--blue);border-radius:6px;box-shadow:var(--shadow)}
-.book::after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:rgba(0,0,0,.25);z-index:1}
-.base-l,.base-r{position:absolute;top:0;width:50%;height:100%;background:var(--surface)}
-.base-l{left:0;border-radius:3px 0 0 3px}
-.base-r{right:0;border-radius:0 3px 3px 0}
-.flip{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;background:var(--surface);border-radius:0 3px 3px 0;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,transparent 0 14px,var(--line) 14px 15px);animation:bookflip 2.4s infinite ease-in-out;z-index:2}
-.flip:nth-of-type(4){animation-delay:.35s}
-.flip:nth-of-type(5){animation-delay:.7s}
-@keyframes bookflip{0%{transform:rotateY(0deg)}55%,100%{transform:rotateY(-178deg)}}
-.book-mark{position:absolute;right:18px;top:-6px;width:12px;height:38px;background:var(--brand);z-index:3;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#loader .loader-text{color:#fff}
+.lb-scene{position:relative;width:230px;height:210px;perspective:900px;animation:lbZoom .6s 3.05s ease-in-out both}
+.lb-shadow{position:absolute;left:28px;right:28px;bottom:14px;height:18px;border-radius:50%;background:rgba(80,30,0,.35);filter:blur(7px);opacity:0;animation:lbFade .5s .35s forwards}
+.lb-book{position:absolute;left:15px;bottom:26px;width:200px;height:124px;transform-style:preserve-3d;transform:rotateX(40deg);animation:lbGrow .8s cubic-bezier(.3,1.3,.5,1) both}
+.lb-pg{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;border-radius:0 5px 5px 0}
+.lb-base{background:linear-gradient(90deg,#d9d9d9,#fff 16%,#fafafa);box-shadow:0 3px 0 #e2e2e2,0 6px 0 #cfcfcf,0 8px 0 #bdbdbd}
+.lb-leaf,.lb-cover{transform:translateZ(var(--a)) rotateY(0);animation:lbOpen .75s cubic-bezier(.45,0,.2,1) forwards}
+.lb-leaf{background:linear-gradient(90deg,#e3e3e3,#fff 18%)}
+.lb-cover{--a:3px;--b:.4px;animation-delay:.75s}
+.lb-cover i{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;background:linear-gradient(90deg,#e9e9e9,#fff 12%,#f4f4f4);box-shadow:inset 0 0 0 1px #e0e0e0}
+.lb-cover i+i{transform:rotateY(180deg);background:linear-gradient(270deg,#d9d9d9,#fff 16%);box-shadow:none}
+.lb-leaf:nth-of-type(3){--a:2.5px;--b:.9px;animation-delay:.9s}
+.lb-leaf:nth-of-type(4){--a:2px;--b:1.4px;animation-delay:1s}
+.lb-leaf:nth-of-type(5){--a:1.5px;--b:1.9px;animation-delay:1.1s}
+.lb-leaf:nth-of-type(6){--a:1px;--b:2.4px;animation-delay:1.2s}
+.lb-txt{position:absolute;top:0;width:50%;height:100%;display:flex;align-items:center;justify-content:center;font:700 62px/1 Georgia,"Times New Roman",serif;color:#f26a0f;transform:translateZ(4px);opacity:0;animation:lbFade .4s 1.6s forwards}
+.lb-txt.l{left:0;animation-delay:1.85s}.lb-txt.r{left:50%}
+.lb-ball{position:absolute;left:50%;bottom:98px;width:50px;height:50px;opacity:0;animation:lbBall 1s 2.05s both}
+.lb-ball svg{width:100%;height:100%;display:block;animation:lbSpin 1s 2.05s ease-out both}
+@keyframes lbGrow{0%{transform:scale(.3) rotateX(40deg);opacity:0}40%{opacity:1}100%{transform:rotateX(40deg)}}
+@keyframes lbZoom{to{transform:scale(1.22)}}
+@keyframes lbOpen{to{transform:translateZ(var(--b)) rotateY(-180deg)}}
+@keyframes lbFade{to{opacity:1}}
+@keyframes lbBall{0%{transform:translate(-50%,-170px);opacity:0}12%{opacity:1}50%{transform:translate(-50%,0)}66%{transform:translate(-50%,-30px)}80%{transform:translate(-50%,0)}90%{transform:translate(-50%,-8px)}100%{transform:translate(-50%,0);opacity:1}}
+@keyframes lbSpin{from{transform:rotate(-200deg)}to{transform:rotate(0)}}
+.at-scene{display:none;position:relative;width:170px;height:170px;perspective:600px}
+#loader.atom{background:var(--bg)}
+#loader.atom .loader-text{color:var(--ink)}
+#loader.atom .lb-scene{display:none}
+#loader.atom .at-scene{display:block}
+.at-core{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7b0,#ff9f1c 45%,#e8361c);box-shadow:0 0 18px 4px rgba(255,140,30,.6);animation:atPulse 1.2s ease-in-out infinite}
+.at-orb{position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--c);transform-style:preserve-3d;transform:rotateZ(var(--r)) rotateX(72deg);box-shadow:0 0 10px var(--c)}
+.at-orb i{position:absolute;inset:-2px;border-radius:50%;animation:atSpin var(--t) linear infinite}
+.at-orb i::after{content:"";position:absolute;left:50%;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 3px var(--c);transform:rotateX(-72deg)}
+.at-orb:nth-child(1){--c:#22d3ee;--r:0deg;--t:1.1s}
+.at-orb:nth-child(2){--c:#e040fb;--r:60deg;--t:1.4s}
+.at-orb:nth-child(3){--c:#7cfc00;--r:120deg;--t:1.7s}
+@keyframes atSpin{to{transform:rotate(360deg)}}
+@keyframes atPulse{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.lb-scene,.lb-book,.lb-pg,.lb-txt,.lb-ball,.lb-ball svg,.lb-shadow{animation-duration:.01s!important;animation-delay:0s!important}}
 .loader-text{font-family:var(--hand);font-size:28px;line-height:1;color:var(--ink)}
 .loader-text span{animation:ldots 1.4s infinite;opacity:.25}
 .loader-text span:nth-child(2){animation-delay:.2s}
 .loader-text span:nth-child(3){animation-delay:.4s}
 @keyframes ldots{40%{opacity:1}}
 
+.tb-lbl{margin:4px 2px 10px;font-weight:700;font-size:18px;color:var(--ink)}
+.lib-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.lib-cats [aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .chip.loyiha{background:var(--green)}
 .chip.kurs{background:var(--chip-bilim)}
 .chip.klub{background:var(--chip-ijod)}
@@ -860,16 +892,21 @@ html.xm .side{padding-top:60px}
 
 
 <div id="loader" role="status" aria-live="polite">
-  <div class="book" aria-hidden="true">
-    <div class="base-l"></div>
-    <div class="base-r"></div>
-    <div class="flip"></div>
-    <div class="flip"></div>
-    <div class="flip"></div>
-    <div class="book-mark"></div>
+  <div class="lb-scene" aria-hidden="true">
+    <div class="lb-shadow"></div>
+    <div class="lb-ball"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="23.5" fill="#fff" stroke="#222" stroke-width="2"/><path d="M25 16l8.6 6.2-3.3 10.1H19.7l-3.3-10.1z" fill="#222"/><path d="M25 16V3.5M33.6 22.2l11-4M30.3 32.3l7 9.5M19.7 32.3l-7 9.5M16.4 22.2l-11-4" stroke="#222" stroke-width="2"/></svg></div>
+    <div class="lb-book">
+      <div class="lb-pg lb-base"></div>
+      <div class="lb-pg lb-cover"><i></i><i></i></div>
+      <div class="lb-pg lb-leaf"></div><div class="lb-pg lb-leaf"></div><div class="lb-pg lb-leaf"></div><div class="lb-pg lb-leaf"></div>
+      <div class="lb-txt l">M</div><div class="lb-txt r">S</div>
+    </div>
+
   </div>
+  <div class="at-scene" aria-hidden="true"><div class="at-orb"><i></i></div><div class="at-orb"><i></i></div><div class="at-orb"><i></i></div><div class="at-core"></div></div>
   <div class="loader-text">Yuklanmoqda<span>.</span><span>.</span><span>.</span></div>
 </div>
+<script>(function(){try{var l=document.getElementById('loader');if(sessionStorage.getItem('ms-intro'))l.classList.add('atom');else sessionStorage.setItem('ms-intro','1');}catch(e){}})();</script>
 
 
 <div id="gate" hidden>
@@ -1046,11 +1083,13 @@ html.xm .side{padding-top:60px}
           </div>
         </div>
         <div class="tabs-f ico" id="tbFilter" role="group" aria-label="Turi bo'yicha">
-          <button type="button" data-tb="all" aria-pressed="true" aria-label="Barchasi"><span data-ic="grid"></span></button>
-          <button type="button" data-tb="loyiha" aria-pressed="false" aria-label="Loyihalar"><span data-ic="book"></span></button>
+          <button type="button" data-tb="lib" aria-pressed="true" aria-label="Kutubxona"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zM9 4h3v16H9zM14.5 5.2l2.9-.8 3.6 15-2.9.8z"/><path d="M3 20h18"/></svg></button>
+          <button type="button" data-tb="loyiha" aria-pressed="false" aria-label="Loyihalar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 5.5 5 10l-2 4H9l-2-4c0-4.5 2-8 5-10z"/><circle cx="12" cy="10" r="2"/><path d="M9 16l-3 4 4-1M15 16l3 4-4-1"/></svg></button>
           <button type="button" data-tb="kurs" aria-pressed="false" aria-label="Kurslar"><span data-ic="cap"></span></button>
           <button type="button" data-tb="klub" aria-pressed="false" aria-label="Klublar"><span data-ic="users"></span></button>
         </div>
+        <p class="tb-lbl" id="tbLbl">Kutubxona</p>
+        <div class="lib-cats" id="libCats" hidden></div>
         <div class="list" id="tbBox"></div>
         <div class="tb-ideas" id="tbIdeas" hidden></div>
       </section>
@@ -2311,8 +2350,25 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
 
   /* ---------- Initiatives ---------- */
   var INITS=[];
-  var tbCat='all';
+  var tbCat='lib', libCat='all';
+  var TB_LBL={lib:'Kutubxona',loyiha:'Loyihalar',kurs:'Kurslar',klub:'Klublar'};
+  var LIB_CATS=[['all','Barchasi'],['til','Tillar'],['talim',"Ta'lim"],['imtihon',"Imtihonga tayyorgarlik"],['badiiy','Badiiy adabiyot']];
+  function libBooks(){ try{ var l=(typeof store!=='undefined'&&store&&store.library)||[]; return Array.isArray(l)?l:[]; }catch(e){ return []; } }
+  function renderLib(){
+    var cb=$('#libCats'); cb.hidden=false;
+    cb.innerHTML=LIB_CATS.map(function(c){ return '<button type="button" class="pill" data-lc="'+c[0]+'" aria-pressed="'+(libCat===c[0])+'">'+tr(c[1])+'</button>'; }).join('');
+    var r=libBooks().filter(function(b){ return libCat==='all'||b.cat===libCat; });
+    $('#tbBox').innerHTML=!r.length?'<p class="card empty">'+tr("Bu bo'limda hozircha kitoblar yo'q.")+'</p>':r.map(function(b){
+      var cn=(LIB_CATS.filter(function(c){return c[0]===b.cat})[0]||['',''])[1];
+      return '<article class="card ev"><div style="min-width:0">'+(cn?'<span class="chip">'+tr(cn)+'</span>':'')+'<h3>'+esc(b.title||'')+'</h3>'+(b.author?'<p>'+esc(b.author)+'</p>':'')+'</div>'+
+        '<div class="act">'+(b.url?'<a class="pill" href="'+esc(b.url)+'" target="_blank" rel="noopener">'+tr("O'qish")+'</a>':'')+
+        '<button type="button" class="pill" disabled title="'+tr('Tez orada')+'">'+tr('Test topshirish')+'</button></div></article>';
+    }).join('');
+  }
   function renderInits(){
+    $('#tbLbl').textContent=tr(TB_LBL[tbCat]||'');
+    if(tbCat==='lib'){ renderLib(); return; }
+    $('#libCats').hidden=true;
     var r=INITS.filter(function(t){return tbCat==='all'||t.cls===tbCat});
     $('#tbBox').innerHTML=!r.length?'<p class="card empty">'+tr("Hozircha tashabbuslar yo'q.")+'</p>':r.map(function(t){
       return '<article class="card ev">'+thumb(t)+'<div style="min-width:0"><span class="chip '+t.cls+'">'+tr(t.cat)+'</span><h3>'+t.title+'</h3>'+
@@ -2321,6 +2377,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
         applyBtn(t,'init')+'</div>'+moreBox(t.id,t.more,t.imgs,t.link)+'</article>';
     }).join('');
   }
+  $('#libCats').addEventListener('click',function(e){ var b=e.target.closest('[data-lc]'); if(!b) return; libCat=b.getAttribute('data-lc'); renderLib(); });
   $('#tbFilter').addEventListener('click',function(e){
     var b=e.target.closest('[data-tb]'); if(!b) return;
     tbCat=b.getAttribute('data-tb');
@@ -2365,7 +2422,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
   function ranked(list,key){
     var a=list.map(function(x){ var o={}; for(var k in x) o[k]=x[k]; return o; });
     a.sort(function(x,y){ return y.sc-x.sc||String(x[key]).localeCompare(String(y[key])); });
-    a.forEach(function(x,i){ x.r=(i&&x.sc===a[i-1].sc)?a[i-1].r:i+1; });
+    a.forEach(function(x,i){ x.r=!i?1:(x.sc===a[i-1].sc?a[i-1].r:a[i-1].r+1); });
     return a;
   }
   function sameCls(a,b){ return normKlass(a)===normKlass(b); }
@@ -3790,7 +3847,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
 
 <script>
 (function(){
-  var loader=document.getElementById('loader'), t0=Date.now(), MIN_MS=1800, done=false;
+  var loader=document.getElementById('loader'), t0=Date.now(), MIN_MS=(loader&&loader.classList.contains('atom'))?900:3900, done=false;
   function hide(){
     if(done||!loader) return; done=true;
     setTimeout(function(){
