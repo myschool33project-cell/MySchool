@@ -5200,4 +5200,17 @@ Ha|Да|Yes|Иә`;
   setTimeout(hide,12000); // safety: never block the site if something fails to load
 })();
 </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/pwa-service-worker.js')
+      .then(function(registration) {
+        console.log('MySchool PWA activated!');
+      })
+      .catch(function(error) {
+        console.error('PWA registration failed:', error);
+      });
+  });
+}
+  </script>
 </html>
