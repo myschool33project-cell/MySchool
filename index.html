@@ -1250,6 +1250,62 @@ details.fcard>.adm{padding-top:2px;max-width:none}
 .tgt.empty{grid-template-columns:1fr;cursor:default}
 .tgt .ulogo{width:clamp(72px,20vw,110px);height:clamp(72px,20vw,110px);border:0}
 .pf-port .pf-st small{font-size:10.5px;letter-spacing:-.02em}
+
+/* ---------- Home v3: blended hero picture, laptop video, question bar ---------- */
+.view .hero h1 em{display:inline-block;position:relative}
+.view .hero h1 em::after{content:"";position:absolute;left:2px;bottom:-7px;width:min(100px,60%);height:3px;border-radius:3px;background:var(--brand);box-shadow:0 0 10px rgba(255,122,18,.6)}
+.view .hero:has(.hero-slides:not([hidden])){display:block!important;position:relative;min-height:clamp(310px,92vw,440px);background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.view .hero:has(.hero-slides:not([hidden])) .hero-copy{position:relative;z-index:2;max-width:min(68%,540px);padding:34px 0 30px 4px}
+.view .hero:has(.hero-slides:not([hidden])) .hero-slides{position:absolute;inset:0 -16px;margin:0;min-height:0;z-index:0;overflow:visible}
+.view .hero:has(.hero-slides:not([hidden])) .hero-slides::before,.view .hero:has(.hero-slides:not([hidden])) .hero-slides::after{display:none}
+.view .hero:has(.hero-slides:not([hidden])) .hero-slides img{object-position:center right;filter:brightness(.95) saturate(1.05);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 30%,#000 58%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 76%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 30%,#000 58%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 76%,transparent 100%);mask-composite:intersect}
+.view .hero:has(.hero-slides:not([hidden])) .hero-dots{bottom:4px}
+:root[data-theme="dark"] .view .hero:has(.hero-slides:not([hidden])) h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+
+.lap{position:relative;margin:10px auto 34px;width:min(100%,560px);animation:lapFloat 7s ease-in-out infinite}
+.lap[hidden]{display:none}
+.lap::before{content:"";position:absolute;left:6%;right:6%;bottom:-26px;height:46px;background:radial-gradient(closest-side,rgba(61,125,255,.5),transparent);filter:blur(10px);z-index:-1;animation:lapGlow 7s ease-in-out infinite}
+.lap-in{position:relative;padding:2.6% 2.8% 3.2%;border-radius:16px 16px 5px 5px;background:linear-gradient(180deg,#2b3142,#10131d);box-shadow:inset 0 0 0 1.5px #5d667c,0 18px 40px rgba(10,20,60,.4)}
+.lap-in::before{content:"";position:absolute;top:1.1%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#3b4359}
+.lap-scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#000}
+.lap-scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.lap-scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 36%)}
+.lap-base{position:relative;height:clamp(10px,2.8vw,16px);margin:0 -5.5%;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#dfe4ee,#a3abbd 65%,#7c869b);box-shadow:0 12px 24px rgba(10,20,60,.35)}
+.lap-base::before{content:"";position:absolute;top:0;left:50%;width:17%;height:46%;transform:translateX(-50%);border-radius:0 0 10px 10px;background:#7a8499}
+@keyframes lapFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lapGlow{0%,100%{opacity:.8}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.lap,.lap::before{animation:none}}
+.hv-prev{width:100%;max-height:200px;border-radius:12px;background:#000}
+
+.askbar{display:flex!important;align-items:center;gap:14px;padding:14px 16px 14px 16px!important;border-radius:28px!important;cursor:pointer;margin-top:0!important}
+.askbar .qic{width:48px;height:48px;display:grid;place-items:center;color:var(--brand);flex:none}
+.askbar .qic .ic{width:44px;height:44px;stroke-width:1.6;filter:drop-shadow(0 0 8px rgba(255,122,18,.45))}
+.askbar .sep{align-self:stretch;width:1px;background:var(--line);margin:2px 0}
+.askbar .grow{flex:1;min-width:0;font-size:clamp(17px,4.8vw,23px);font-weight:800;line-height:1.2}
+.askbar .qgo{flex:none;width:clamp(76px,22vw,112px);height:44px;border:1.6px solid var(--brand);border-radius:999px;display:grid;place-items:center;color:var(--ink)}
+.askbar .qgo .ic{width:22px;height:22px}
+.askbar:hover .qgo{background:var(--brand-soft)}
+
+/* ---------- Home statistics ---------- */
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;padding:14px 6px;border-radius:30px;border:1px solid var(--line);background:var(--surface);box-shadow:0 6px 18px rgba(20,30,70,.08)}
+:root[data-theme="dark"] .hstats{background:var(--card-g);box-shadow:var(--shadow)}
+.hstats>div{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 6px;min-width:0}
+.hstats>div+div{border-left:1px solid var(--line)}
+.hstats .ic{width:clamp(26px,7.5vw,36px);height:clamp(26px,7.5vw,36px);flex:none;stroke-width:1.6;color:var(--ink)}
+.hstats b{display:block;font-size:clamp(20px,6vw,28px);font-weight:800;line-height:1.05}
+.hstats span{display:block;color:var(--muted);font-weight:600;font-size:clamp(10.5px,2.9vw,13px);line-height:1.2}
+.hstats>div>div{min-width:0}
+.hstats>div{gap:6px;padding:2px 4px}
+.hstats .ic{width:clamp(22px,6vw,32px);height:clamp(22px,6vw,32px)}
+.hstats span{font-size:clamp(10px,2.7vw,12.5px);letter-spacing:-.01em}
+.hstats>button{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 4px;min-width:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:18px;font:inherit}
+.hstats>button+button{border-left:1px solid var(--line);border-radius:0 18px 18px 0}
+.hstats>button:hover b,.hstats>button:focus-visible b{color:var(--brand)}
+.hstats>button:active{transform:scale(.97)}
+.hstats>button>div{min-width:0}
+.hero-copy .btn[data-go="yangiliklar"]{display:none}
 </style>
 
 
@@ -4531,7 +4587,8 @@ Qoraqalpog'iston|Каракалпакстан|Karakalpakstan|Қарақалпа�
 Kurslar|Курсы|Courses|Курстар
 Klublar|Клубы|Clubs|Клубтар
 Loyihalar|Проекты|Projects|Жобалар
-Tashabbuslar|Инициативы|Initiatives|Бастамалар`;
+Tashabbuslar|Инициативы|Initiatives|Бастамалар
+Klublar va kurslar|Клубы и курсы|Clubs & courses|Клубтар мен курстар`;
   NEWT.split('\n').forEach(function(r){ var p=r.split('|'); if(p.length===4) D[p[0].trim()]={ru:p[1].trim(),en:p[2].trim(),kk:p[3].trim()}; });
 
   function sv(p,c){ return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
@@ -4731,23 +4788,80 @@ Tashabbuslar|Инициативы|Initiatives|Бастамалар`;
 
   /* ================= Hooks into the existing app ================= */
   try{ var lp2=JSON.parse(localStorage.getItem('myschool-posts')||'null'); store.i18n=cleanI18n(lp2&&lp2.i18n); }catch(e){ store.i18n=[]; }
-  var _cleanStore=cleanStore; cleanStore=function(d){ var r=_cleanStore(d); r.i18n=cleanI18n(d&&!Array.isArray(d)?d.i18n:null); return r; };
-  var _fromRemote=fromRemote; fromRemote=function(d){ var o=_fromRemote(d); o.i18n=normArr(d&&d.i18n); return o; };
-  var _mergeFor=mergeFor; mergeFor=function(d){ var o=_mergeFor(d), m={}; cleanI18n(d&&d.i18n).forEach(function(e){ m[e.s]=e; }); (store.i18n||[]).forEach(function(e){ m[e.s]=e; }); o.i18n=Object.keys(m).map(function(k){return m[k]}); return o; };
+  function cleanHV(o){ var u=o&&typeof o==='object'?o.u:''; if(typeof u==='string'&&u.length<9e6&&(u.indexOf('data:video/')===0||/^https:\/\/\S+$/.test(u))) return {u:u}; return {}; }
+  try{ var lp3=JSON.parse(localStorage.getItem('myschool-posts')||'null'); if(!store.hvid) store.hvid=cleanHV(lp3&&lp3.hvid); }catch(e){ store.hvid={}; }
+  var _cleanStore=cleanStore; cleanStore=function(d){ var r=_cleanStore(d); r.i18n=cleanI18n(d&&!Array.isArray(d)?d.i18n:null); r.hvid=cleanHV(d&&!Array.isArray(d)?d.hvid:null); return r; };
+  var _fromRemote=fromRemote; fromRemote=function(d){ var o=_fromRemote(d); o.i18n=normArr(d&&d.i18n); o.hvid=(d&&d.hvid&&typeof d.hvid==='object')?d.hvid:{}; return o; };
+  var _mergeFor=mergeFor; mergeFor=function(d){ var o=_mergeFor(d), m={}; cleanI18n(d&&d.i18n).forEach(function(e){ m[e.s]=e; }); (store.i18n||[]).forEach(function(e){ m[e.s]=e; }); o.i18n=Object.keys(m).map(function(k){return m[k]}); if(isOwner()) o.hvid=cleanHV(store.hvid); return o; };
   var _trL=trL; trL=function(s){
     if(lang==='uz'&&s){ var k=String(s).trim(), d=D[k]; if(d&&d.uz&&d.uz!==k) return String(s).replace(k,function(){return d.uz}); return s; }
     return _trL(s);
   };
-  var _rebuildAll=rebuildAll; rebuildAll=function(){ regI18n(); rtApply(); _rebuildAll(); try{ drawProfile(); if(tbCat==='uni'&&curView==='tashabbuslar') renderUnis(); }catch(e){} };
+  var _rebuildAll=rebuildAll; rebuildAll=function(){ regI18n(); rtApply(); _rebuildAll(); try{ applyHVid(); applyStats(); drawProfile(); if(tbCat==='uni'&&curView==='tashabbuslar') renderUnis(); }catch(e){} };
   var _show=show; show=function(id){ _show(id); if(curView==='profil'){ drawProfile(); portPull(); } var sec=$('[data-view="tashabbuslar"]'); if(sec) sec.setAttribute('data-tbcat',tbCat); };
 
-  /* ---------- Home: only the help bar is tweaked (new additions removed) ---------- */
+  /* ---------- Home: help bar + laptop video (shown only when the admin has added a video) ---------- */
   (function(){
     var ask=$('[data-view="asosiy"] .askbar'); if(!ask) return;
-    var tb=ask.querySelector('.tile.b'); if(tb){ tb.removeAttribute('data-ic'); tb.innerHTML=ic('bulb'); }
-    var g=ask.querySelector('.grow'); if(g) g.innerHTML='Savollaringiz bormi?<small>Biz yordam berishga tayyormiz!</small>';
-    var last=ask.lastElementChild; if(last&&!last.classList.contains('grow')) last.outerHTML='<span class="yrd"><span>Yordam</span>'+sv(I.chev)+'</span>';
+    ask.innerHTML='<span class="qic">'+sv('<path d="M5 4.5h14a2 2 0 0 1 2 2v8.2a2 2 0 0 1-2 2h-6.4L8 20.8v-4.1H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.6"/><circle cx="12" cy="14.9" r=".7" fill="currentColor" stroke="none"/>')+'</span><span class="sep" aria-hidden="true"></span><span class="grow">Savollaringiz bormi?</span><span class="qgo" aria-hidden="true">'+sv(I.arrowR)+'</span>';
+    var lap=el('<div class="lap" id="hvWrap" hidden><div class="lap-in"><div class="lap-scr"><video id="hvVid" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div></div><div class="lap-base"></div></div>');
+    ask.before(lap);
+    var v=$('#hvVid'); v.muted=true; v.defaultMuted=true;
+    v.addEventListener('error',function(){ if(v.getAttribute('src')){ lap.hidden=true; } });
+    function tryPlay(){ if(!lap.hidden&&v.getAttribute('src')){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+    window.__hvPlay=tryPlay;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting) tryPlay(); else v.pause(); }); },{threshold:.25}).observe(lap);
+    ['touchstart','click','scroll'].forEach(function(ev){ document.addEventListener(ev,tryPlay,{once:true,passive:true}); });
   })();
+  function applyHVid(){
+    var lap=$('#hvWrap'), v=$('#hvVid'); if(!lap||!v) return;
+    var u=store.hvid&&store.hvid.u;
+    if(!u){ lap.hidden=true; if(v.getAttribute('src')){ v.removeAttribute('src'); v.load(); } return; }
+    if(v.getAttribute('src')!==u){ v.setAttribute('src',u); }
+    lap.hidden=false; if(window.__hvPlay) window.__hvPlay();
+  }
+  /* admin: add / replace / remove the home video (owner only, like the home text) */
+  /* live statistics: universities in the list + this school's projects / clubs & courses (INITS is already filtered per school) */
+  (function(){
+    var lap=$('#hvWrap'); if(!lap) return;
+    lap.before(el('<div class="hstats" id="hStats" role="list">'+
+      '<button type="button" role="listitem" data-qt="uni">'+ic('cap')+'<div><b id="stU">0</b><span>Universitetlar</span></div></button>'+
+      '<button type="button" role="listitem" data-qt="loyiha">'+ic('users')+'<div><b id="stP">0</b><span>Loyihalar</span></div></button>'+
+      '<button type="button" role="listitem" data-qt="klub">'+ic('trophy')+'<div><b id="stC">0</b><span>Klublar va kurslar</span></div></button></div>'));
+  })();
+  function applyStats(){
+    var n=function(c){ return INITS.filter(function(t){ return t.cls===c; }).length; };
+    var v={stU:UNIS.length,stP:n('loyiha'),stC:n('klub')+n('kurs')};
+    Object.keys(v).forEach(function(k){ var e=$('#'+k); if(e) e.textContent=String(v[k]); });
+  }
+  var hvDraft=null;
+  function vidCard(){
+    var cur=store.hvid&&store.hvid.u, was=$('#aList details.fcard #hvUrl'), open=was?was.closest('details').open:false;
+    var shown=hvDraft||cur||'', link=(cur&&cur.indexOf('http')===0)?cur:'';
+    return '<details class="card fcard"'+(open?' open':'')+'><summary>'+sv(I.bolt)+'<span>Bosh sahifa videosi<small>'+(cur?"Qo'yilgan":"Yo'q")+'</small></span></summary><div class="adm fb">'+
+      '<p class="hint">Video noutbuk ekranida o\'zi ijro etiladi (ovozsiz, takrorlanib turadi). Video qo\'yilmasa, bosh sahifada hech narsa ko\'rinmaydi.</p>'+
+      '<label>Video havolasi (to\'g\'ridan-to\'g\'ri .mp4 yoki .webm, https://)<input class="field" id="hvUrl" type="url" placeholder="https://" value="'+esc(link)+'"></label>'+
+      '<label>Yoki video yuklash (3 MB gacha; kattasi uchun havoladan foydalaning)<input class="field" id="hvFile" type="file" accept="video/mp4,video/webm,video/*"></label>'+
+      (shown?'<video class="hv-prev" src="'+esc(shown)+'" muted loop playsinline autoplay></video>':'')+
+      '<div class="adm-btns"><button type="button" class="btn" id="hvSave">Saqlash</button>'+(cur?'<button type="button" class="btn ghost" id="hvDel">Videoni olib tashlash</button>':'')+'</div></div></details>';
+  }
+  var _drawHeroEditor=drawHeroEditor; drawHeroEditor=function(){ _drawHeroEditor(); if(isOwner()) $('#aList').insertAdjacentHTML('beforeend',vidCard()); };
+  $('#aList').addEventListener('change',function(e){
+    if(e.target.id!=='hvFile'||!e.target.files.length) return; var f=e.target.files[0]; e.target.value='';
+    if(!/^video\//.test(f.type)){ toast("Bu video emas"); return; }
+    if(f.size>3*1024*1024){ toast("Video 3 MB dan katta. Havoladan foydalaning yoki qisqartiring."); return; }
+    var r=new FileReader(); r.onload=function(){ hvDraft=String(r.result); drawHeroEditor(); var d=$('#aList details.fcard #hvUrl'); if(d) d.closest('details').open=true; }; r.onerror=function(){ toast("Videoni o'qib bo'lmadi"); }; r.readAsDataURL(f);
+  });
+  $('#aList').addEventListener('click',function(e){
+    if(cur!=='hero') return;
+    var sv1=e.target.closest('#hvSave'), dl=e.target.closest('#hvDel'); if(!sv1&&!dl) return;
+    var u='';
+    if(sv1){ u=hvDraft||($('#hvUrl')?$('#hvUrl').value.trim():''); if(!u){ toast("Havola kiriting yoki video yuklang"); return; } if(u.indexOf('data:video/')!==0&&!/^https:\/\/\S+$/.test(u)){ toast("Havola https:// bilan boshlanishi kerak"); return; } }
+    var prev=JSON.stringify(store); store.hvid=u?{u:u}:{}; hvDraft=null;
+    if(!savePosts()){ store=JSON.parse(prev); toast("Saqlab bo'lmadi"); return; }
+    rebuildAll(); drawHeroEditor(); toast(u?"Video saqlandi":"Video olib tashlandi");
+  });
+  applyHVid(); applyStats();
   /* the library is gone: nothing is fetched or shown */
   libLoad=function(cb){ if(cb) cb(); };
   renderLib=function(){};
