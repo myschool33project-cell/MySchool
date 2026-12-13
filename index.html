@@ -1306,6 +1306,62 @@ details.fcard>.adm{padding-top:2px;max-width:none}
 .hstats>button:active{transform:scale(.97)}
 .hstats>button>div{min-width:0}
 .hero-copy .btn[data-go="yangiliklar"]{display:none}
+
+/* ---------- Round 5: overflow, icon buttons, compact cards, one-row idea page, no AI circle ---------- */
+#aiFab,.fab.ai{display:none!important}
+.view{min-width:0;overflow-x:clip}
+#aList>*,#aList .card{max-width:100%;min-width:0;box-sizing:border-box}
+.arow{flex-wrap:nowrap}
+.arow>div:first-child{flex:1 1 0;min-width:0}
+.arow .date,.arow b,.arow .stat{overflow-wrap:anywhere;word-break:break-word}
+.arow .act{flex:none;flex-wrap:nowrap;gap:6px;align-items:center}
+.arow.urow{align-items:flex-start;flex-wrap:wrap}
+.arow.urow .act{align-self:flex-start}
+.arow.urow .uact{flex:1 0 100%}
+.ibtn{display:inline-grid!important;place-items:center;width:36px;height:36px;padding:0!important;border-radius:50%!important;flex:none}
+.ibtn .ic{width:18px;height:18px;stroke-width:2}
+.ibtn.t-trash,.ibtn.t-block{color:var(--red);border-color:var(--red)}
+.ibtn.t-trash:hover,.ibtn.t-block:hover{background:rgba(255,107,116,.12)}
+.ibtn.t-block.solid{background:var(--red);color:#fff}
+.ibtn.solid{color:#fff}
+#pfEdit{width:40px;height:40px;padding:0!important;border-radius:50%;display:inline-grid;place-items:center}
+.prof-card:not(.editing) #pfEditLbl{display:none}
+.prof-card.editing #pfEdit{width:auto;padding:0 16px!important;border-radius:999px;display:inline-flex;gap:6px}
+/* event / initiative cards: "more" sits left of the apply button on one line */
+.ev .act,.row .act{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between!important;gap:8px;width:100%}
+.ev .act .pill,.row .act .pill,.ev .act .link,.row .act .link{padding:7px 12px;font-size:12.5px;white-space:nowrap}
+.ev .act .link,.row .act .link{padding-left:2px;padding-right:2px}
+.ev .act .stat,.row .act .stat{margin-left:auto}
+@media (max-width:879px){.ev .act,.row .act{justify-self:stretch!important}}
+/* My idea: compact, one screen */
+.idea-wrap>.idea-lbl{display:none}
+.idea-hero{padding:10px 14px 10px 18px;margin:0 0 10px;border-radius:20px}
+.idea-hero h1{font-size:clamp(19px,5vw,24px)}
+.idea-hero p{margin-top:2px;font-size:12.5px}
+.idea-art{width:clamp(50px,14vw,72px)}
+.idea-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.idea-cats button{justify-content:center;padding:0;height:44px;border-radius:14px}
+.idea-cats button span{display:none}
+.idea-cats button .ic{width:22px;height:22px}
+.idea-card{padding:12px 14px}
+.idea-card .idea-lbl{margin:0 0 6px;font-size:13.5px}
+.idea-card .idea-lbl .tile{width:26px;height:26px;border-radius:8px}
+.idea-card .idea-lbl .tile .ic{width:15px;height:15px}
+.idea-card .idea-lbl[style]{margin-top:8px!important}
+.idea-card textarea.field{min-height:0;padding:10px 12px}
+.idea-card .field{padding-top:10px;padding-bottom:10px}
+.idea-cnt{margin:2px 0 8px;font-size:11.5px}
+.idea-drop{padding:10px;gap:2px;border-radius:14px;grid-auto-flow:column;justify-content:center;align-items:center}
+.idea-drop .ic{width:26px;height:26px}
+.idea-drop small{display:none}
+.btn.idea-send{margin-top:10px;padding:12px;font-size:15px}
+.idea-note{margin-top:8px;font-size:12px}
+.idea-card .idea-lbl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idea-card textarea.field{min-height:64px}
+.idea-card{display:grid;gap:6px}
+.idea-cnt{margin:-2px 0 2px}
+.arow.urow>div:first-child{flex:1 1 100%}
+.arow.urow .act{margin-left:auto}
 </style>
 
 
@@ -4588,7 +4644,11 @@ Kurslar|Курсы|Courses|Курстар
 Klublar|Клубы|Clubs|Клубтар
 Loyihalar|Проекты|Projects|Жобалар
 Tashabbuslar|Инициативы|Initiatives|Бастамалар
-Klublar va kurslar|Клубы и курсы|Clubs & courses|Клубтар мен курстар`;
+Klublar va kurslar|Клубы и курсы|Clubs & courses|Клубтар мен курстар
+Faollik|Активность|Activity|Белсенділік
+Qo'shilish|Вступить|Join|Қосылу
+Qatnashish|Участвовать|Participate|Қатысу
+Yozilish|Записаться|Enroll|Жазылу`;
   NEWT.split('\n').forEach(function(r){ var p=r.split('|'); if(p.length===4) D[p[0].trim()]={ru:p[1].trim(),en:p[2].trim(),kk:p[3].trim()}; });
 
   function sv(p,c){ return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
@@ -4834,6 +4894,33 @@ Klublar va kurslar|Клубы и курсы|Clubs & courses|Клубтар ме�
     var v={stU:UNIS.length,stP:n('loyiha'),stC:n('klub')+n('kurs')};
     Object.keys(v).forEach(function(k){ var e=$('#'+k); if(e) e.textContent=String(v[k]); });
   }
+  /* ---------- contextual apply buttons: join / participate / enroll ---------- */
+  applyBtn=function(e,kind){
+    if(isAdmin) return '<button type="button" class="pill solid" data-aps="'+(kind==='init'?'init':'event')+'|'+e.id+'">'+tr('Arizalar')+'</button>';
+    var a=myApps[e.id];
+    if(!a){
+      var lbl=kind==='init'?(e.cls==='kurs'?'Yozilish':"Qo'shilish"):'Qatnashish';
+      return '<button type="button" class="pill solid" data-apply="'+e.id+'">'+tr(lbl)+'</button>';
+    }
+    return '<span class="stat '+a.status+'">'+tr(STAT[a.status]||STAT.pending)+'</span>';
+  };
+  /* ---------- text buttons for edit / delete / block / ... become small icon buttons (label stays as tooltip + screen-reader text) ---------- */
+  var IBW={"Tahrirlash":['edit',I.edit2],"O'chirish":['trash','<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'],"Bloklash":['block','<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>'],"Blokdan chiqarish":['unlock','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'],"Faollik":['act','<path d="M3 12h4l3-8 4 16 3-8h4"/>'],"CSV yuklab olish":['dl',I.dl]};
+  var IBM=null;
+  function ibNorm(t){ return String(t||'').replace(/[\u2018\u2019\u02bb\u02bc`]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(); }
+  function iconize(){
+    if(!IBM){ IBM={}; Object.keys(IBW).forEach(function(k){ [k].concat(['ru','en','kk'].map(function(l){ return D[k]&&D[k][l]; })).forEach(function(v){ if(v) IBM[ibNorm(v)]=k; }); }); }
+    $$('main.content button.pill, main.content button.btn, main.content button.link').forEach(function(b){
+      if(b.classList.contains('ibtn')||b.id==='pfEdit'||b.children.length) return;
+      var k=IBM[ibNorm(b.textContent)]; if(!k) return; var d=IBW[k], t=b.textContent.trim();
+      b.classList.add('ibtn','t-'+d[0]); b.setAttribute('aria-label',t); b.title=t; b.innerHTML=sv(d[1]);
+    });
+  }
+  var ibQ=0; function ibSched(){ if(ibQ) return; ibQ=requestAnimationFrame(function(){ ibQ=0; iconize(); }); }
+  new MutationObserver(ibSched).observe($('main.content'),{childList:true,subtree:true,characterData:true}); iconize();
+  /* My idea: category buttons become one row of icons */
+  var _drawIdeaCats=drawIdeaCats; drawIdeaCats=function(){ _drawIdeaCats(); $$('#gCats button').forEach(function(b){ var sp=b.querySelector('span'); if(sp){ b.setAttribute('aria-label',sp.textContent); b.title=sp.textContent; } }); };
+  (function(){ var a=$('#gDesc'), b=$('#gExtra'); if(a) a.rows=3; if(b) b.rows=2; drawIdeaCats(); })();
   var hvDraft=null;
   function vidCard(){
     var cur=store.hvid&&store.hvid.u, was=$('#aList details.fcard #hvUrl'), open=was?was.closest('details').open:false;
