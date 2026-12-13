@@ -7,8 +7,6 @@ content="MySchool — maktab musobaqalarida ro‘yxatdan o‘tish, natijalarni k
 <meta name="robots" content="index, follow">
 <meta name="description" content="MySchool — maktab musobaqalarida ro‘yxatdan o‘tish, natijalarni kuzatish va maktab yangiliklaridan xabardor bo‘lish platformasi.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#ff5a00">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -992,97 +990,68 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:600}
 @media (max-width:879px){.view .hero-slides{margin-top:0;min-height:200px}}
 .hero-dots button[aria-current="true"]::before{background:var(--brand);width:18px;border-radius:6px;transform:none}
 
-.qtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 6px}
-.qtile{position:relative;display:grid;justify-items:center;gap:8px;padding:16px 6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card-g);color:var(--ink);font-weight:700;font-size:clamp(11.5px,3.2vw,15px);box-shadow:var(--shadow);min-width:0}
-.qtile .ic{width:32px;height:32px;stroke-width:1.7}
-.qtile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qtile:hover,.qtile.on{border-color:rgba(255,122,18,.7);background:linear-gradient(170deg,rgba(255,122,18,.22),rgba(14,22,49,.95) 70%)}
-.qtile.on .ic{color:var(--brand)}
-.qtile.on::after{content:"";position:absolute;left:28%;right:28%;bottom:-1px;height:3px;border-radius:3px;background:var(--brand);box-shadow:0 0 10px rgba(255,122,18,.8)}
 .sec-h{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
 .sec-h h2{font-size:clamp(21px,4vw,27px);font-weight:800;flex:1;min-width:0}
 .sec-h>.ic{width:30px;height:30px;color:var(--ink)}
 .sec-h .smore{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--brand);font-weight:800;font-size:15px}
-.chiprow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 4px;scrollbar-width:none}
-.chiprow::-webkit-scrollbar{display:none}
-.chiprow button{flex:none;border:1px solid var(--line);background:rgba(20,30,62,.5);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
-:root:not([data-theme="dark"]) .chiprow button{background:var(--surface)}
-.chiprow button[aria-pressed="true"]{background:var(--og);border-color:transparent;color:#fff;box-shadow:var(--glow)}
 .askbar{background:var(--card-g)!important;border-color:var(--line)!important}
 .askbar .tile.b{background:radial-gradient(circle,rgba(255,170,60,.28),rgba(255,122,18,.08));color:#ffb444}
 .askbar .yrd{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,122,18,.8);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;color:var(--ink);flex:none}
 .askbar .yrd .ic{width:16px;height:16px}
 
-/* ---------- Library cards ---------- */
-#libCats,#homeCats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:2px 2px 12px;scrollbar-width:none}
-#libCats .pill{flex:none;padding:9px 18px;font-size:14px;border:1px solid var(--line);color:var(--ink);background:rgba(20,30,62,.5)}
-#libCats .pill[aria-pressed="true"]{background:var(--og);border-color:transparent;color:#fff;box-shadow:var(--glow)}
-.bk2{position:relative;display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr);gap:clamp(14px,3vw,24px);padding:clamp(12px,2.6vw,20px);align-items:start;margin-bottom:14px}
-.bk2 .bk-cover{width:100%;border-radius:12px;background:#f4f2ee;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.bk2 .bk-ph{display:grid;place-items:center;aspect-ratio:3/4;font:700 44px/1 Georgia,serif;color:#1b2550;background:linear-gradient(160deg,#fff,#e9e6df)}
-.bk2 .bk-i{min-width:0;padding-right:34px}
-.bk2 .chip{background:rgba(61,125,255,.18);color:#cfe0ff;font-weight:700;font-size:12.5px;padding:4px 12px}
-:root:not([data-theme="dark"]) .bk2 .chip{color:var(--blue)}
-.bk2 h3{font-size:clamp(19px,3.8vw,26px);font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
-.bk2 .au{color:var(--muted);font-size:clamp(14px,2.6vw,17px);margin:0 0 12px}
-.bk2 .go{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(30,44,92,.7);color:var(--ink);display:grid;place-items:center}
-.bk2 .go .ic{width:18px;height:18px}
-.bk2 .act{display:flex;flex-wrap:wrap;gap:10px}
-.bk2 .b-rd,.bk2 .b-dl{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14.5px}
-.bk2 .b-rd{border:0;background:var(--og);color:#fff;box-shadow:var(--glow)}
-.bk2 .b-dl{border:1.5px solid rgba(255,122,18,.8);background:transparent;color:var(--ink)}
-.bk2 .b-rd .ic,.bk2 .b-dl .ic{width:18px;height:18px}
-.bk2 .btst{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-weight:600;font-size:14.5px;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
-.bk2 button.tst{color:var(--ink);cursor:pointer}
-.bk2 button.tst:hover{color:var(--brand)}
-.bk2 .btst .ic{width:20px;height:20px}
-.bk2 .del{margin-left:auto;font-size:12.5px;padding:6px 12px}
-@media (max-width:420px){.bk2 .b-rd,.bk2 .b-dl{padding:9px 14px;font-size:13.5px}}
 
-/* ---------- Initiative tiles (icon + label) ---------- */
-#tbFilter.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
-#tbFilter.tiles button{position:relative;height:auto;display:grid;justify-items:center;gap:6px;padding:14px 4px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card-g);color:var(--ink);font-weight:700;font-size:clamp(10.5px,2.8vw,14px);box-shadow:var(--shadow);min-width:0}
-#tbFilter.tiles button .ic{width:28px;height:28px;stroke-width:1.7}
+/* ---------- Initiatives: picture banner + tiles ---------- */
+[data-view="tashabbuslar"] .head{display:block;margin-bottom:12px}
+.tb-art{position:relative;height:clamp(118px,34vw,176px);border-radius:24px;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#3a63e8 0%,#1e3a9e 48%,#12256e 100%);box-shadow:0 10px 26px rgba(30,58,158,.28)}
+.tb-art .s{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(8px) scale(1.04);transition:opacity .45s ease,transform .6s ease}
+[data-tbcat="uni"] .tb-art .s-uni,[data-tbcat="klub"] .tb-art .s-klub,[data-tbcat="kurs"] .tb-art .s-kurs,[data-tbcat="loyiha"] .tb-art .s-loyiha{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.tb-art .s{transition:none}}
+#tbFilter.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px;overflow:visible;padding:0}
+#tbFilter.tiles button{position:relative;height:auto;display:grid;justify-items:center;gap:6px;padding:12px 2px 11px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:12px;line-height:1.1;letter-spacing:0;box-shadow:0 2px 8px rgba(20,30,60,.06);min-width:0}
+#tbFilter.tiles button .ic{width:26px;height:26px;stroke-width:1.7}
 #tbFilter.tiles button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tbFilter.tiles button[aria-pressed="true"]{border-color:rgba(255,122,18,.75);background:linear-gradient(170deg,rgba(255,122,18,.24),rgba(14,22,49,.95) 72%);color:#fff}
-:root:not([data-theme="dark"]) #tbFilter.tiles button[aria-pressed="true"]{color:var(--ink)}
-#tbFilter.tiles button[aria-pressed="true"]::after{content:"";position:absolute;left:26%;right:26%;bottom:-1px;height:3px;border-radius:3px;background:var(--brand);box-shadow:0 0 10px rgba(255,122,18,.8)}
+#tbFilter.tiles button[aria-pressed="true"]{border-color:rgba(255,122,18,.8);background:linear-gradient(170deg,rgba(255,122,18,.18),var(--surface) 78%);color:var(--ink)}
+#tbFilter.tiles button[aria-pressed="true"] .ic{color:var(--brand)}
+#tbFilter.tiles button[aria-pressed="true"]::after{content:"";position:absolute;left:28%;right:28%;bottom:-1px;height:3px;border-radius:3px;background:var(--brand)}
+:root[data-theme="dark"] #tbFilter.tiles button{background:var(--card-g);box-shadow:var(--shadow)}
+:root[data-theme="dark"] #tbFilter.tiles button[aria-pressed="true"]{background:linear-gradient(170deg,rgba(255,122,18,.24),rgba(14,22,49,.95) 72%)}
 #tbFilter.tiles+.tb-lbl{display:none}
+#libAdm,#libCats,#libBox{display:none!important}
+[data-tbcat="uni"] #tbIdeas{display:none!important}
 
-/* ---------- Universities ---------- */
-.uni-s{padding:18px;margin-bottom:14px}
-.uni-s .t{display:flex;align-items:center;gap:14px}
-.uni-s .t>.ic{width:34px;height:34px;color:var(--ink)}
-.uni-s h2{font-size:clamp(19px,3.6vw,24px);font-weight:800}
-.uni-s .t p{color:var(--muted);font-size:14px}
-.uni-s .t .grow{flex:1;min-width:0}
-.uni-s .fbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(30,44,92,.6);color:var(--ink);display:grid;place-items:center;flex:none}
-.uni-q{position:relative;margin:16px 0 12px}
-.uni-q input{width:100%;height:52px;border-radius:999px;padding:0 18px 0 50px;font-size:16px}
-.uni-q .ic{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.uni-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.uni-f label{position:relative;min-width:0}
-.uni-f select{width:100%;height:42px;border-radius:999px;border:1px solid var(--line);background:rgba(10,17,40,.6);color:var(--ink);font-weight:700;font-size:13px;padding:0 12px;appearance:auto}
-:root:not([data-theme="dark"]) .uni-f select{background:var(--surface)}
-.uni-s.closed .uni-f{display:none}
-.uni{display:grid;grid-template-columns:clamp(84px,22vw,140px) minmax(0,1fr) auto;gap:clamp(12px,2.6vw,20px);align-items:center;padding:clamp(12px,2.4vw,18px);margin-bottom:12px;cursor:pointer}
-.ulogo{aspect-ratio:1.25;border-radius:14px;background:linear-gradient(160deg,#ffffff,#e8eefc);display:grid;place-items:center;align-content:center;gap:2px;color:#0d3a9a;box-shadow:0 8px 20px rgba(0,0,0,.35);overflow:hidden;padding:6px}
-.ulogo .ic{width:42%;height:auto;stroke-width:1.6;color:#1b4fd0}
-.ulogo b{font:800 clamp(13px,3.4vw,22px)/1 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:#0d2f80;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ulogo.x{background:linear-gradient(160deg,#fff7ee,#ffe3c7)}.ulogo.x .ic{color:#d35400}.ulogo.x b{color:#8a3300}
-.ulogo.p{background:linear-gradient(160deg,#f4fbf7,#d6f2e4)}.ulogo.p .ic{color:#13805a}.ulogo.p b{color:#0d5a3f}
-.uni h3{font-size:clamp(15.5px,3.3vw,20px);font-weight:800;line-height:1.22;overflow-wrap:anywhere}
-.vb{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-left:5px}
-.uni .loc{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;font-weight:600;margin:5px 0 3px}
-.uni .loc .ic{width:16px;height:16px}
-.uni .ds{color:var(--muted);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.uni .ty{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;background:var(--blue-soft);color:#9cc0ff}
-:root:not([data-theme="dark"]) .uni .ty{color:var(--blue)}
-.uni .mine{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--brand)}
-.obtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,122,18,.85);border-radius:999px;background:transparent;color:var(--ink);font-weight:800;font-size:14px;padding:9px 16px;white-space:nowrap}
+/* ---------- Universities: one type scale (title 15 / body 14 / small 12.5) ---------- */
+.uni-s{margin-bottom:14px;display:grid;gap:10px}
+.uni-q{position:relative;display:block}
+.uni-q input{width:100%;height:48px;border-radius:14px;padding:0 16px 0 46px;font-size:15px}
+.uni-q .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.uni-t{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px}
+.uni-t::-webkit-scrollbar{display:none}
+.uni-t button{flex:1 0 auto;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap}
+.uni-t button[aria-pressed="true"]{background:var(--og);border-color:transparent;color:#fff;box-shadow:var(--glow)}
+.uni-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.uni-f label{display:block;min-width:0}
+.uni-f select{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;padding:0 10px;text-overflow:ellipsis}
+.uni{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.uni:hover,.uni:focus-visible{border-color:rgba(255,122,18,.6)}
+.uni .ui{min-width:0}
+.uni h3{font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.uni .loc{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:5px}
+.uni .loc .ic{width:14px;height:14px}
+.uni .ty{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.uni .ty.t-p{background:var(--green-soft);color:#0f8a5f}.uni .ty.t-x{background:var(--brand-soft);color:#c25a00}
+:root[data-theme="dark"] .uni .ty{color:#9cc0ff}:root[data-theme="dark"] .uni .ty.t-p{color:#5fe0b0}:root[data-theme="dark"] .uni .ty.t-x{color:#ffa65c}
+.uni .mine .ic{width:15px;height:15px;color:var(--brand)}
+.uni .chv{width:18px;height:18px;color:var(--muted)}
+.u-more{display:block;width:100%;margin:6px 0 14px;height:46px;border-radius:14px;border:1.5px solid rgba(255,122,18,.8);background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.ulogo{position:relative;width:56px;height:56px;border-radius:14px;background:linear-gradient(160deg,#eef3ff,#dbe6ff);display:grid;place-items:center;color:#0d2f80;overflow:hidden;border:1px solid rgba(20,40,120,.1)}
+.ulogo b{font:800 12px/1 system-ui,sans-serif;letter-spacing:.02em;max-width:92%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+.ulogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
+.ulogo.x{background:linear-gradient(160deg,#fff7ee,#ffe3c7)}.ulogo.x b{color:#8a3300}
+.ulogo.p{background:linear-gradient(160deg,#f4fbf7,#d6f2e4)}.ulogo.p b{color:#0d5a3f}
+.vb{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-left:5px}
+.obtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,122,18,.85);border-radius:999px;background:transparent;color:var(--ink);font-weight:700;font-size:14px;padding:9px 16px;white-space:nowrap}
 .obtn .ic{width:17px;height:17px}
 .obtn:hover{background:var(--brand-soft)}
-@media (max-width:560px){.uni{grid-template-columns:84px minmax(0,1fr)}.uni .obtn{grid-column:2;justify-self:start;padding:7px 14px;font-size:13px}}
 
 /* detail sheet */
 .modal .sheet{width:min(720px,100%);max-height:100%;overflow:auto;padding:0;border-radius:24px}
@@ -1230,22 +1199,57 @@ details.trx>div{display:grid;gap:10px;margin-top:10px}
 details.fcard>.adm{padding-top:2px;max-width:none}
 .bk2 .btst small{color:var(--muted);font-weight:600}
 
-.qtiles{grid-template-columns:repeat(4,minmax(84px,1fr));gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.qtiles::-webkit-scrollbar{display:none}
-.qtile{font-size:clamp(11.5px,2.9vw,15px);letter-spacing:-.01em;padding:14px 4px 12px}
-.qtile span,#tbFilter.tiles button span{overflow:visible;text-overflow:clip}
-#tbFilter.tiles{grid-template-columns:repeat(5,minmax(82px,1fr));gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
-#tbFilter.tiles::-webkit-scrollbar{display:none}
-#tbFilter.tiles button{font-size:clamp(11.5px,2.9vw,14px);letter-spacing:-.01em}
-.pf-port .pf-st b{font-size:clamp(12.5px,3.2vw,15px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:620px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0 14px 16px!important}.fact{padding:12px!important;gap:10px!important}.fact .tile{width:36px!important;height:36px!important}.fact.wide{grid-column:1/-1}.facts-h{padding:0 16px 10px}.prof{padding:20px 16px!important;gap:16px!important}}
 .prof-card .avatar{width:clamp(92px,24vw,130px)!important;height:clamp(92px,24vw,130px)!important}
 
-.uni-f select{font-size:12.5px;padding:0 8px}
 @media (max-width:420px){.view .hero-copy{padding:22px 0 22px 20px}}
 
 /* VIDBG: loader colour matches the intro video background */
 #loader.vid{--vs:min(100vw,100vh,620px);background:radial-gradient(circle at 50% 50%,#e08a30 0,#d6741f calc(var(--vs)/2),#c65c0d calc(var(--vs)*.71),#c65c0d)}
+
+/* ---------- Light-mode fixes (every dark-only colour gets a light value) ---------- */
+@media (max-width:879px){ .tabs .tab-c .cb{box-shadow:0 0 0 6px var(--tabbg,#fff),0 12px 26px rgba(255,110,10,.45)!important} .tabs{box-shadow:0 10px 26px rgba(20,30,70,.16)!important} :root[data-theme="dark"] .tabs{box-shadow:0 14px 34px rgba(0,0,0,.45)!important} }
+:root:not([data-theme="dark"]) .tabs{--tabbg:#fff}
+.tabs .tab-c .cb .ic{stroke:none}
+.askbar .tile.b{color:#e07a00}:root[data-theme="dark"] .askbar .tile.b{color:#ffb444}
+.bar .tr,.road .prog .tr{background:rgba(30,50,110,.12)}
+:root[data-theme="dark"] .bar .tr,:root[data-theme="dark"] .road .prog .tr{background:rgba(255,255,255,.1)}
+.chance{background:linear-gradient(135deg,rgba(124,77,255,.12),rgba(61,125,255,.1));border-color:rgba(124,77,255,.3)}
+:root[data-theme="dark"] .chance{background:linear-gradient(135deg,rgba(124,77,255,.28),rgba(40,70,200,.22));border-color:rgba(160,140,255,.35)}
+.ring{background:conic-gradient(var(--brand) calc(var(--p)*1%),rgba(30,50,110,.14) 0)}
+:root[data-theme="dark"] .ring{background:conic-gradient(var(--brand) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.trbox .trl span{color:var(--blue)}:root[data-theme="dark"] .trbox .trl span{color:#9cc0ff}
+.ud-stat{background:var(--surface-2)}:root[data-theme="dark"] .ud-stat{background:rgba(20,30,62,.45)}
+.pf-st{background:var(--surface-2)}:root[data-theme="dark"] .pf-st{background:rgba(20,30,62,.5)}
+.sheet .sh-h{background:var(--surface)}:root[data-theme="dark"] .sheet .sh-h{background:rgba(10,16,36,.92)}
+.ud-tags span{color:var(--blue)}:root[data-theme="dark"] .ud-tags span{color:#cfe0ff}
+.pf-chips>span{color:var(--blue)}:root[data-theme="dark"] .pf-chips>span{color:#d5e3ff}
+.acts .dot2{background:var(--surface)}
+.obtn.on{color:#c25a00}:root[data-theme="dark"] .obtn.on{color:var(--brand)}
+.fab-bin{background:rgba(20,28,56,.82)}
+.ud-top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.ud-top .ulogo{width:72px;height:72px;border-radius:18px}
+.ud-top h2{font-size:19px;font-weight:800;line-height:1.25}
+.ud-ds{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.ud-stat small{font-size:12px}.ud-stat b{font-size:16px}
+.ud-sec h3{font-size:15px}.ud-req li{font-size:14px}.ud-note{font-size:12.5px}
+.chance .cap{font-weight:800;font-size:14px}
+.ring b{font-size:26px;color:#fff;background:#0d1530}
+.chk-load{display:grid;justify-items:center;gap:14px;padding:26px 16px;border-radius:20px;border:1px solid var(--line);background:var(--surface-2);text-align:center}
+.chk-load b{font-size:14px;font-weight:700;min-height:20px}
+.chk-load .spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--brand-soft);border-top-color:var(--brand);animation:chkspin .9s linear infinite}
+.chk-load .prg{width:min(260px,100%);height:8px;border-radius:8px;background:rgba(30,50,110,.14);overflow:hidden}
+:root[data-theme="dark"] .chk-load .prg{background:rgba(255,255,255,.1)}
+.chk-load .prg i{display:block;height:100%;width:0;border-radius:8px;background:var(--og);animation:chkfill 5s linear forwards}
+@keyframes chkspin{to{transform:rotate(360deg)}}
+@keyframes chkfill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.chk-load .spin{animation-duration:2.4s}}
+@media (max-width:480px){.ud-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.chance{grid-template-columns:1fr;justify-items:center}.chance .bars{width:100%}}
+.tgt .chv{position:relative;z-index:1;width:20px;height:20px;color:#fff;opacity:.9}
+.tgt{cursor:pointer;grid-template-columns:clamp(72px,20vw,110px) minmax(0,1fr) auto}
+.tgt.empty{grid-template-columns:1fr;cursor:default}
+.tgt .ulogo{width:clamp(72px,20vw,110px);height:clamp(72px,20vw,110px);border:0}
+.pf-port .pf-st small{font-size:10.5px;letter-spacing:-.02em}
 </style>
 
 
@@ -2476,6 +2480,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
 
 
   var ICONS={
+    grid4:'<rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor" stroke="none"/>',
     globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
     home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     news:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
@@ -2540,7 +2545,7 @@ Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.|Не удалос�
     {id:'asosiy',label:'Asosiy',tab:'Asosiy',icon:'home'},
     {id:'yangiliklar',label:'Yangiliklar',tab:'Yangilik',icon:'news'},
     {id:'bellashuvlar',label:'Kelayotgan bellashuvlar',tab:'Bellashuv',icon:'trophy'},
-    {id:'tashabbuslar',label:'Tashabbuslar',tab:'Tashabbus',icon:'bulb'},
+    {id:'tashabbuslar',label:'Tashabbuslar',tab:'Tashabbus',icon:'grid4'},
     {id:'reyting',label:'Reyting',tab:'Natijalar',icon:'chart'},
     {id:'savollar',label:'Savollar',tab:null,icon:'help'},
     {id:'profil',label:'Mening profilim',tab:'Profil',icon:'user'},
@@ -4430,7 +4435,7 @@ Imkoniyatni hisoblash|Рассчитать шанс|Calculate my chance|Мүмк
 Maqsad qilish|Сделать целью|Set as target|Мақсат ету
 Maqsadim|Моя цель|My target|Менің мақсатым
 Rasmiy sayt|Официальный сайт|Official website|Ресми сайт
-Ma'lumotlar taxminiy. Aniq raqamlarni universitetning rasmiy saytidan tekshiring.|Данные приблизительные. Точные цифры уточняйте на официальном сайте университета.|Figures are approximate. Check the exact numbers on the university's official website.|Деректер шамамен берілген. Нақты сандарды университеттің ресми сайтынан тексеріңіз.
+Ma'lumotlar taxminiy. Aniq raqamlarni universitetning rasmiy saytidan tekshiring.|Данные приблизительные. Точные цифры уточняйте на официальном сайте университета. Пустые поля не подтверждены.|Figures are approximate. Check the exact numbers on the university's official website. Blank fields are unverified.|Деректер шамамен берілген. Нақты сандарды университеттің ресми сайтынан тексеріңіз. Бос өрістер расталмаған.
 Imkoniyatni bilish uchun portfoliongizni to'ldiring|Заполните портфолио, чтобы узнать свой шанс|Fill in your portfolio to see your chance|Мүмкіндікті білу үшін портфолиоңызды толтырыңыз
 Portfolioni to'ldirish|Заполнить портфолио|Fill in portfolio|Портфолионы толтыру
 Kirish ehtimoli (taxminiy)|Вероятность поступления (примерно)|Admission chance (estimate)|Түсу ықтималдығы (шамамен)
@@ -4505,7 +4510,28 @@ Kitob qo'shish|Добавить книгу|Add a book|Кітап қосу
 Universitet|Университет|University|Университет
 Hudud|Регион|Region|Өңір
 Tur|Тип|Type|Түрі
-Ha|Да|Yes|Иә`;
+Ha|Да|Yes|Иә
+Barchasi|Все|All|Барлығы
+Xorijiy|Зарубежные|Foreign|Шетелдік
+Yana ko'rsatish|Показать ещё|Show more|Тағы көрсету
+Tartiblash|Сортировка|Sort|Сұрыптау
+Universitet nomi...|Название университета...|University name...|Университет атауы...
+Taxminiy hisob, rasmiy o'tish bali emas.|Примерная оценка, а не официальный проходной балл.|Rough estimate, not an official pass mark.|Шамамен бағалау, ресми өту балы емес.
+Portfolio tahlil qilinmoqda...|Анализируем портфолио...|Analysing your portfolio...|Портфолио талдануда...
+Universitet talablari solishtirilmoqda...|Сравниваем с требованиями университета...|Comparing with the university's requirements...|Университет талаптарымен салыстырылуда...
+Imkoniyat hisoblanmoqda...|Считаем шанс...|Calculating your chance...|Мүмкіндік есептелуде...
+Toshkent viloyati|Ташкентская область|Tashkent region|Ташкент облысы
+Jizzax|Джизак|Jizzakh|Жызақ
+Navoiy|Навои|Navoi|Науаи
+Sirdaryo|Сырдарья|Syrdarya|Сырдария
+Qashqadaryo|Кашкадарья|Qashkadarya|Қашқадария
+Surxondaryo|Сурхандарья|Surkhandarya|Сурхандария
+Xorazm|Хорезм|Khorezm|Хорезм
+Qoraqalpog'iston|Каракалпакстан|Karakalpakstan|Қарақалпақстан
+Kurslar|Курсы|Courses|Курстар
+Klublar|Клубы|Clubs|Клубтар
+Loyihalar|Проекты|Projects|Жобалар
+Tashabbuslar|Инициативы|Initiatives|Бастамалар`;
   NEWT.split('\n').forEach(function(r){ var p=r.split('|'); if(p.length===4) D[p[0].trim()]={ru:p[1].trim(),en:p[2].trim(),kk:p[3].trim()}; });
 
   function sv(p,c){ return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
@@ -4540,51 +4566,33 @@ Ha|Да|Yes|Иә`;
   function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
   function el(h){ var d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; }
 
-  /* ================= Universities (approximate public data; check the official site) ================= */
-  var UNIS=[
-    {id:'nuu',n:"O'zbekiston Milliy universiteti",ab:"O'zMU",c:'Toshkent',t:'d',y:1918,st:30000,f:90,pr:[9,16],lg:"o'zbek, rus, ingliz",pass:115,grant:165,web:'nuu.uz',ds:"Mamlakatdagi eng qadimiy va yirik klassik universitet: tabiiy, ijtimoiy va aniq fanlar bo'yicha keng yo'nalishlar."},
-    {id:'tdtu',n:"Toshkent davlat texnika universiteti",ab:'TDTU',c:'Toshkent',t:'d',y:1929,st:25000,f:70,pr:[8,14],lg:"o'zbek, rus",pass:100,grant:155,web:'tdtu.uz',ds:"Muhandislik, energetika, mashinasozlik va geologiya bo'yicha yetakchi texnika universiteti."},
-    {id:'tatu',n:"Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universiteti",ab:'TATU',c:'Toshkent',t:'d',y:1955,st:26000,f:40,pr:[9,15],lg:"o'zbek, rus, ingliz",pass:105,grant:160,web:'tuit.uz',ds:"Dasturlash, kiberxavfsizlik, telekommunikatsiya va axborot tizimlari bo'yicha asosiy IT universiteti."},
-    {id:'tdyu',n:"Toshkent davlat yuridik universiteti",ab:'TDYU',c:'Toshkent',t:'d',y:1991,st:8000,f:15,pr:[14,22],lg:"o'zbek, rus, ingliz",pass:135,grant:175,web:'tsul.uz',ds:"O'zbekistonning yetakchi yuridik oliygohi: huquqshunoslik, xalqaro huquq va sud ishi."},
-    {id:'tdiu',n:"Toshkent davlat iqtisodiyot universiteti",ab:'TDIU',c:'Toshkent',t:'d',y:1931,st:24000,f:45,pr:[10,16],lg:"o'zbek, rus, ingliz",pass:110,grant:160,web:'tsue.uz',ds:"Iqtisodiyot, moliya, buxgalteriya va raqamli iqtisodiyot sohasidagi yetakchi universitet."},
-    {id:'uzswlu',n:"O'zbekiston davlat jahon tillari universiteti",ab:"O'zDJTU",c:'Toshkent',t:'d',y:1992,st:14000,f:30,pr:[10,15],lg:"o'zbek, rus, ingliz",pass:120,grant:170,web:'uzswlu.uz',ds:"Xorijiy tillar, tarjimonlik va filologiya bo'yicha eng katta universitet."},
-    {id:'uwed',n:"Jahon iqtisodiyoti va diplomatiya universiteti",ab:'JIDU',c:'Toshkent',t:'d',y:1992,st:3000,f:12,pr:[18,26],lg:"o'zbek, rus, ingliz",pass:145,grant:180,web:'uwed.uz',ds:"Xalqaro munosabatlar, diplomatiya va xalqaro iqtisodiyotga ixtisoslashgan nufuzli oliygoh."},
-    {id:'tma',n:"Toshkent tibbiyot akademiyasi",ab:'TTA',c:'Toshkent',t:'d',y:1920,st:15000,f:15,pr:[16,25],lg:"o'zbek, rus, ingliz",pass:140,grant:178,web:'tma.uz',ds:"Davolash ishi, pediatriya, stomatologiya va tibbiy profilaktika bo'yicha yetakchi tibbiyot oliygohi."},
-    {id:'tdpu',n:"Nizomiy nomidagi Toshkent davlat pedagogika universiteti",ab:'TDPU',c:'Toshkent',t:'d',y:1935,st:25000,f:60,pr:[9,13],lg:"o'zbek, rus",pass:90,grant:150,web:'tdpu.uz',ds:"Kelajak o'qituvchilarini tayyorlaydigan eng yirik pedagogika universiteti."},
-    {id:'newuu',n:"Yangi O'zbekiston universiteti",ab:'NewUU',c:'Toshkent',t:'d',y:2021,st:3000,f:15,pr:[28,40],lg:'ingliz',ielts:6,sat:1200,web:'newuu.uz',ds:"Ingliz tilida o'qitiladigan zamonaviy davlat universiteti: muhandislik, IT va biznes."},
-    {id:'samdu',n:"Sharof Rashidov nomidagi Samarqand davlat universiteti",ab:'SamDU',c:'Samarqand',t:'d',y:1927,st:30000,f:80,pr:[8,13],lg:"o'zbek, rus, ingliz",pass:85,grant:150,web:'samdu.uz',ds:"Mintaqadagi eng yirik klassik universitetlardan biri, keng ilmiy maktabga ega."},
-    {id:'buxdu',n:"Buxoro davlat universiteti",ab:'BuxDU',c:'Buxoro',t:'d',y:1930,st:22000,f:70,pr:[8,12],lg:"o'zbek, rus",pass:75,grant:145,web:'buxdu.uz',ds:"Pedagogika, filologiya, turizm va tabiiy fanlar bo'yicha klassik universitet."},
-    {id:'fdu',n:"Farg'ona davlat universiteti",ab:'FarDU',c:"Farg'ona",t:'d',y:1930,st:24000,f:70,pr:[8,12],lg:"o'zbek, rus",pass:75,grant:145,web:'fdu.uz',ds:"Farg'ona vodiysidagi yirik universitet: pedagogika, filologiya va aniq fanlar."},
-    {id:'adu',n:"Andijon davlat universiteti",ab:'ADU',c:'Andijon',t:'d',y:1931,st:20000,f:60,pr:[8,12],lg:"o'zbek, rus",pass:75,grant:145,web:'adu.uz',ds:"Andijon viloyatining yetakchi oliygohi, ko'plab pedagogik va tabiiy yo'nalishlar."},
-    {id:'namdu',n:"Namangan davlat universiteti",ab:'NamDU',c:'Namangan',t:'d',y:1942,st:20000,f:60,pr:[8,12],lg:"o'zbek, rus",pass:70,grant:140,web:'namdu.uz',ds:"Namangan viloyatidagi klassik universitet: fizika-matematika, filologiya, iqtisodiyot."},
-    {id:'karsu',n:"Berdaq nomidagi Qoraqalpoq davlat universiteti",ab:'QDU',c:'Nukus',t:'d',y:1976,st:18000,f:55,pr:[7,11],lg:"o'zbek, rus",pass:65,grant:135,web:'karsu.uz',ds:"Qoraqalpog'iston Respublikasining asosiy universiteti."},
-    {id:'wiut',n:"Toshkentdagi Vestminster xalqaro universiteti",ab:'WIUT',c:'Toshkent',t:'x',y:2002,st:8000,f:15,pr:[45,60],lg:'ingliz',ielts:5.5,web:'wiut.uz',ds:"Buyuk Britaniya diplomi beradigan xalqaro universitet: biznes, iqtisodiyot, huquq, IT."},
-    {id:'inha',n:"Toshkentdagi Inha universiteti",ab:'INHA',c:'Toshkent',t:'x',y:2014,st:4500,f:8,pr:[38,48],lg:'ingliz',ielts:5.5,sat:1100,web:'inha.uz',ds:"Koreya ta'lim an'analari asosidagi IT va muhandislik universiteti."},
-    {id:'ttpu',n:"Toshkentdagi Turin politexnika universiteti",ab:'TTPU',c:'Toshkent',t:'x',y:2009,st:6000,f:12,pr:[25,35],lg:'ingliz',ielts:5,web:'polito.uz',ds:"Italiya politexnika maktabi asosida mexanika, avtomobilsozlik va qurilish muhandisligi."},
-    {id:'amity',n:"Toshkentdagi Amity universiteti",ab:'AMITY',c:'Toshkent',t:'x',y:2019,st:3500,f:20,pr:[35,50],lg:'ingliz',ielts:5.5,web:'amity.uz',ds:"Hindistonning Amity universiteti filiali: biznes, IT, biotexnologiya, huquq."},
-    {id:'webster',n:"Toshkentdagi Webster universiteti",ab:'WEBSTER',c:'Toshkent',t:'x',y:2019,st:2500,f:10,pr:[70,90],lg:'ingliz',ielts:6,web:'webster.uz',ds:"AQSh diplomi beradigan universitet: biznes boshqaruvi, kompyuter fanlari, media."},
-    {id:'mdis',n:"Toshkentdagi Singapur menejmentni rivojlantirish instituti",ab:'MDIS',c:'Toshkent',t:'x',y:2007,st:3000,f:10,pr:[35,45],lg:'ingliz',ielts:5.5,web:'mdis.uz',ds:"Singapur va Britaniya dasturlari asosida biznes va menejment ta'limi."},
-    {id:'ajou',n:"Toshkentdagi Ajou universiteti",ab:'AJOU',c:'Toshkent',t:'x',y:2018,st:3000,f:8,pr:[30,40],lg:'ingliz',ielts:5.5,web:'ajou.uz',ds:"Koreya Ajou universiteti filiali: biznes, logistika, IT va muhandislik."},
-    {id:'cau',n:"Central Asian University",ab:'CAU',c:'Toshkent',t:'p',y:2019,st:3000,f:10,pr:[35,50],lg:'ingliz',ielts:5.5,web:'centralasian.uz',ds:"Xususiy universitet: tibbiyot, biznes va IT bo'yicha ingliz tilidagi dasturlar."},
-    {id:'akfa',n:"Akfa University",ab:'AKFA',c:'Toshkent',t:'p',y:2019,st:4000,f:15,pr:[40,55],lg:'ingliz',ielts:5.5,sat:1100,web:'akfauniversity.org',ds:"AQSh ta'lim modeli asosidagi xususiy universitet: muhandislik, tibbiyot, biznes."},
-    {id:'kiut',n:"Toshkentdagi Kimyo xalqaro universiteti",ab:'KIUT',c:'Toshkent',t:'p',y:2018,st:10000,f:30,pr:[20,30],lg:"o'zbek, rus, ingliz",web:'kiut.uz',ds:"Yirik xususiy universitet: iqtisodiyot, pedagogika, IT va tibbiyot yo'nalishlari."}
-  ];
+  /* ================= Universities: all of Uzbekistan. Numbers are only shown when a source gave them; blanks are left blank. ================= */
+  var UNIS=[{"id":"nuuz","n":"Mirzo Ulug'bek nomidagi O'zbekiston Milliy universiteti","ab":"O'zMU","c":"Toshkent","t":"d","y":1918,"st":33930,"web":"nuu.uz","ds":"Mamlakatning eng qadimiy va eng yirik davlat universiteti, 17 fakultetga ega.","r":"Toshkent"},{"id":"tdiu","n":"Toshkent davlat iqtisodiyot universiteti","ab":"TDIU","c":"Toshkent","t":"d","y":1931,"st":23000,"web":"tsue.uz","ds":"Iqtisodiyot, moliya, menejment va IT yo'nalishlarida ta'lim beradigan davlat universiteti.","r":"Toshkent"},{"id":"tdyu","n":"Toshkent davlat yuridik universiteti","ab":"TDYU","c":"Toshkent","t":"d","y":1991,"web":"tsul.uz","lg":"o'zbek, rus, ingliz","ds":"Adliya vazirligi tizimidagi yetakchi huquqshunoslik ta'limi va ilmiy markazi.","r":"Toshkent"},{"id":"tatu","n":"Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universiteti","ab":"TATU","c":"Toshkent","t":"d","y":1955,"web":"tuit.uz","ds":"Axborot-kommunikatsiya texnologiyalari bo'yicha mutaxassislar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"tdtu","n":"Toshkent davlat texnika universiteti","ab":"TDTU","c":"Toshkent","t":"d","y":1918,"st":10746,"web":"tdtu.uz","lg":"o'zbek, rus","ds":"Mamlakatning eng qadimiy texnika va muhandislik ta'limi universitetlaridan biri.","r":"Toshkent"},{"id":"tdsh","n":"Toshkent davlat sharqshunoslik universiteti","ab":"TDShU","c":"Toshkent","t":"d","y":1918,"web":"tsuos.uz","ds":"Sharq tillari, tarixi va madaniyati bo'yicha mutaxassislar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"uzdjtu","n":"O'zbekiston davlat jahon tillari universiteti","ab":"O'zDJTU","c":"Toshkent","t":"d","y":1992,"st":9350,"web":"uzswlu.uz","lg":"ingliz, o'zbek, rus","ds":"Chet tillari va tilshunoslik yo'nalishlarida ta'lim beradigan davlat universiteti.","r":"Toshkent"},{"id":"jidu","n":"Jahon iqtisodiyoti va diplomatiya universiteti","ab":"JIDU","c":"Toshkent","t":"d","y":1992,"web":"uwed.uz","ds":"Xalqaro munosabatlar, diplomatiya va jahon iqtisodiyoti bo'yicha kadrlar tayyorlaydi.","r":"Toshkent"},{"id":"tdtransu","n":"Toshkent davlat transport universiteti","ab":"TDTrU","c":"Toshkent","t":"d","y":1931,"web":"tstu.uz","ds":"Temir yo'l va transport sohalari uchun muhandislar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"tdoutau","n":"Toshkent davlat o'zbek tili va adabiyoti universiteti","ab":"TDO'TAU","c":"Toshkent","t":"d","y":2016,"web":"tsuull.uz","ds":"O'zbek tili va adabiyoti bo'yicha filologlar va o'qituvchilar tayyorlaydi.","r":"Toshkent"},{"id":"fvva","n":"O'zbekiston Respublikasi Favqulodda vaziyatlar vazirligi akademiyasi","ab":"FVVA","c":"Toshkent","t":"d","lg":"o'zbek, rus, qoraqalpoq","ds":"Favqulodda vaziyatlar vazirligi tizimi uchun kadrlar tayyorlaydigan davlat akademiyasi.","r":"Toshkent"},{"id":"ttysi","n":"Toshkent to'qimachilik va yengil sanoat instituti","ab":"TTYeSI","c":"Toshkent","t":"d","y":1932,"web":"ttysi.uz","ds":"To'qimachilik va yengil sanoat sohasida muhandis-texnolog kadrlar tayyorlaydi.","r":"Toshkent"},{"id":"tkti","n":"Toshkent kimyo-texnologiya instituti","ab":"TKTI","c":"Toshkent","t":"d","y":1991,"web":"tkti.uz","ds":"Kimyo va oziq-ovqat texnologiyalari bo'yicha mutaxassislar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"tiqxmmi","n":"Toshkent irrigatsiya va qishloq xo'jaligini mexanizatsiyalash muhandislari instituti milliy tadqiqotlar universiteti","ab":"TIQXMMI","c":"Toshkent","t":"d","y":1934,"web":"tiiame.uz","ds":"Irrigatsiya, melioratsiya va qishloq xo'jaligi mexanizatsiyasi bo'yicha milliy tadqiqot universiteti.","r":"Toshkent"},{"id":"tfi-pharm","n":"Toshkent farmatsevtika instituti","ab":"TFI","c":"Toshkent","t":"d","y":1937,"web":"pharmi.uz","ds":"Farmatsevtika sohasi uchun mutaxassislar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"tdtibu","n":"Toshkent davlat tibbiyot universiteti","ab":"TDTibU","c":"Toshkent","t":"d","y":2005,"st":6249,"web":"tashmeduni.uz","ds":"Shifokorlar va tibbiyot kadrlarini tayyorlaydigan yetakchi davlat tibbiyot universiteti.","r":"Toshkent"},{"id":"taqu","n":"Toshkent arxitektura-qurilish universiteti","ab":"TAQU","c":"Toshkent","t":"d","y":1991,"web":"taqu.uz","ds":"Arxitektura va qurilish sohalari bo'yicha mutaxassislar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"samvmcb-tosh","n":"Samarqand davlat veterinariya meditsinasi, chorvachilik va biotexnologiyalar universiteti Toshkent filiali","ab":"SamVMU-T","c":"Toshkent","t":"d","y":2019,"st":2671,"web":"svmitf.uz","lg":"o'zbek, rus","ds":"Samarqand veterinariya universitetining Toshkent shahridagi davlat filiali.","r":"Toshkent"},{"id":"ojmku","n":"O'zbekiston jurnalistika va ommaviy kommunikatsiyalar universiteti","ab":"OJMKU","c":"Toshkent","t":"d","y":2018,"st":5000,"web":"uzjoku.uz","lg":"o'zbek, rus","ds":"Jurnalistika va ommaviy kommunikatsiyalar bo'yicha kadrlar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"xoreografiya","n":"O'zbekiston davlat xoreografiya akademiyasi","ab":"O'zDXA","c":"Toshkent","t":"d","y":1997,"web":"uzdxa.uz","ds":"Xoreografiya va raqs san'ati bo'yicha mutaxassislar tayyorlaydigan davlat akademiyasi.","r":"Toshkent"},{"id":"dsmi","n":"O'zbekiston davlat san'at va madaniyat instituti","ab":"O'zDSMI","c":"Toshkent","t":"d","y":1945,"web":"dsmi.uz","ds":"San'at va madaniyat sohasi uchun kadrlar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"hmqa","n":"O'zbekiston Respublikasi Huquqni muhofaza qilish akademiyasi","ab":"HMQA","c":"Toshkent","t":"d","web":"proacademy.uz","lg":"o'zbek, rus","ds":"Huquqni muhofaza qilish organlari uchun kadrlar tayyorlaydigan davlat akademiyasi.","r":"Toshkent"},{"id":"konservatoriya","n":"O'zbekiston davlat konservatoriyasi","ab":"O'zDK","c":"Toshkent","t":"d","y":1936,"web":"konservatoriya.uz","ds":"Musiqa ta'limi va ijrochilik bo'yicha kadrlar tayyorlaydigan davlat oliy o'quv yurti.","r":"Toshkent"},{"id":"milliy-musiqa","n":"Yunus Rajabiy nomidagi O'zbek milliy musiqa san'ati instituti","ab":"O'zMMSI","c":"Toshkent","t":"d","y":2020,"st":1300,"web":"uzmmsi.uz","lg":"o'zbek","ds":"Milliy musiqa san'ati bo'yicha mutaxassislar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"islomshunoslik","n":"O'zbekiston xalqaro islomshunoslik akademiyasi","ab":"OXIA","c":"Toshkent","t":"d","y":1999,"web":"iiau.uz","ds":"Islomshunoslik va diniy ilmlar bo'yicha ta'lim beradigan davlat akademiyasi.","r":"Toshkent"},{"id":"ozmpu","n":"Nizomiy nomidagi O'zbekiston milliy pedagogika universiteti","ab":"O'zMPU","c":"Toshkent","t":"d","y":1935,"web":"npuu.uz","ds":"Pedagog kadrlar tayyorlaydigan yetakchi davlat pedagogika universiteti.","r":"Toshkent"},{"id":"rassomlik","n":"Kamoliddin Behzod nomidagi Milliy rassomlik va dizayn instituti","ab":"MRDI","c":"Toshkent","t":"d","y":1997,"web":"mrdi.uz","ds":"Tasviriy san'at va dizayn bo'yicha mutaxassislar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"estrada","n":"Botir Zokirov nomidagi Milliy estrada san'ati instituti","ab":"MESI","c":"Toshkent","t":"d","y":2021,"st":650,"web":"uzmesi.uz","lg":"o'zbek, rus","ds":"Estrada san'ati sohasida kadrlar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"geologiya","n":"Geologiya fanlari universiteti","ab":"GFU","c":"Toshkent","t":"d","y":2020,"st":2000,"web":"unigeo.uz","lg":"o'zbek, rus","ds":"Geologiya va yer haqidagi fanlar bo'yicha mutaxassislar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"soliq","n":"Soliq oliy maktabi","ab":"SOM","c":"Toshkent","t":"d","y":2026,"lg":"o'zbek, rus","ds":"Davlat soliq qo'mitasi huzuridagi soliq sohasi mutaxassislarini tayyorlaydigan oliy maktab.","r":"Toshkent"},{"id":"tmi","n":"Toshkent moliya instituti","ab":"TMI","c":"Toshkent","t":"d","y":1931,"web":"tfi.uz","ds":"Moliya va bank sohalari bo'yicha mutaxassislar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"bma","n":"Bank-moliya akademiyasi","ab":"BMA","c":"Toshkent","t":"d","y":1996,"web":"bfa.uz","ds":"Bank va moliya sohasi uchun kadrlar tayyorlaydigan davlat akademiyasi.","r":"Toshkent"},{"id":"tpti","n":"Toshkent pediatriya tibbiyot instituti","ab":"TPTI","c":"Toshkent","t":"d","y":1972,"web":"tashpmi.uz","ds":"Pediatriya yo'nalishida shifokorlar tayyorlaydigan davlat tibbiyot instituti.","r":"Toshkent"},{"id":"tdsi","n":"Toshkent davlat stomatologiya instituti","ab":"TDSI","c":"Toshkent","t":"d","y":2014,"web":"tsdi.uz","ds":"Stomatologiya yo'nalishida shifokorlar tayyorlaydigan davlat instituti.","r":"Toshkent"},{"id":"tdau","n":"Toshkent davlat agrar universiteti","ab":"TDAU","c":"Toshkent","t":"d","y":1930,"web":"tdau.uz","ds":"Agrar sohada mutaxassislar tayyorlaydigan davlat universiteti.","r":"Toshkent"},{"id":"tafu","n":"Toshkent amaliy fanlar universiteti","ab":"TAFU","c":"Toshkent","t":"d","y":2021,"web":"utas.uz","ds":"Amaliy fanlar yo'nalishlarida ta'lim beradigan davlat universiteti.","r":"Toshkent"},{"id":"yangi-ozbekiston","n":"Yangi O'zbekiston universiteti","ab":"NewUU","c":"Toshkent","t":"d","y":2021,"web":"newuu.uz","lg":"ingliz","ds":"Prezident farmoni bilan tashkil etilgan, ingliz tilida o'qitadigan birinchi davlat avtonom universiteti.","r":"Toshkent"},{"id":"iiv-akademiyasi","n":"O'zbekiston Respublikasi Ichki ishlar vazirligi Akademiyasi","ab":"IIVA","c":"Toshkent","t":"d","web":"akadmvd.uz","ds":"Ichki ishlar organlari uchun kadrlar tayyorlaydigan davlat oliy ta'lim muassasasi.","r":"Toshkent"},{"id":"wiut","n":"Toshkent shahridagi Xalqaro Vestminster universiteti","ab":"WIUT","c":"Toshkent","t":"x","y":2002,"ielts":6.0,"web":"wiut.uz","pr":[38.82,38.82],"lg":"ingliz","ex":"Kompyuterda matematika kirish imtihoni (o'tish bali 50) + IELTS yoki SAT","ds":"Vestminster universiteti (Buyuk Britaniya) bilan hamkorlikdagi xalqaro universitet.","r":"Toshkent"},{"id":"inha","n":"Toshkent shahridagi Inha universiteti","ab":"INHA","c":"Toshkent","t":"x","ielts":5.0,"web":"inha.uz","pr":[40.4,42.3],"lg":"ingliz","ex":"Yozma test: 30 ta savol, 60 daqiqa (matematika/fizika) yoki IELTS/maxsus qabul","ds":"Janubiy Koreyaning Inha universiteti filiali, IT va biznes-logistika yo'nalishlari.","r":"Toshkent"},{"id":"ttpu","n":"Toshkent shahridagi Turin politexnika universiteti","ab":"TTPU","c":"Toshkent","t":"x","ielts":5.0,"web":"turin.uz","pr":[25,34],"lg":"ingliz","ex":"Kompyuter testi: 30 matematika + 10 mantiq savoli yoki IELTS 5.0","ds":"Italiyaning Turin politexnika universiteti bilan hamkorlikdagi muhandislik universiteti.","r":"Toshkent"},{"id":"webster","n":"Toshkent shahridagi Webster universiteti","ab":"Webster","c":"Toshkent","t":"x","ielts":6.0,"sat":450,"web":"webster.uz","lg":"ingliz","ex":"Ingliz tili sertifikati (IELTS/TOEFL/SAT) asosida; imtihon haqida ma'lumot yo'q","ds":"AQShning Webster universiteti filiali; amerikacha bakalavr dasturlari.","r":"Toshkent"},{"id":"cau","n":"Central Asian University","ab":"CAU","c":"Toshkent","t":"p","ielts":5.5,"sat":585,"web":"centralasian.uz","pr":[54,135],"lg":"ingliz","ex":"Fanlardan onlayn/oflayn test (50% o'tish) + 10 daqiqalik suhbat","ds":"Avvalgi AKFA universiteti; biznes, tibbiyot, muhandislik va arxitektura yo'nalishlari.","r":"Toshkent"},{"id":"amity","n":"Toshkent shahridagi Amity universiteti","ab":"Amity","c":"Toshkent","t":"x","ielts":5.5,"web":"amity.uz","pr":[35,39],"lg":"ingliz","ex":"Kirish imtihoni (matematika/fizika yoki qobiliyat testi) + suhbat","ds":"Hindistonning Amity universiteti filiali; IT, iqtisodiyot va turizm yo'nalishlari.","r":"Toshkent"},{"id":"mdis","n":"Toshkent shahridagi Singapur menejmentni rivojlantirish instituti","ab":"MDIS","c":"Toshkent","t":"x","ielts":6.0,"web":"mdis.uz","lg":"ingliz","ex":"IELTS yoki MDIS ingliz tili testi (5.5+) asosida, diplom o'rtacha bali bo'yicha tanlov","ds":"Singapur MDIS filiali; Bangor, Sunderland va Teesside diplomlari bilan biznes dasturlari.","r":"Toshkent"},{"id":"kiut","n":"Toshkent shahridagi Kimyo xalqaro universiteti","ab":"KIUT","c":"Toshkent","t":"x","web":"kiut.uz","pr":[16.9,29.9],"lg":"o'zbek, rus, ingliz","ex":"Asosan suhbat; tibbiyotda biologiya/kimyo/ona tili, ijodiy yo'nalishda ijodiy imtihon","ds":"Kimyo xalqaro universiteti; pedagogika, biznes, muhandislik va tibbiyot yo'nalishlari.","r":"Toshkent"},{"id":"bucheon","n":"Toshkent shahridagi Puchon universiteti","ab":"Bucheon","c":"Toshkent","t":"x","ielts":5.5,"web":"bucheon.uz","lg":"koreys, ingliz","ex":"Til testi (60 savol) + suhbat; IELTS 5.5/TOPIK 3 bilan testdan ozod","ds":"Janubiy Koreyaning Bucheon universiteti filiali (ma'lumot 2022-yil sahifalaridan).","r":"Toshkent"},{"id":"ajou","n":"Toshkent shahridagi Adju universiteti","ab":"AUT","c":"Toshkent","t":"x","ds":"Janubiy Koreyaning Ajou universiteti filiali Toshkentda.","r":"Toshkent"},{"id":"jdu","n":"Yaponiya raqamli universiteti","ab":"JDU","c":"Toshkent","t":"x","web":"jdu.uz","ds":"Yaponiya hamkorligidagi raqamli texnologiyalar universiteti Toshkentda.","r":"Toshkent"},{"id":"ytit","n":"Toshkent shahridagi Yeoju texnika instituti","ab":"YTIT","c":"Toshkent","t":"x","web":"ytit.uz","ds":"Janubiy Koreyaning Yeoju texnika instituti hamkorligidagi oliygoh.","r":"Toshkent"},{"id":"nordic","n":"Xalqaro Nordik universiteti","ab":"Nordic","c":"Toshkent","t":"x","web":"nordicuniversity.org","ds":"Xalqaro Nordik universiteti Toshkentda faoliyat yuritadi.","r":"Toshkent"},{"id":"bmu","n":"Britaniya menejment universiteti","ab":"BMU","c":"Toshkent","t":"x","ds":"Buyuk Britaniya hamkorligidagi menejment universiteti Toshkentda.","r":"Toshkent"},{"id":"aut","n":"Amerika texnologiya universiteti","ab":"AUT-US","c":"Toshkent","t":"x","ds":"Toshkentda xorijiy hamkorlikdagi texnologiya universiteti.","r":"Toshkent"},{"id":"msu","n":"M.V. Lomonosov nomidagi Moskva davlat universiteti Toshkent filiali","ab":"MDU","c":"Toshkent","t":"x","ds":"Rossiyaning MDU filiali Toshkentda; 20 yillik yubiley nishonlangan.","r":"Toshkent"},{"id":"spbu","n":"Sankt-Peterburg davlat universiteti Toshkent filiali","ab":"SPbDU","c":"Toshkent","t":"x","ds":"Rossiyaning Sankt-Peterburg davlat universiteti filiali Toshkentda.","r":"Toshkent"},{"id":"rxtu","n":"D.I. Mendeleev nomidagi Rossiya kimyo-texnologiya universiteti filiali","ab":"RXTU","c":"Toshkent","t":"x","ds":"Rossiya kimyo-texnologiya universitetining Toshkentdagi filiali.","r":"Toshkent"},{"id":"vgik","n":"S.A. Gerasimov nomidagi Butunrossiya kinematografiya davlat instituti filiali","ab":"VGIK","c":"Toshkent","t":"x","ds":"Rossiya kinematografiya institutining Toshkentdagi filiali.","r":"Toshkent"},{"id":"rgsu","n":"Rossiya davlat ijtimoiy universiteti Gumanitar oliy maktabi","ab":"RGSU","c":"Toshkent","t":"x","ds":"Rossiya davlat ijtimoiy universitetining Toshkentdagi gumanitar bilim yurti.","r":"Toshkent"},{"id":"bauman","n":"Bauman nomidagi Moskva davlat texnika universiteti Toshkent filiali","ab":"MGTU","c":"Toshkent","t":"x","ds":"Bauman universiteti filiali; 2026-2027 o'quv yilidan dars boshlanishi e'lon qilingan.","r":"Toshkent"},{"id":"alfraganus","n":"Alfraganus universiteti","ab":"Alfra","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"pdp","n":"PDP universiteti","ab":"PDP","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"tmc","n":"TMC instituti","ab":"TMC","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"usat","n":"Fan va texnologiyalar universiteti","ab":"FTU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"tuas","n":"Toshkent amaliy fanlar universiteti","ab":"TAFU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"time","n":"Toshkent menejment va iqtisodiyot instituti","ab":"TMEI","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"tumft","n":"Toshkent moliyaviy boshqaruv va texnologiyalar xalqaro universiteti","ab":"TXMTU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"aoslr","n":"Mehnat va ijtimoiy munosabatlar akademiyasi","ab":"MIMA","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"perfect","n":"Perfect universiteti","ab":"Perfect","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"diplomat","n":"Diplomat universiteti","ab":"Diplomat","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"teip","n":"Toshkent iqtisodiyot va pedagogika instituti","ab":"TIPI","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"adju","n":"ADJU universiteti","ab":"ADJU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"team","n":"TEAM universiteti","ab":"TEAM","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"tiue","n":"Toshkent xalqaro ta'lim universiteti","ab":"TXTU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"digital","n":"Raqamli universiteti","ab":"Digital","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"itpark","n":"IT-Park universiteti","ab":"IT-Park","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"renaissance","n":"Renessans ta'lim universiteti","ab":"RTU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"professional","n":"Professional universiteti","ab":"Prof","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"umft","n":"Boshqaruv va kelajak texnologiyalari universiteti","ab":"BKTU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"pharm","n":"Farmatsevtika ta'lim va tadqiqot instituti","ab":"FTTI","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"stars","n":"Stars xalqaro universiteti","ab":"Stars","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"etu","n":"Turkiya Iqtisodiyot va texnologiya universiteti Toshkent filiali","ab":"TOBB","c":"Toshkent","t":"x","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"newcentury","n":"New Century universiteti","ab":"NCU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"cambridge","n":"Cambridge xalqaro universiteti","ab":"CIU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"yeoju","n":"Xalqaro kimyo universiteti (Yeoju)","ab":"XKU","c":"Toshkent","t":"x","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"isfts","n":"Xalqaro moliyaviy texnologiyalar va fan maktabi","ab":"IMTFM","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"uisp","n":"Innovatsiya va ijtimoiy-iqtisodiyot universiteti","ab":"IISU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"emu","n":"EMU universiteti","ab":"EMU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"oriental","n":"Sharq universiteti (Al-Buxoriy)","ab":"Sharq","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"ispn","n":"Ijtimoiy-siyosiy fanlar instituti","ab":"ISPF","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"tuet","n":"Toshkent iqtisodiyot va texnologiyalar universiteti","ab":"TIT","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"exact","n":"Aniq va ijtimoiy fanlar universiteti","ab":"AIFU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"silkroadinn","n":"Silk Road innovatsiya universiteti","ab":"SRIU","c":"Toshkent","t":"p","ds":"Toshkentdagi nodavlat oliy ta'lim muassasasi (ro'yxat manbasida keltirilgan).","r":"Toshkent"},{"id":"samdu","n":"Sharof Rashidov nomidagi Samarqand davlat universiteti","ab":"SamDU","c":"Samarqand","t":"d","y":1927,"web":"samdu.uz","lg":"o'zbek, rus, ingliz","ds":"Samarqanddagi eng yirik davlat universiteti, 1927-yilda Oliy pedagogika instituti sifatida ochilgan.","r":"Samarqand"},{"id":"samtu-med","n":"Samarqand davlat tibbiyot universiteti","ab":"SamDTU","c":"Samarqand","t":"d","y":1930,"st":10000,"web":"sammu.uz","pr":[15.7,15.7],"lg":"o'zbek, rus, ingliz","ds":"1930-yilda tashkil etilgan tibbiyot oliygohi, davolash va stomatologiya yo'nalishlarida kadr tayyorlaydi.","r":"Samarqand"},{"id":"samchti","n":"Samarqand davlat chet tillar instituti","ab":"SamDCHTI","c":"Samarqand","t":"d","y":1994,"st":13000,"web":"samdchti.uz","pr":[8.88,9.78],"lg":"ingliz, nemis, fransuz, ispan, rus, arab, xitoy, yapon, koreys","ds":"Xorijiy tillar bo'yicha mutaxassis tayyorlaydigan davlat instituti, 1994-yilda tashkil etilgan.","r":"Samarqand"},{"id":"samiesi","n":"Samarqand iqtisodiyot va servis instituti","ab":"SamIESI","c":"Samarqand","t":"d","y":2021,"st":15000,"web":"sies.uz","pr":[7.4,11.25],"lg":"o'zbek, rus","ds":"Iqtisodiyot va servis sohasi kadrlarini tayyorlaydi; 2026-yilda TDIU Samarqand filialini o'ziga qo'shgan.","r":"Samarqand"},{"id":"samdtu-tech","n":"Samarqand davlat texnika universiteti","ab":"SamDTU-T","c":"Samarqand","t":"d","y":2026,"web":"sdtu.uz","lg":"o'zbek, rus","ds":"2026-yil 26-mayda Samarqand davlat arxitektura-qurilish universiteti negizida tashkil etilgan.","r":"Samarqand"},{"id":"ssuv","n":"Samarqand davlat veterinariya meditsinasi, chorvachilik va biotexnologiyalar universiteti","ab":"SamVMCBU","c":"Samarqand","t":"d","y":2022,"web":"ssuv.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"Veterinariya, chorvachilik va biotexnologiya yo'nalishlaridagi davlat universiteti (2022-yildan).","r":"Samarqand"},{"id":"samagro","n":"Samarqand agroinnovatsiyalar va tadqiqotlar instituti","ab":"SamAGRI","c":"Oqdaryo","t":"d","y":2020,"web":"samaguni.uz","pr":[7.4,10.5],"lg":"o'zbek","ds":"Qishloq xo'jaligi kadrlarini tayyorlovchi davlat instituti, Oqdaryo tumanida joylashgan.","r":"Toshkent viloyati"},{"id":"samdpi","n":"Samarqand davlat pedagogika instituti","ab":"SamDPI","c":"Samarqand","t":"d","y":2022,"web":"samdpi.uz","pr":[7.4,8.95],"lg":"o'zbek, rus, tojik","ds":"2022-yilda tashkil etilgan pedagogika instituti; 2026-yildan Urgut filialini o'ziga qo'shgan.","r":"Samarqand"},{"id":"katdpi","n":"Kattaqo'rg'on davlat pedagogika instituti","ab":"KatDPI","c":"Kattaqo'rg'on","t":"d","y":2022,"st":5500,"web":"katdpi.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"Kattaqo'rg'onda 2022-yilda ochilgan davlat pedagogika instituti.","r":"Samarqand"},{"id":"ufpi","n":"O'zbekiston–Finlyandiya pedagogika instituti","ab":"OFPI","c":"Samarqand","t":"d","ds":"Samarqanddagi O'zbekiston va Finlyandiya hamkorligidagi davlat pedagogika instituti.","r":"Samarqand"},{"id":"ipakyoli","n":"“Ipak yo'li” turizm va madaniy meros xalqaro universiteti","ab":"IYXU","c":"Samarqand","t":"d","y":2018,"st":2000,"web":"univ-silkroad.uz","pr":[15,24],"lg":"ingliz, o'zbek, rus","ds":"Turizm va madaniy meros bo'yicha xalqaro davlat universiteti, 2018-yilda ochilgan.","r":"Samarqand"},{"id":"siut","n":"Samarqand xalqaro texnologiya universiteti","ab":"SIUT","c":"Samarqand","t":"p","st":451,"web":"siut.uz","ds":"Nodavlat universitet; 2026-noyabrda tashkiliy muammolar tufayli talabalar o'tmoqda.","r":"Samarqand"},{"id":"kiut-samarqand","n":"Toshkent Kimyo xalqaro universiteti Samarqand filiali","ab":"KXU-Sam","c":"Samarqand","t":"p","web":"sam.kiut.uz","ds":"Nodavlat Kimyo xalqaro universitetining Samarqanddagi filiali, 2022/2023 o'quv yilidan faoliyat yuritadi.","r":"Samarqand"},{"id":"zarmed-samarqand","n":"Zarmed universiteti Samarqand kampusi","ab":"Zarmed-S","c":"Samarqand","t":"p","y":2022,"lg":"o'zbek, rus","ds":"Nodavlat Zarmed universitetining Samarqanddagi filiali (kampusi).","r":"Samarqand"},{"id":"isft-samarqand","n":"ISFT instituti Samarqand filiali","ab":"ISFT-Sam","c":"Samarqand","t":"p","ds":"Nodavlat ISFT institutining Samarqanddagi filiali.","r":"Samarqand"},{"id":"oriental-samarqand","n":"Oriental universiteti Samarqand filiali","ab":"Orient-S","c":"Samarqand","t":"p","ds":"Nodavlat Oriental universitetining Samarqanddagi filiali.","r":"Samarqand"},{"id":"qiepu-samarqand","n":"Qarshi iqtisodiyot va pedagogika universiteti Samarqand filiali","ab":"QIPU-Sam","c":"Samarqand","t":"p","ds":"Nodavlat Iqtisodiyot va pedagogika universitetining Samarqanddagi filiali.","r":"Samarqand"},{"id":"buxdu","n":"Buxoro davlat universiteti","ab":"BuxDU","c":"Buxoro","t":"d","y":1930,"web":"buxdu.uz","lg":"o'zbek, rus, tojik","ds":"1930-yilda pedagogika instituti sifatida ochilgan, 1992-yilda universitet maqomini olgan.","r":"Buxoro"},{"id":"buxdpi","n":"Buxoro davlat pedagogika instituti","ab":"BuxDPI","c":"Buxoro","t":"d","y":1930,"st":16500,"web":"buxdpi.uz","pr":[7.4,8.15],"lg":"o'zbek, rus","ds":"Buxoroda pedagog kadrlar tayyorlovchi davlat instituti, 2022-yilda qayta tashkil etilgan.","r":"Buxoro"},{"id":"bstu","n":"Buxoro davlat texnika universiteti","ab":"BuxDTU","c":"Buxoro","t":"d","y":1977,"st":12000,"web":"bstu.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"Muhandislik va texnologiya yo'nalishlaridagi davlat universiteti, 2025-yilda tashkil etilgan.","r":"Buxoro"},{"id":"bsmi","n":"Abu Ali ibn Sino nomidagi Buxoro davlat tibbiyot instituti","ab":"BuxDTI","c":"Buxoro","t":"d","y":1990,"web":"bsmi.uz","pr":[15.7,15.7],"lg":"o'zbek, rus","ds":"Buxorodagi davlat tibbiyot instituti, 1990-yilda Vazirlar Mahkamasi qarori bilan tashkil etilgan.","r":"Buxoro"},{"id":"bitu","n":"Buxoro innovatsion ta'lim va tibbiyot universiteti","ab":"BITTU","c":"Buxoro","t":"p","y":2022,"web":"bitu.uz","ds":"Nodavlat universitet, ilgari Buxoro innovatsion tibbiyot instituti deb atalgan.","r":"Buxoro"},{"id":"buxinnov","n":"Buxoro innovatsiyalar universiteti","ab":"BIU","c":"Buxoro","t":"p","y":2022,"st":13000,"lg":"o'zbek, rus, ingliz","ds":"2022-yilda ochilgan nodavlat universitet.","r":"Buxoro"},{"id":"buxpxti","n":"Buxoro psixologiya va xorijiy tillar instituti","ab":"BPXTI","c":"Buxoro","t":"p","y":2021,"web":"buxpxti.uz","ds":"Psixologiya va xorijiy tillar yo'nalishidagi nodavlat institut, 2021-yilda tashkil topgan.","r":"Buxoro"},{"id":"osiyo-xalqaro","n":"Osiyo xalqaro universiteti","ab":"OXU","c":"Buxoro","t":"p","ds":"Buxoro shahridagi nodavlat universitet, Xorazmda ham kampusi bor.","r":"Buxoro"},{"id":"zarmed-buxoro","n":"Zarmed universiteti","ab":"Zarmed","c":"Buxoro","t":"p","y":2022,"lg":"o'zbek, rus","ds":"2022-yilda Buxoroda tashkil etilgan nodavlat universitet.","r":"Buxoro"},{"id":"bxu","n":"Buxoro xalqaro universiteti","ab":"BXU","c":"Buxoro","t":"p","y":2021,"web":"bxu.uz","ds":"Buxorodagi nodavlat xalqaro universitet.","r":"Buxoro"},{"id":"acharya","n":"Acharya University","ab":"Acharya","c":"Qorako'l","t":"p","y":2023,"ds":"Buxoro viloyati Qorako'l tumanida 2023-yilda ochilgan xalqaro universitet.","r":"Buxoro"},{"id":"ndktu","n":"Navoiy davlat konchilik va texnologiyalar universiteti","ab":"NDKTU","c":"Navoiy","t":"d","y":1995,"st":12000,"web":"nsumt.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"Konchilik instituti negizida 2022-yilda universitetga aylangan davlat oliygohi.","r":"Navoiy"},{"id":"navdu","n":"Navoiy davlat universiteti","ab":"NavDU","c":"Navoiy","t":"d","y":1992,"pr":[8.8,13.65],"lg":"o'zbek, qoraqalpoq, qozoq, rus, tojik","ds":"Pedagogika instituti negizida 2024-yilda universitetga aylantirilgan davlat oliygohi.","r":"Navoiy"},{"id":"navinnov","n":"Navoiy innovatsiyalar universiteti","ab":"NIU","c":"Navoiy","t":"p","ds":"Navoiy shahridagi nodavlat universitet, litsenziya 2022-yil avgustda berilgan.","r":"Navoiy"},{"id":"profi-navoiy","n":"Profi universiteti Navoiy filiali","ab":"Profi-N","c":"Navoiy","t":"p","ds":"Nodavlat Profi universitetining Navoiydagi filiali.","r":"Navoiy"},{"id":"jdpu","n":"Jizzax davlat pedagogika universiteti","ab":"JizDPU","c":"Jizzax","t":"d","y":1974,"st":20722,"web":"jdpu.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"1974-yilda pedagogika instituti sifatida ochilgan, 2022-yilda universitetga aylangan.","r":"Jizzax"},{"id":"jizpi","n":"Jizzax politexnika instituti","ab":"JizPI","c":"Jizzax","t":"d","y":1992,"st":18000,"web":"jizpi.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"1992-yilda tashkil etilgan texnika va muhandislik yo'nalishlaridagi davlat instituti.","r":"Jizzax"},{"id":"nuuz-jizzax","n":"Mirzo Ulug'bek nomidagi O'zbekiston Milliy universitetining Jizzax filiali","ab":"MUMU-Jiz","c":"Jizzax","t":"d","y":2019,"web":"jbnuu.uz","pr":[7.4,10.5],"lg":"o'zbek","ds":"Milliy universitetning Jizzaxdagi filiali, 2019-yilda Vazirlar Mahkamasi qarori bilan ochilgan.","r":"Jizzax"},{"id":"kfu-jizzax","n":"Qozon federal universiteti Jizzax filiali","ab":"QFU-Jiz","c":"Jizzax","t":"x","y":2021,"lg":"rus, ingliz","ds":"Rossiyaning Qozon federal universiteti filiali, 2022/23 o'quv yilidan faoliyat yuritadi.","r":"Jizzax"},{"id":"sambhram","n":"Sambhram universiteti","ab":"Sambhram","c":"Jizzax","t":"p","y":2021,"web":"sambhram.uz","lg":"ingliz, rus, o'zbek","ds":"Hindistonning Sambhram guruhi tomonidan Jizzaxda 2021-yilda ochilgan nodavlat universitet.","r":"Jizzax"},{"id":"guldu","n":"Guliston davlat universiteti","ab":"GulDU","c":"Guliston","t":"d","y":1966,"st":18000,"web":"guldu.uz","pr":[7.4,10.5],"lg":"o'zbek, qozoq, rus","ds":"Sirdaryo viloyatining asosiy davlat universiteti, 1966-yilda pedagogika instituti sifatida ochilgan.","r":"Sirdaryo"},{"id":"guldpi","n":"Guliston davlat pedagogika instituti","ab":"GulDPI","c":"Guliston","t":"d","y":2022,"st":8200,"web":"gspi.uz","pr":[7.4,7.4],"lg":"o'zbek, qozoq, rus","ds":"2022-yilda 289-sonli Prezident qarori bilan tashkil etilgan pedagogika instituti.","r":"Sirdaryo"},{"id":"tkti-yangiyer","n":"Toshkent kimyo-texnologiya instituti Yangiyer filiali","ab":"TKTI-Yan","c":"Yangiyer","t":"d","y":2019,"st":3255,"web":"ticty.uz","pr":[7.4,10.5],"lg":"o'zbek","ds":"Toshkent kimyo-texnologiya institutining Yangiyerdagi filiali, 2019-yilda ochilgan.","r":"Sirdaryo"},{"id":"qardu","n":"Qarshi davlat universiteti","ab":"QarDU","c":"Qarshi","t":"d","y":1992,"st":25000,"web":"qarshidu.uz","pr":[8.51,13.225],"lg":"o'zbek, rus","ds":"Qashqadaryodagi yirik davlat universiteti, ildizi 1945-yilga borib taqaladi.","r":"Qashqadaryo"},{"id":"qdtu","n":"Qarshi davlat texnika universiteti","ab":"QarDTU","c":"Qarshi","t":"d","y":1992,"web":"kstu.uz","pr":[7.4,10.5],"lg":"o'zbek, rus","ds":"Qarshidagi texnika va muhandislik yo'nalishlari davlat universiteti, 1992-yilda tashkil topgan.","r":"Qashqadaryo"},{"id":"shdpi","n":"Shahrisabz davlat pedagogika instituti","ab":"ShDPI","c":"Shahrisabz","t":"d","y":2019,"st":11000,"web":"shdpi.uz","pr":[7.4,8.95],"lg":"o'zbek, rus","ds":"2019-yilda TDPU Shahrisabz filiali negizida mustaqil institut bo'lgan.","r":"Qashqadaryo"},{"id":"qxu","n":"Qarshi xalqaro universiteti","ab":"QXU","c":"Qarshi","t":"p","y":2022,"ds":"Qarshi shahridagi nodavlat xalqaro universitet.","r":"Qashqadaryo"},{"id":"atmu","n":"Axborot texnologiyalari va menejment universiteti","ab":"ATMU","c":"Qarshi","t":"p","y":2022,"st":5000,"ds":"Qarshidagi nodavlat universitet, 2022-yil dekabrda tashkil etilgan.","r":"Qashqadaryo"},{"id":"ipu-qarshi","n":"Iqtisodiyot va pedagogika universiteti","ab":"IPU","c":"Qarshi","t":"p","y":2022,"web":"ipu-edu.uz","ds":"Qarshi shahridagi nodavlat universitet, 2022-yilda tashkil etilgan.","r":"Qashqadaryo"},{"id":"osiyo-tex","n":"Osiyo texnologiyalar universiteti","ab":"OTU","c":"Qarshi","t":"p","ds":"Qarshidagi nodavlat universitet; IELTS sertifikati bor abituriyentlarga grant beriladi.","r":"Qashqadaryo"},{"id":"turon-qarshi","n":"Turon universiteti","ab":"Turon","c":"Qarshi","t":"p","y":2022,"ds":"Qarshidagi nodavlat universitet, 2022-yilda tashkil etilgan.","r":"Qashqadaryo"},{"id":"xiu-qarshi","n":"Xalqaro innovatsion universitet","ab":"XIU","c":"Qarshi","t":"p","ds":"Qarshidagi nodavlat universitet, litsenziya 2022-yil iyulda berilgan.","r":"Qashqadaryo"},{"id":"tersu","n":"Termiz davlat universiteti","ab":"TerDU","c":"Termiz","t":"d","y":1992,"st":25000,"web":"tersu.uz","pr":[9.169,16.594],"lg":"o'zbek, rus, tojik","ds":"Surxondaryodagi yirik davlat universiteti, 1955-yilgi pedagogika instituti negizida tashkil topgan.","r":"Surxondaryo"},{"id":"terdpi","n":"Termiz davlat pedagogika instituti","ab":"TerDPI","c":"Termiz","t":"d","y":2020,"st":12000,"web":"terdpi.uz","pr":[7.4,8.15],"lg":"o'zbek, rus, tojik","ds":"2020-yil 10-sentabrdagi Prezident qarori bilan tashkil etilgan pedagogika instituti.","r":"Surxondaryo"},{"id":"tdmau","n":"Termiz davlat muhandislik va agrotexnologiyalar universiteti","ab":"TDMAU","c":"Termiz","t":"d","y":2022,"st":10000,"web":"tdmau.uz","pr":[7.4,10.5],"lg":"o'zbek","ds":"2022-yilda 309-sonli Prezident qarori bilan tashkil etilgan muhandislik va agrar universiteti.","r":"Surxondaryo"},{"id":"dtpi","n":"Denov tadbirkorlik va pedagogika instituti","ab":"DTPI","c":"Denov","t":"d","y":2020,"st":12000,"web":"dtpi.uz","pr":[7.4,10.5],"lg":"o'zbek, rus, tojik","ds":"Denov tumanidagi davlat instituti, 2020-yilda Vazirlar Mahkamasi qarori bilan ochilgan.","r":"Surxondaryo"},{"id":"tdtu-termiz","n":"Toshkent davlat tibbiyot universiteti Termiz filiali","ab":"TDTU-Ter","c":"Termiz","t":"d","y":2018,"st":5800,"web":"ttatf.uz","pr":[10.5,10.5],"lg":"o'zbek, rus","ds":"Toshkent tibbiyot oliygohining Termizdagi filiali, 2018-yilda Vazirlar Mahkamasi qarori bilan ochilgan.","r":"Surxondaryo"},{"id":"ties-termiz","n":"Termiz iqtisodiyot va servis universiteti","ab":"TISU","c":"Termiz","t":"p","ds":"Termizdagi nodavlat universitet.","r":"Surxondaryo"},{"id":"navinnov-surxon","n":"Navoiy innovatsiyalar universiteti Surxondaryo filiali","ab":"NIU-Surx","c":"Surxondaryo","t":"p","ds":"Nodavlat Navoiy innovatsiyalar universitetining Surxondaryo viloyatidagi filiali.","r":"Surxondaryo"},{"id":"fargona-davlat-universiteti","n":"Farg'ona davlat universiteti","ab":"FarDU","c":"Farg'ona","t":"d","y":1930,"web":"fdu.uz","ds":"Farg'ona shahridagi davlat universiteti.","r":"Farg'ona"},{"id":"fargona-davlat-texnika-universiteti","n":"Farg'ona davlat texnika universiteti","ab":"FarDTU","c":"Farg'ona","t":"d","ds":"2025-yil yanvarida Farg'ona politexnika instituti va TATU Farg'ona filiali asosida tashkil etilgan.","r":"Farg'ona"},{"id":"fargona-jamoat-salomatligi-tibbiyot-instituti","n":"Farg'ona jamoat salomatligi tibbiyot instituti","ab":"FJSTI","c":"Farg'ona","t":"d","y":2020,"web":"fjsti.uz","ds":"Farg'ona shahridagi davlat tibbiyot oliygohi.","r":"Farg'ona"},{"id":"ozbekiston-koreya-xalqaro-universiteti","n":"O'zbekiston-Koreya xalqaro universiteti (Farg'ona)","ab":"UKIU","c":"Farg'ona","t":"p","y":2019,"web":"ukiu.uz","ds":"Farg'ona shahridagi nodavlat oliy ta'lim muassasasi.","r":"Farg'ona"},{"id":"isma-fargona","n":"Axborot tizimlari menejmenti oliy maktabi (Latviya) Farg'ona filiali","ab":"ISMA","c":"Farg'ona","t":"x","ds":"Latviyadagi ISMA oliy maktabining Farg'ona shahridagi filiali.","r":"Farg'ona"},{"id":"oziq-ovqat-texnologiyasi-xalqaro-instituti","n":"Oziq-ovqat texnologiyasi va muhandisligi xalqaro instituti","ab":"OTMXI","c":"Farg'ona","t":"d","ds":"Farg'ona viloyatidagi davlat oliygohi.","r":"Farg'ona"},{"id":"central-asian-medical-university","n":"Central Asian Medical University","ab":"CAMU","c":"Farg'ona","t":"p","ds":"Farg'ona viloyatidagi nodavlat tibbiyot universiteti.","r":"Farg'ona"},{"id":"qoqon-davlat-universiteti","n":"Qo'qon davlat universiteti","ab":"QDU","c":"Qo'qon","t":"d","ds":"2025-yil yanvarida Qo'qon davlat pedagogika instituti va TDTU Qo'qon filiali asosida tashkil etilgan.","r":"Farg'ona"},{"id":"qoqon-universiteti","n":"Qo'qon universiteti","ab":"QU","c":"Qo'qon","t":"p","y":2019,"web":"kokanduni.uz","ds":"Qo'qon shahridagi nodavlat universitet.","r":"Farg'ona"},{"id":"andijon-davlat-universiteti","n":"Andijon davlat universiteti","ab":"ADU","c":"Andijon","t":"d","y":1994,"web":"adu.uz","ds":"Andijon shahridagi davlat universiteti.","r":"Andijon"},{"id":"andijon-davlat-chet-tillari-instituti","n":"Andijon davlat chet tillari instituti","ab":"ADCHTI","c":"Andijon","t":"d","ds":"Andijondagi chet tillarga ixtisoslashgan davlat oliygohi.","r":"Andijon"},{"id":"andijon-davlat-pedagogika-instituti","n":"Andijon davlat pedagogika instituti","ab":"ADPI","c":"Andijon","t":"d","ds":"Andijondagi davlat pedagogika oliygohi.","r":"Andijon"},{"id":"andijon-davlat-texnika-instituti","n":"Andijon davlat texnika instituti","ab":"ADTI","c":"Andijon","t":"d","y":1992,"web":"astiedu.uz","ds":"Andijondagi davlat texnika oliygohi.","r":"Andijon"},{"id":"andijon-davlat-tibbiyot-instituti","n":"Andijon davlat tibbiyot instituti","ab":"ADTMI","c":"Andijon","t":"d","y":1955,"web":"adti.uz","ds":"Andijondagi davlat tibbiyot oliygohi.","r":"Andijon"},{"id":"andijon-qishloq-xojaligi-agrotexnologiyalar-instituti","n":"Andijon qishloq xo'jaligi va agrotexnologiyalar instituti","ab":"ADQXAI","c":"Andijon","t":"d","y":1964,"web":"andqxai.uz","ds":"Andijondagi davlat qishloq xo'jaligi oliygohi.","r":"Andijon"},{"id":"andijon-iqtisodiyot-va-qurilish-instituti","n":"Andijon iqtisodiyot va qurilish instituti","ab":"AIQI","c":"Andijon","t":"d","ds":"Andijondagi davlat iqtisodiyot va qurilish oliygohi.","r":"Andijon"},{"id":"andijon-mashinasozlik-instituti","n":"Andijon mashinasozlik instituti","ab":"AMI","c":"Andijon","t":"d","ds":"Andijondagi davlat mashinasozlik oliygohi.","r":"Andijon"},{"id":"sharda-universiteti-andijon","n":"O'zbekistondagi Sharda universiteti","ab":"Sharda","c":"Andijon","t":"x","y":2019,"web":"shardauniversity.uz","ds":"Hindistondagi Sharda universitetining Andijondagi filiali.","r":"Andijon"},{"id":"collegium-humanum-andijon","n":"\"Collegium Humanum\" Varshava menejment universiteti Andijon filiali","ab":"CH","c":"Andijon","t":"x","ds":"Polshadagi Collegium Humanum universitetining Andijon filiali.","r":"Andijon"},{"id":"economics-pedagogy-university-andijon","n":"University of Economics and Pedagogy (Andijon)","ab":"UEP","c":"Andijon","t":"p","ds":"Andijon viloyatidagi nodavlat oliy ta'lim muassasasi.","r":"Andijon"},{"id":"namangan-davlat-universiteti","n":"Namangan davlat universiteti","ab":"NamDU","c":"Namangan","t":"d","y":1942,"st":20000,"web":"namdu.uz","lg":"o'zbek, rus","ds":"Namangandagi davlat universiteti, 1992-yildan universitet maqomida.","r":"Namangan"},{"id":"namangan-davlat-texnika-universiteti","n":"Namangan davlat texnika universiteti","ab":"NamDTU","c":"Namangan","t":"d","ds":"Muhandislik-texnologiya, muhandislik-qurilish va to'qimachilik institutlari asosida tashkil etilgan.","r":"Namangan"},{"id":"namangan-davlat-pedagogika-instituti","n":"Namangan davlat pedagogika instituti","ab":"NamDPI","c":"Namangan","t":"d","y":1944,"web":"namspi.uz","ds":"Namangandagi davlat pedagogika oliygohi.","r":"Namangan"},{"id":"namangan-davlat-chet-tillari-instituti","n":"Is'hoqxon Ibrat nomidagi Namangan davlat chet tillari instituti","ab":"NamDCHTI","c":"Namangan","t":"d","y":2022,"web":"namsifl.uz","lg":"o'zbek, rus","ds":"Namangandagi chet tillar instituti, 2022-yilda tashkil etilgan.","r":"Namangan"},{"id":"turan-international-university","n":"Turan International University","ab":"TIU","c":"Namangan","t":"p","y":2022,"web":"turan-edu.uz","ds":"Namangandagi nodavlat xalqaro universitet.","r":"Namangan"},{"id":"university-of-business-and-science-namangan","n":"University of Business and Science","ab":"UBS","c":"Namangan","t":"p","ds":"Namangandagi nodavlat oliy ta'lim muassasasi.","r":"Namangan"},{"id":"impuls-bsr","n":"IMPULS BSR","ab":"IMPULS","c":"Namangan","t":"p","ds":"Namangandagi nodavlat tibbiyot yo'nalishidagi oliy ta'lim muassasasi.","r":"Namangan"},{"id":"urganch-davlat-universiteti","n":"Urganch davlat universiteti","ab":"UrDU","c":"Urganch","t":"d","y":1992,"web":"urdu.uz","ds":"Urganchdagi davlat universiteti.","r":"Xorazm"},{"id":"urganch-davlat-pedagogika-instituti","n":"Urganch davlat pedagogika instituti","ab":"UrDPI","c":"Urganch","t":"d","ds":"Urganchdagi davlat pedagogika oliygohi.","r":"Xorazm"},{"id":"urganch-davlat-tibbiyot-instituti","n":"Urganch davlat tibbiyot instituti","ab":"UrDTI","c":"Urganch","t":"d","ds":"Urganchdagi davlat tibbiyot oliygohi.","r":"Xorazm"},{"id":"mamun-universiteti","n":"Ma'mun universiteti","ab":"Ma'mun","c":"Xiva","t":"p","web":"mamun.uz","ds":"Xorazm viloyatidagi nodavlat universitet.","r":"Xorazm"},{"id":"urganch-innovatsion-universiteti","n":"Urganch innovatsion universiteti","ab":"UrIU","c":"Urganch","t":"p","ds":"Urganchdagi nodavlat universitet.","r":"Xorazm"},{"id":"urganch-ranch-texnologiya-universiteti","n":"Urganch Ranch texnologiya universiteti","ab":"URTU","c":"Urganch","t":"p","ds":"Urganchdagi nodavlat texnologiya universiteti.","r":"Xorazm"},{"id":"tatu-urganch-filiali","n":"Toshkent axborot texnologiyalari universiteti Urganch filiali","ab":"TATU-U","c":"Urganch","t":"d","ds":"TATUning Urganch shahridagi filiali.","r":"Xorazm"},{"id":"xoreografiya-akademiyasi-urganch-filiali","n":"O'zbekiston davlat xoreografiya akademiyasi Urganch filiali","ab":"OzDXA-U","c":"Urganch","t":"d","ds":"Xoreografiya akademiyasining Urganchdagi filiali.","r":"Xorazm"},{"id":"qoraqalpoq-davlat-universiteti","n":"Berdaq nomidagi Qoraqalpoq davlat universiteti","ab":"QDU-N","c":"Nukus","t":"d","y":1976,"web":"karsu.uz","ds":"Nukusdagi davlat universiteti.","r":"Qoraqalpog'iston"},{"id":"nukus-davlat-pedagogika-instituti","n":"Ajiniyoz nomidagi Nukus davlat pedagogika instituti","ab":"NDPI","c":"Nukus","t":"d","y":1934,"web":"ndpi.uz","ds":"Nukusdagi davlat pedagogika oliygohi.","r":"Qoraqalpog'iston"},{"id":"nukus-davlat-texnika-universiteti","n":"Nukus davlat texnika universiteti","ab":"NDTU","c":"Nukus","t":"d","ds":"Nukusdagi davlat texnika universiteti.","r":"Qoraqalpog'iston"},{"id":"nukus-innovatsion-instituti","n":"Nukus innovatsion instituti","ab":"NII","c":"Nukus","t":"p","ds":"Nukusdagi nodavlat oliygoh.","r":"Qoraqalpog'iston"},{"id":"qq-qishloq-xojaligi-agrotexnologiyalar-instituti","n":"Qoraqalpog'iston qishloq xo'jaligi va agrotexnologiyalar instituti","ab":"QQXAI","c":"Nukus","t":"d","ds":"Qoraqalpog'istondagi davlat qishloq xo'jaligi oliygohi.","r":"Qoraqalpog'iston"},{"id":"qq-tibbiyot-instituti","n":"Qoraqalpog'iston tibbiyot instituti","ab":"QQTI","c":"Nukus","t":"d","ds":"Qoraqalpog'istondagi davlat tibbiyot oliygohi.","r":"Qoraqalpog'iston"},{"id":"konservatoriya-nukus-filiali","n":"O'zbekiston davlat konservatoriyasi Nukus filiali","ab":"OzDK-N","c":"Nukus","t":"d","ds":"Davlat konservatoriyasining Nukusdagi filiali.","r":"Qoraqalpog'iston"},{"id":"jismoniy-tarbiya-nukus-filiali","n":"O'zbekiston davlat jismoniy tarbiya va sport universiteti Nukus filiali","ab":"OzDJTSU","c":"Nukus","t":"d","ds":"Jismoniy tarbiya universitetining Nukusdagi filiali.","r":"Qoraqalpog'iston"},{"id":"sanat-madaniyat-nukus-filiali","n":"O'zbekiston davlat san'at va madaniyat instituti Nukus filiali","ab":"OzDSMI","c":"Nukus","t":"d","ds":"San'at va madaniyat institutining Nukusdagi filiali.","r":"Qoraqalpog'iston"},{"id":"samvmi-nukus-filiali","n":"Samarqand davlat veterinariya meditsinasi, chorvachilik va biotexnologiyalar universiteti Nukus filiali","ab":"SamVMU-N","c":"Nukus","t":"d","ds":"Samarqand veterinariya universitetining Nukusdagi filiali.","r":"Qoraqalpog'iston"},{"id":"toshkent-gumanitar-fanlar-universiteti","n":"Toshkent gumanitar fanlar universiteti","ab":"TGFU","c":"Nukus","t":"p","ds":"Qoraqalpog'istonda ro'yxatga olingan nodavlat universitet.","r":"Qoraqalpog'iston"},{"id":"navoiy-konchilik-nukus-filiali","n":"Navoiy davlat konchilik va texnologiyalar universiteti huzuridagi Nukus konchilik instituti","ab":"NKI","c":"Nukus","t":"d","ds":"Navoiy konchilik universitetining Nukusdagi instituti.","r":"Qoraqalpog'iston"},{"id":"tatu-nukus-filiali","n":"Toshkent axborot texnologiyalari universiteti Nukus filiali","ab":"TATU-N","c":"Nukus","t":"d","ds":"TATUning Nukus shahridagi filiali.","r":"Qoraqalpog'iston"},{"id":"chirchiq-davlat-pedagogika-universiteti","n":"Chirchiq davlat pedagogika universiteti","ab":"ChDPU","c":"Chirchiq","t":"d","y":2017,"web":"cspu.uz","ds":"Chirchiqdagi pedagogika universiteti.","r":"Toshkent viloyati"},{"id":"angren-universiteti","n":"Angren universiteti","ab":"AnU","c":"Angren","t":"p","y":2022,"web":"ac.auni.uz","ds":"Angren shahridagi nodavlat universitet.","r":"Toshkent viloyati"},{"id":"aniq-va-ijtimoiy-fanlar-universiteti","n":"Aniq va ijtimoiy fanlar universiteti","ab":"AIFU","c":"Toshkent viloyati","t":"p","ds":"Toshkent viloyatida ro'yxatga olingan nodavlat universitet.","r":"Toshkent viloyati"},{"id":"astraxan-dtu-toshkent-viloyati","n":"Astraxan davlat texnika universiteti Toshkent viloyati filiali","ab":"ASTU","c":"Toshkent viloyati","t":"x","ds":"Rossiyadagi Astraxan texnika universitetining filiali.","r":"Toshkent viloyati"},{"id":"cyber-university","n":"Cyber University","ab":"CyberU","c":"Toshkent viloyati","t":"d","ds":"Toshkent viloyatidagi davlat universiteti.","r":"Toshkent viloyati"},{"id":"farmatsevtika-texnik-universiteti","n":"Farmatsevtika texnik universiteti","ab":"FTU","c":"Toshkent viloyati","t":"d","ds":"Toshkent viloyatidagi davlat farmatsevtika universiteti.","r":"Toshkent viloyati"},{"id":"misis-olmaliq-filiali","n":"MISiS Milliy texnologik tadqiqotlar universiteti Olmaliq filiali","ab":"MISiS","c":"Olmaliq","t":"x","ds":"Rossiya MISiS universitetining Olmaliqdagi filiali.","r":"Toshkent viloyati"},{"id":"olmaliq-davlat-texnika-universiteti","n":"Olmaliq davlat texnika universiteti (TDTU Olmaliq filiali)","ab":"ODTU","c":"Olmaliq","t":"d","ds":"Olmaliq shahridagi davlat texnika oliygohi.","r":"Toshkent viloyati"},{"id":"ipak-yoli-innovatsiyalar-universiteti","n":"Ipak yo'li innovatsiyalar universiteti","ab":"IYIU","c":"Toshkent viloyati","t":"p","ds":"Toshkent viloyatidagi nodavlat universitet.","r":"Toshkent viloyati"},{"id":"green-university","n":"Markaziy Osiyo atrof-muhit va iqlim o'zgarishini o'rganish universiteti (Green University)","ab":"Green","c":"Toshkent viloyati","t":"d","ds":"Toshkent viloyatidagi atrof-muhit va iqlimga oid davlat universiteti.","r":"Toshkent viloyati"},{"id":"auezov-chirchiq-filiali","n":"M. Auezov nomidagi Janubiy Qozog'iston universiteti Chirchiq filiali","ab":"SKU-Ch","c":"Chirchiq","t":"x","ds":"Qozog'iston Auezov universitetining Chirchiqdagi filiali.","r":"Toshkent viloyati"},{"id":"jismoniy-tarbiya-sport-universiteti","n":"O'zbekiston davlat jismoniy tarbiya va sport universiteti","ab":"OzDJTSU","c":"Chirchiq","t":"d","ds":"Toshkent viloyatidagi davlat jismoniy tarbiya universiteti.","r":"Toshkent viloyati"},{"id":"tatu-nurafshon-filiali","n":"Toshkent axborot texnologiyalari universiteti Nurafshon filiali","ab":"TATU-Nu","c":"Nurafshon","t":"d","ds":"TATUning Nurafshon shahridagi filiali.","r":"Toshkent viloyati"},{"id":"toshkent-davlat-agrar-universiteti","n":"Toshkent davlat agrar universiteti","ab":"TDAU","c":"Toshkent viloyati","t":"d","ds":"Toshkent viloyatida joylashgan davlat agrar universiteti.","r":"Toshkent viloyati"},{"id":"tdtu-chirchiq-filiali","n":"Toshkent davlat tibbiyot universiteti Chirchiq filiali","ab":"TDTU-Ch","c":"Chirchiq","t":"d","ds":"Toshkent davlat tibbiyot universitetining Chirchiqdagi filiali.","r":"Toshkent viloyati"},{"id":"toshkent-iqtisodiyot-va-pedagogika-instituti","n":"Toshkent iqtisodiyot va pedagogika instituti","ab":"TIPI","c":"Toshkent viloyati","t":"p","ds":"Toshkent viloyatidagi nodavlat oliygoh.","r":"Toshkent viloyati"},{"id":"belarus-ozbekiston-qoshma-instituti","n":"Belarus-O'zbekiston qo'shma tarmoqlararo amaliy texnik kvalifikatsiyalar instituti","ab":"BUQI","c":"Toshkent viloyati","t":"x","ds":"Belarus bilan hamkorlikdagi qo'shma texnik institut.","r":"Toshkent viloyati"},{"id":"samvmi-toshkent-filiali","n":"Samarqand veterinariya universitetining Toshkent filiali","ab":"SamVMU-T","c":"Toshkent viloyati","t":"d","ds":"Samarqand veterinariya universitetining Toshkent viloyatidagi filiali.","r":"Toshkent viloyati"}];
   var TYPE={d:'Davlat',p:'Xususiy',x:'Xorijiy filial'};
+  var REGIONS=['Toshkent','Toshkent viloyati','Samarqand','Buxoro','Navoiy','Jizzax','Sirdaryo','Qashqadaryo','Surxondaryo',"Farg'ona",'Andijon','Namangan','Xorazm',"Qoraqalpog'iston"];
   function uniById(id){ return UNIS.filter(function(u){return u.id===id})[0]; }
-  function uLogo(u){ return '<div class="ulogo'+(u.t==='x'?' x':u.t==='p'?' p':'')+'" aria-hidden="true">'+sv(I.uni)+'<b>'+esc(u.ab)+'</b></div>'; }
+  function uLogo(u){
+    var img=u.web?'<img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&nfrp=2&size=128&url=https://'+esc(u.web)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<32)this.remove()" onerror="this.remove()">':'';
+    return '<div class="ulogo'+(u.t==='x'?' x':u.t==='p'?' p':'')+'" aria-hidden="true"><b>'+esc(String(u.ab||u.n).slice(0,6))+'</b>'+img+'</div>';
+  }
+  /* rough selectivity tiers (an estimate, not an official pass mark) */
+  function tierOf(u){
+    if(u.t!=='d') return 0; var n=u.n.toLowerCase();
+    if(/yuridik|tibbiyot|diplomatiya|jahon iqtisodiyoti|milliy universiteti|axborot texnologiyalari/.test(n)) return 3;
+    return u.r==='Toshkent'?2:1;
+  }
+  function passEst(u){ return [0,70,95,125][tierOf(u)]; }
   function uReq(u){
     var r=[];
-    if(u.pass){
-      r.push("DTM test sinovi (3 blok, 189 ballgacha)");
+    if(u.t==='d'){
+      r.push("DTM test sinovi (my.uzbmb.uz orqali onlayn ariza)");
       r.push("Umumiy o'rta yoki o'rta maxsus ta'lim to'g'risidagi hujjat");
-      r.push("Ariza my.uzbmb.uz orqali onlayn topshiriladi");
-      r.push("Xorijiy til sertifikati (IELTS va b.) qo'shimcha imtiyoz beradi");
+      r.push("Xorijiy til sertifikati (IELTS va b.) imtiyoz berishi mumkin");
     }else{
-      if(u.ielts) r.push('IELTS '+u.ielts+'+ (yoki universitetning ingliz tili testi)');
-      if(u.sat) r.push('SAT '+u.sat+'+ (yoki ichki matematika testi)');
-      r.push("Universitetning ichki kirish imtihoni (matematika / insho)");
+      if(u.ex) r.push(u.ex); else r.push("Kirish imtihoni yoki suhbat (universitet saytida aniqlang)");
+      if(u.ielts) r.push('IELTS '+u.ielts+'+');
+      if(u.sat) r.push('SAT '+u.sat+'+');
       r.push("Attestat yoki kollej diplomi");
-      r.push("Ayrim yo'nalishlarda suhbat");
     }
     return r;
   }
@@ -4617,35 +4625,36 @@ Ha|Да|Yes|Иә`;
     if(m<60) return m+' daqiqa oldin'; var h=Math.floor(m/60); if(h<24) return h+' soat oldin'; return Math.floor(h/24)+' kun oldin';
   }
 
-  /* chance: a rough logistic model; DTM-based for state universities, IELTS/SAT/grade-based for the others */
+  /* chance: a rough logistic estimate. State universities: your DTM score against a tier estimate. Others: IELTS / SAT / grade. */
   function chanceOf(u){
     var bonus=Math.min(12,pv('ol')*4)+Math.min(6,pv('ce')*2), bars=[];
-    if(u.pass){
+    if(u.t==='d'){
       var d=pv('dtm'); if(!d) return {pct:null,bars:[]};
-      var pc=100/(1+Math.exp(-(d-u.pass)/10)), pg=100/(1+Math.exp(-(d-u.grant)/8));
+      var ps=passEst(u), gs=ps+45;
+      var pc=100/(1+Math.exp(-(d-ps)/10)), pg=100/(1+Math.exp(-(d-gs)/8));
       if(pv('ielts')>=6){ pc+=5; pg+=4; }
-      bars.push({l:'DTM ball',v:d,max:189,need:u.pass});
-      if(pv('avg')) bars.push({l:"O'rtacha baho",v:pv('avg'),max:5,need:4.5});
-      if(pv('ielts')) bars.push({l:'IELTS',v:pv('ielts'),max:9,need:5.5});
+      bars.push({l:'DTM ball',v:d,max:189});
+      if(pv('avg')) bars.push({l:"O'rtacha baho",v:pv('avg'),max:5});
+      if(pv('ielts')) bars.push({l:'IELTS',v:pv('ielts'),max:9});
       return {pct:Math.round(clamp(pc+bonus*.5,2,97)),grant:Math.round(clamp(pg+bonus*.3,1,95)),bars:bars};
     }
     var ie=pv('ielts'), sa=pv('sat'), av=pv('avg');
-    if(u.ielts&&!ie&&!sa) return {pct:null,bars:[]};
-    if(!u.ielts&&!av&&!pv('dtm')) return {pct:null,bars:[]};
-    var li=ie?clamp(.55+(ie-(u.ielts||5))*.3,.05,1):(sa?clamp(.5+(sa-1100)/500,.05,1):.65);
+    if(!ie&&!sa&&!av) return {pct:null,bars:[]};
+    var need=u.ielts||(u.t==='x'?5.5:5);
+    var li=ie?clamp(.55+(ie-need)*.3,.05,1):(sa?clamp(.5+(sa-(u.sat||1100))/500,.05,1):.65);
     var ac=av?clamp((av-3)/1.8,0,1):.5, st=sa?clamp((sa-900)/600,0,1):null;
     var base=st===null?(.6*li+.4*ac):(.5*li+.25*ac+.25*st);
-    if(u.ielts) bars.push({l:'IELTS',v:ie,max:9,need:u.ielts});
-    if(u.sat||sa) bars.push({l:'SAT',v:sa,max:1600,need:u.sat||1100});
-    bars.push({l:"O'rtacha baho",v:av,max:5,need:4.5});
+    if(u.ielts||ie) bars.push({l:'IELTS',v:ie,max:9,need:u.ielts||null});
+    if(u.sat||sa) bars.push({l:'SAT',v:sa,max:1600,need:u.sat||null});
+    if(av) bars.push({l:"O'rtacha baho",v:av,max:5});
     return {pct:Math.round(clamp(base*95+bonus,3,96)),bars:bars};
   }
   function goalsOf(u){
-    var ch=u?chanceOf(u):{pct:null}, g=[];
+    var ch=u?chanceOf(u):{pct:null}, g=[], need=(u&&u.ielts)||5.5;
     g.push(["Portfolio to'ldirilgan",!!(pv('avg')&&(pv('dtm')||pv('ielts')||pv('sat')))]);
     g.push(["O'rtacha baho 4.5 dan yuqori",pv('avg')>=4.5]);
-    g.push(['Til sertifikati talabi',pv('ielts')>=((u&&u.ielts)||5.5),'IELTS '+((u&&u.ielts)||5.5)+'+']);
-    g.push(['Kirish bali talabi',u&&u.pass?pv('dtm')>=u.pass:(ch.pct||0)>=60,u&&u.pass?'DTM '+u.pass+'+':'']);
+    g.push(['Til sertifikati talabi',pv('ielts')>=need,'IELTS '+need+'+']);
+    g.push(['Kirish bali talabi',u&&u.t==='d'?pv('dtm')>=passEst(u):(ch.pct||0)>=60,'']);
     g.push(['Olimpiada yoki sertifikat',pv('ol')+pv('ce')>=1]);
     return g;
   }
@@ -4729,106 +4738,85 @@ Ha|Да|Yes|Иә`;
     if(lang==='uz'&&s){ var k=String(s).trim(), d=D[k]; if(d&&d.uz&&d.uz!==k) return String(s).replace(k,function(){return d.uz}); return s; }
     return _trL(s);
   };
-  var _rebuildAll=rebuildAll; rebuildAll=function(){ regI18n(); rtApply(); _rebuildAll(); try{ renderHomeLib(); drawProfile(); if(tbCat==='uni'&&curView==='tashabbuslar') renderUnis(); }catch(e){} };
-  var _show=show; show=function(id){ _show(id); if(curView==='asosiy') libLoad(renderHomeLib); if(curView==='profil'){ drawProfile(); portPull(); } var sec=$('[data-view="tashabbuslar"]'); if(sec) sec.setAttribute('data-tbcat',tbCat); };
+  var _rebuildAll=rebuildAll; rebuildAll=function(){ regI18n(); rtApply(); _rebuildAll(); try{ drawProfile(); if(tbCat==='uni'&&curView==='tashabbuslar') renderUnis(); }catch(e){} };
+  var _show=show; show=function(id){ _show(id); if(curView==='profil'){ drawProfile(); portPull(); } var sec=$('[data-view="tashabbuslar"]'); if(sec) sec.setAttribute('data-tbcat',tbCat); };
 
-  /* ---------- Home: art, quick tiles, library preview, help bar ---------- */
+  /* ---------- Home: only the help bar is tweaked (new additions removed) ---------- */
   (function(){
-    var hero=$('[data-view="asosiy"] .hero'), ask=$('[data-view="asosiy"] .askbar'); if(!hero||!ask) return;
-    var q=el('<div class="qtiles" id="qTiles">'+
-      '<button type="button" class="qtile on" data-qt="lib">'+sv(I.book)+'<span>Kutubxona</span></button>'+
-      '<button type="button" class="qtile" data-qt="uni">'+sv(I.uni)+'<span>Universitet</span></button>'+
-      '<button type="button" class="qtile" data-go="bellashuvlar">'+ic('trophy')+'<span>Bellashuvlar</span></button>'+
-      '<button type="button" class="qtile" data-go="profil">'+ic('user')+'<span>Profil</span></button></div>');
-    hero.after(q);
-    var h=el('<div><div class="sec-h">'+sv(I.book)+'<h2>Kutubxona</h2><button type="button" class="smore" data-qt="lib"><span>Barchasi</span>'+sv(I.chev)+'</button></div><div class="chiprow" id="homeCats"></div><div id="homeLib"></div></div>');
-    q.after(h);
-    var tb=ask.querySelector('.tile.b'); tb.removeAttribute('data-ic'); tb.innerHTML=ic('bulb');
-    var g=ask.querySelector('.grow'); g.innerHTML='Savollaringiz bormi?<small>Biz yordam berishga tayyormiz!</small>';
+    var ask=$('[data-view="asosiy"] .askbar'); if(!ask) return;
+    var tb=ask.querySelector('.tile.b'); if(tb){ tb.removeAttribute('data-ic'); tb.innerHTML=ic('bulb'); }
+    var g=ask.querySelector('.grow'); if(g) g.innerHTML='Savollaringiz bormi?<small>Biz yordam berishga tayyormiz!</small>';
     var last=ask.lastElementChild; if(last&&!last.classList.contains('grow')) last.outerHTML='<span class="yrd"><span>Yordam</span>'+sv(I.chev)+'</span>';
   })();
-  var homeCat='all';
-  function bookCard(b){
-    var cn=(LIB_CATS.filter(function(c){return c[0]===b.cat})[0]||['',''])[1], id=esc(b.id), rd=!!(b.fp||b.url);
-    var cov=b.cover?'<img class="bk-cover" src="'+esc(b.cover)+'" alt="" loading="lazy">':'<div class="bk-cover bk-ph" aria-hidden="true">'+esc(String(b.title||'?').charAt(0).toUpperCase())+'</div>';
-    return '<article class="card bk2">'+cov+'<div class="bk-i">'+(cn?'<span class="chip">'+tr(cn)+'</span>':'')+'<h3>'+esc(b.title||'')+'</h3><p class="au">'+esc(b.author||'')+'</p>'+
-      '<div class="act">'+(rd?'<button type="button" class="b-rd" data-rd="'+id+'">'+sv(I.book)+'<span>'+tr("O'qish")+'</span></button>':'')+
-      (b.fp?'<button type="button" class="b-dl" data-dl="'+id+'">'+sv(I.dl)+'<span>'+tr('Yuklab olish')+'</span></button>':'')+'</div>'+
-      (b.ch?'<button type="button" class="btst" data-tst="'+id+'">'+sv(I.clip)+'<span>'+tr('Test topshirish')+'</span><small>· '+b.ch+' '+tr('bob')+' · '+(b.q||0)+' '+tr('savol')+'</small></button>':'<p class="btst">'+sv(I.clip)+'<span>'+tr('Test: tez kunda')+'</span></p>')+
-      (isAdmin?'<div class="act" style="margin-top:10px"><button type="button" class="pill del" data-ldel="'+id+'">'+tr("O'chirish")+'</button></div>':'')+'</div>'+
-      ((rd||b.ch)?'<button type="button" class="go" data-'+(rd?'rd':'tst')+'="'+id+'" aria-label="'+tr("O'qish")+'">'+sv(I.chev)+'</button>':'')+'</article>';
-  }
-  renderLib=function(){
-    var cb=$('#libCats'); if(!cb||tbCat!=='lib') return;
-    $('#libAdm').hidden=!isAdmin;
-    cb.innerHTML=LIB_CATS.map(function(c){ return '<button type="button" class="pill" data-lc="'+c[0]+'" aria-pressed="'+(libCat===c[0])+'">'+tr(c[1])+'</button>'; }).join('');
-    var r=LIBR.filter(function(b){ return libCat==='all'||b.cat===libCat; });
-    $('#libBox').innerHTML=!r.length?'<p class="card empty">'+tr("Bu bo'limda hozircha kitoblar yo'q.")+'</p>':r.map(bookCard).join('');
-  };
-  function renderHomeLib(){
-    var box=$('#homeLib'), cb=$('#homeCats'); if(!box) return;
-    cb.innerHTML=LIB_CATS.map(function(c){ return '<button type="button" data-hc="'+c[0]+'" aria-pressed="'+(homeCat===c[0])+'">'+tr(c[1])+'</button>'; }).join('');
-    var r=LIBR.filter(function(b){ return homeCat==='all'||b.cat===homeCat; }).slice(0,3);
-    box.innerHTML=r.length?r.map(bookCard).join(''):'<p class="card empty">'+tr("Bu bo'limda hozircha kitoblar yo'q.")+'</p>';
-  }
-  $('#homeCats').addEventListener('click',function(e){ var b=e.target.closest('[data-hc]'); if(!b) return; homeCat=b.getAttribute('data-hc'); renderHomeLib(); });
-  $('#homeLib').addEventListener('click',function(e){
-    var t=e.target.closest('[data-tst]'); if(t){ openTst(t.getAttribute('data-tst')); return; }
-    var rd=e.target.closest('[data-rd]'); if(rd){ openRead(rd.getAttribute('data-rd')); return; }
-    var dl=e.target.closest('[data-dl]'); if(dl){ dlBook(dl.getAttribute('data-dl')); return; }
-    var d=e.target.closest('[data-ldel]'); if(d&&confirm(tr("Kitob va testlari o'chirilsinmi?"))) libDel(d.getAttribute('data-ldel')).then(function(){ libLoad(renderHomeLib); }).catch(function(){ toast(tr("O'chirib bo'lmadi")); });
-  });
+  /* the library is gone: nothing is fetched or shown */
+  libLoad=function(cb){ if(cb) cb(); };
+  renderLib=function(){};
   function setTb(k){ tbCat=k; $$('#tbFilter button').forEach(function(x){ x.setAttribute('aria-pressed',String(x.getAttribute('data-tb')===k)); }); }
   document.addEventListener('click',function(e){ var q=e.target.closest('[data-qt]'); if(!q) return; setTb(q.getAttribute('data-qt')); if(curView==='tashabbuslar'){ renderInits(); var s=$('[data-view="tashabbuslar"]'); if(s) s.setAttribute('data-tbcat',tbCat); window.scrollTo(0,0); } else go('tashabbuslar'); });
 
-  /* ---------- Initiatives: icon tiles with labels + universities ---------- */
-  TB_LBL.uni='Universitetlar';
+  /* ---------- Initiatives: picture banner that changes with the tab + icon tiles ---------- */
+  TB_LBL.uni='Universitet';
+  var ART={
+    uni:'<circle cx="300" cy="38" r="20" fill="#ffb15e"/><circle cx="52" cy="46" r="3" fill="#fff" opacity=".7"/><circle cx="96" cy="24" r="2" fill="#fff" opacity=".6"/><circle cx="250" cy="22" r="2.4" fill="#fff" opacity=".6"/><path d="M100 62 180 26l80 36z" fill="#ff8a1f"/><rect x="108" y="64" width="144" height="9" rx="3" fill="#fff"/><g fill="#dbe6ff"><rect x="118" y="76" width="14" height="46" rx="3"/><rect x="146" y="76" width="14" height="46" rx="3"/><rect x="174" y="76" width="14" height="46" rx="3"/><rect x="202" y="76" width="14" height="46" rx="3"/><rect x="230" y="76" width="14" height="46" rx="3"/></g><rect x="98" y="122" width="164" height="10" rx="3" fill="#fff"/><rect x="88" y="132" width="184" height="10" rx="3" fill="#b8ccff"/><circle cx="180" cy="46" r="7" fill="#fff"/><path d="M286 98 316 88l30 10-30 10z" fill="#fff"/><path d="M300 104v12c8 6 24 6 32 0v-12" fill="#b8ccff"/><path d="M342 99v16" stroke="#ffb15e" stroke-width="3"/>',
+    klub:'<circle cx="180" cy="62" r="20" fill="#ffb15e"/><path d="M142 134c0-26 16-40 38-40s38 14 38 40z" fill="#ff8a1f"/><circle cx="112" cy="78" r="16" fill="#fff"/><path d="M80 138c0-22 13-34 32-34s32 12 32 34z" fill="#dbe6ff"/><circle cx="248" cy="78" r="16" fill="#b8ccff"/><path d="M216 138c0-22 13-34 32-34s32 12 32 34z" fill="#6aa2ff"/><rect x="52" y="18" width="62" height="32" rx="11" fill="#fff"/><path d="M78 50l-6 11 18-11z" fill="#fff"/><circle cx="71" cy="34" r="3.2" fill="#16307a"/><circle cx="83" cy="34" r="3.2" fill="#16307a"/><circle cx="95" cy="34" r="3.2" fill="#16307a"/><path d="m300 20 4.5 9.5 10.5 1.3-7.7 7.2 2 10.4-9.3-5.1-9.3 5.1 2-10.4-7.7-7.2 10.5-1.3z" fill="#ffb15e"/>',
+    kurs:'<rect x="96" y="30" width="152" height="90" rx="10" fill="#fff"/><rect x="104" y="38" width="136" height="74" rx="6" fill="#16307a"/><rect x="116" y="50" width="60" height="9" rx="4.5" fill="#ff8a1f"/><rect x="116" y="68" width="100" height="6" rx="3" fill="#6aa2ff"/><rect x="116" y="82" width="84" height="6" rx="3" fill="#6aa2ff" opacity=".7"/><circle cx="214" cy="98" r="10" fill="#ffb15e"/><path d="m210 93 9 5-9 5z" fill="#fff"/><path d="M80 120h184l-10 14H90z" fill="#b8ccff"/><g transform="translate(262 4)"><path d="M0 92c14-6 28-6 40 2v32c-12-8-26-8-40-2z" fill="#ffb15e"/><path d="M40 94c12-8 26-8 40 0v32c-14-6-28-6-40 2z" fill="#ff8a1f"/></g><path d="m44 28 4 8.5 9.5 1.2-7 6.5 1.8 9.3-8.3-4.6-8.3 4.6 1.8-9.3-7-6.5 9.5-1.2z" fill="#ffb15e"/>',
+    loyiha:'<ellipse cx="90" cy="130" rx="60" ry="16" fill="#dbe6ff"/><ellipse cx="272" cy="134" rx="70" ry="14" fill="#b8ccff"/><path d="M180 12c20 18 26 46 22 80h-44c-4-34 2-62 22-80z" fill="#fff"/><circle cx="180" cy="52" r="10" fill="#16307a"/><circle cx="180" cy="52" r="5" fill="#6aa2ff"/><path d="M158 76l-18 26 20-4zM202 76l18 26-20-4z" fill="#ff8a1f"/><path d="M168 96h24l-12 36z" fill="#ffb15e"/><path d="M174 96h12l-6 22z" fill="#fff"/><circle cx="80" cy="52" r="13" fill="none" stroke="#6aa2ff" stroke-width="7" stroke-dasharray="6 5"/><circle cx="80" cy="52" r="5" fill="#fff"/><path d="m292 30 4 8.5 9.5 1.2-7 6.5 1.8 9.3-8.3-4.6-8.3 4.6 1.8-9.3-7-6.5 9.5-1.2z" fill="#ffb15e"/>'
+  };
+  tbCat='uni';
   (function(){
     var f=$('#tbFilter'); if(!f) return; f.classList.add('tiles');
-    f.innerHTML=[['lib',sv(I.book),'Kutubxona'],['uni',sv(I.uni),'Universitetlar'],['kurs',ic('cap'),'Kurslar'],['klub',ic('users'),'Klublar'],['loyiha',ic('rocket'),'Loyihalar']]
+    f.innerHTML=[['uni',sv(I.uni),'Universitet'],['kurs',ic('cap'),'Kurslar'],['klub',ic('users'),'Klublar'],['loyiha',ic('rocket'),'Loyihalar']]
       .map(function(x){ return '<button type="button" data-tb="'+x[0]+'" aria-pressed="'+(tbCat===x[0])+'">'+x[1]+'<span>'+x[2]+'</span></button>'; }).join('');
-    var box=el('<div id="uniBox" hidden></div>'); $('#tbBox').after(box);
-    f.addEventListener('click',function(){ var s=$('[data-view="tashabbuslar"]'); if(s) s.setAttribute('data-tbcat',tbCat); });
-    var la=$('#libAdm'); if(la){ var b=la.querySelector('b'); if(b){ b.setAttribute('role','button'); b.tabIndex=0; b.classList.add('la-t'); b.addEventListener('click',function(){ la.classList.toggle('open'); }); } }
+    var sec=$('[data-view="tashabbuslar"]'), hd=sec.querySelector('.head');
+    if(hd){ var h1=hd.querySelector('h1'); if(h1) h1.classList.add('vh'); var p=hd.querySelector('p'); if(p) p.remove();
+      hd.insertAdjacentHTML('beforeend','<div class="tb-art" aria-hidden="true">'+Object.keys(ART).map(function(k){ return '<svg class="s s-'+k+'" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice">'+ART[k]+'</svg>'; }).join('')+'</div>'); }
+    sec.setAttribute('data-tbcat',tbCat);
+    var box=el('<div id="uniBox"></div>'); $('#tbBox').after(box);
+    f.addEventListener('click',function(){ sec.setAttribute('data-tbcat',tbCat); });
   })();
   var _renderInits=renderInits; renderInits=function(){
-    var u=tbCat==='uni', ub=$('#uniBox');
-    if(u){ $('#tbLbl').textContent=tr('Universitetlar'); ['#libAdm','#libCats','#libBox','#tbBox'].forEach(function(s){ var x=$(s); if(x) x.hidden=true; }); ub.hidden=false; renderUnis(); return; }
-    ub.hidden=true; _renderInits();
+    var ub=$('#uniBox'); ['#libAdm','#libCats','#libBox'].forEach(function(s){ var x=$(s); if(x) x.hidden=true; });
+    var lb=$('#tbLbl'); if(lb) lb.hidden=true;
+    if(tbCat==='uni'){ $('#tbBox').hidden=true; ub.hidden=false; renderUnis(); return; }
+    ub.hidden=true; _renderInits(); ['#libAdm','#libCats','#libBox'].forEach(function(s){ var x=$(s); if(x) x.hidden=true; });
   };
-  var US={q:'',c:'',t:'',s:'nom',open:true};
+  var US={q:'',r:'',t:'',s:'nom',n:30,lang:''};
   function uSearchCard(){
-    var cities=[]; UNIS.forEach(function(u){ if(cities.indexOf(u.c)<0) cities.push(u.c); });
     function o(v,l,sel){ return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+tr(l)+'</option>'; }
-    return '<div class="card uni-s'+(US.open?'':' closed')+'" id="uniS"><div class="t">'+sv(I.search)+'<div class="grow"><h2>Universitetlarni qidirish</h2><p>O\'zingizga mos universitetni toping</p></div><button type="button" class="fbtn" id="uniF" aria-label="Filtr" aria-expanded="'+US.open+'">'+sv(I.sliders)+'</button></div>'+
-      '<label class="uni-q"><span class="vh">Universitet nomi...</span>'+sv(I.search)+'<input class="field" id="uniQ" type="search" autocomplete="off" placeholder="Universitet nomi..." value="'+esc(US.q)+'"></label>'+
-      '<div class="uni-f"><label><span class="vh">Hudud</span><select id="uniC">'+o('','Hudud',!US.c)+cities.map(function(c){ return o(c,c,US.c===c); }).join('')+'</select></label>'+
-      '<label><span class="vh">Tur</span><select id="uniT">'+o('','Tur',!US.t)+['d','p','x'].map(function(t){ return o(t,TYPE[t],US.t===t); }).join('')+'</select></label>'+
-      '<label><span class="vh">Tartiblash</span><select id="uniSo">'+[['nom',"Nomi bo'yicha"],['arzon','Arzonroq avval'],['talaba',"Ko'p talabali"],['imk',"Imkoniyatim bo'yicha"]].map(function(x){ return o(x[0],x[1],US.s===x[0]); }).join('')+'</select></label></div></div>';
+    var chips=[['','Barchasi'],['d','Davlat'],['p','Xususiy'],['x','Xorijiy']].map(function(c){ return '<button type="button" data-ut="'+c[0]+'" aria-pressed="'+(US.t===c[0])+'">'+tr(c[1])+'</button>'; }).join('');
+    return '<div class="uni-s" id="uniS"><label class="uni-q"><span class="vh">'+tr('Universitet nomi...')+'</span>'+sv(I.search)+'<input class="field" id="uniQ" type="search" autocomplete="off" placeholder="'+esc(tr('Universitet nomi...'))+'" value="'+esc(US.q)+'"></label>'+
+      '<div class="uni-t" id="uniTy" role="group">'+chips+'</div>'+
+      '<div class="uni-f"><label><span class="vh">'+tr('Hudud')+'</span><select id="uniC">'+o('','Barcha hududlar',!US.r)+REGIONS.map(function(c){ return o(c,c,US.r===c); }).join('')+'</select></label>'+
+      '<label><span class="vh">'+tr('Tartiblash')+'</span><select id="uniSo">'+[['nom',"Nomi bo'yicha"],['arzon','Arzonroq avval'],['talaba',"Ko'p talabali"],['imk',"Imkoniyatim bo'yicha"]].map(function(x){ return o(x[0],x[1],US.s===x[0]); }).join('')+'</select></label></div></div>';
   }
   function uniCard(u){
     var mine=P.tg.indexOf(u.id)>-1;
-    return '<article class="card uni" data-uni="'+u.id+'">'+uLogo(u)+'<div style="min-width:0"><h3><span>'+esc(u.n)+'</span>'+(u.t==='d'?VB:'')+'</h3>'+
-      '<div class="loc">'+sv(I.pin)+'<span>'+esc(u.c)+'</span><span class="ty">'+tr(TYPE[u.t])+'</span></div><p class="ds">'+esc(u.ds)+'</p>'+
-      (mine?'<span class="mine">'+sv(I.target)+'<span>Maqsadim</span></span>':'')+'</div><button type="button" class="obtn" data-uni="'+u.id+'"><span>Batafsil</span>'+sv(I.arrowR)+'</button></article>';
+    return '<article class="card uni" data-uni="'+u.id+'" role="button" tabindex="0">'+uLogo(u)+'<div class="ui"><h3>'+esc(u.n)+'</h3>'+
+      '<div class="loc">'+sv(I.pin)+'<span>'+esc(u.c)+'</span><span class="ty t-'+u.t+'">'+tr(TYPE[u.t])+'</span>'+(mine?'<span class="mine">'+sv(I.target)+'</span>':'')+'</div></div>'+sv(I.chev,'chv')+'</article>';
   }
   function uniList(){
     var q=norm(US.q);
-    var r=UNIS.filter(function(u){ return (!US.c||u.c===US.c)&&(!US.t||u.t===US.t)&&(!q||norm(u.n+' '+u.ab+' '+u.c).indexOf(q)>-1||norm(tr(u.n)).indexOf(q)>-1); });
-    if(US.s==='arzon') r.sort(function(a,b){ return a.pr[0]-b.pr[0]; });
-    else if(US.s==='talaba') r.sort(function(a,b){ return b.st-a.st; });
+    var r=UNIS.filter(function(u){ return (!US.r||u.r===US.r)&&(!US.t||u.t===US.t)&&(!q||norm(u.n+' '+u.ab+' '+u.c).indexOf(q)>-1); });
+    function lo(a,b,f){ var x=f(a), y=f(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return x-y; }
+    if(US.s==='arzon') r.sort(function(a,b){ return lo(a,b,function(u){ return u.pr?u.pr[0]:null; }); });
+    else if(US.s==='talaba') r.sort(function(a,b){ return lo(b,a,function(u){ return u.st||null; })*(-1); });
     else if(US.s==='imk') r.sort(function(a,b){ return (chanceOf(b).pct||0)-(chanceOf(a).pct||0); });
-    else r.sort(function(a,b){ return a.n.localeCompare(b.n); });
-    $('#uniList').innerHTML=r.length?r.map(uniCard).join(''):'<p class="card empty">Hech narsa topilmadi.</p>';
-    rtTr(r.map(function(u){return u.ds}).concat(r.map(function(u){return u.n})));
+    else r.sort(function(a,b){ return a.n.replace(/^[^A-Za-z]+/,'').localeCompare(b.n.replace(/^[^A-Za-z]+/,'')); });
+    var shown=r.slice(0,US.n);
+    $('#uniList').innerHTML=r.length?shown.map(uniCard).join('')+(r.length>US.n?'<button type="button" class="u-more" id="uniMore">'+tr("Yana ko'rsatish")+'</button>':''):'<p class="card empty">'+tr('Hech narsa topilmadi.')+'</p>';
   }
   function renderUnis(){
     var box=$('#uniBox'); if(!box) return;
-    if(!$('#uniS')){ box.innerHTML=uSearchCard()+'<div id="uniList"></div>'; }
+    if(!$('#uniS')||US.lang!==lang){ US.lang=lang; box.innerHTML=uSearchCard()+'<div id="uniList"></div>'; }
     uniList();
   }
-  document.addEventListener('input',function(e){ if(e.target.id==='uniQ'){ US.q=e.target.value; uniList(); } });
-  document.addEventListener('change',function(e){ var id=e.target.id; if(id==='uniC'){ US.c=e.target.value; uniList(); } else if(id==='uniT'){ US.t=e.target.value; uniList(); } else if(id==='uniSo'){ US.s=e.target.value; uniList(); } });
+  document.addEventListener('input',function(e){ if(e.target.id==='uniQ'){ US.q=e.target.value; US.n=30; uniList(); } });
+  document.addEventListener('change',function(e){ var id=e.target.id; if(id==='uniC'){ US.r=e.target.value; US.n=30; uniList(); } else if(id==='uniSo'){ US.s=e.target.value; uniList(); } });
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-ut]'); if(t){ US.t=t.getAttribute('data-ut'); US.n=30; $$('#uniTy button').forEach(function(b){ b.setAttribute('aria-pressed',String(b===t)); }); uniList(); return; }
+    if(e.target.closest('#uniMore')){ US.n+=30; uniList(); }
+  });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('uni')){ e.preventDefault(); e.target.click(); } });
 
   /* university detail sheet + portfolio form (inside main.content so the auto-translation reaches them) */
   var mc=$('main.content');
@@ -4844,36 +4832,54 @@ Ha|Да|Yes|Иә`;
     '<div class="adm-btns"><button type="button" class="btn" id="pSave">Saqlash</button><button type="button" class="btn ghost" id="pCancel">Bekor qilish</button></div></div></div>'));
   var openUni='';
   function bar(b){
-    var w=b.v?clamp(b.v/b.max*100,2,100):0, n=clamp(b.need/b.max*100,0,100), ok=b.v>=b.need;
-    return '<div class="bar"><div class="l"><span>'+tr(b.l)+'</span><span><b>'+(b.v||'—')+'</b> / '+b.need+'+</span></div><div class="tr"><i class="'+(ok?'ok':'')+'" style="width:'+w+'%"></i><u style="left:'+n+'%"></u></div></div>';
+    var w=b.v?clamp(b.v/b.max*100,2,100):0, n=b.need?clamp(b.need/b.max*100,0,100):0, ok=b.need?b.v>=b.need:true;
+    return '<div class="bar"><div class="l"><span>'+tr(b.l)+'</span><span><b>'+(b.v||'—')+'</b>'+(b.need?' / '+b.need+'+':'')+'</span></div><div class="tr"><i class="'+(ok?'ok':'')+'" style="width:'+w+'%"></i>'+(b.need?'<u style="left:'+n+'%"></u>':'')+'</div></div>';
   }
   function uniDetail(id,showChance){
-    var u=uniById(id); if(!u) return; openUni=id;
-    var ch=chanceOf(u), mine=P.tg.indexOf(u.id)>-1;
-    var stats=[['Talabalar','≈ '+num(u.st)],['Tashkil etilgan',String(u.y)],["Yo'nalishlar",'≈ '+u.f],['Kontrakt (yiliga)',u.pr[0]+'–'+u.pr[1]+' <span>mln so\'m</span>'],["O'qish tili",'<span>'+esc(u.lg)+'</span>']];
-    if(u.pass){ stats.push(['O\'tish bali (kontrakt)','≈ '+u.pass+' / 189']); stats.push(['Grant bali','≈ '+u.grant+' / 189']); }
-    else{ if(u.ielts) stats.push(['Min. IELTS',u.ielts+'+']); if(u.sat) stats.push(['SAT',u.sat+'+']); else stats.push(['Kirish imtihoni','<span>Ha</span>']); }
+    var u=uniById(id); if(!u) return; openUni=id; stopChk();
+    var ch=chanceOf(u), mine=P.tg.indexOf(u.id)>-1, stats=[];
+    if(u.st) stats.push(['Talabalar','≈ '+num(u.st)]);
+    if(u.y) stats.push(['Tashkil etilgan',String(u.y)]);
+    if(u.pr) stats.push(['Kontrakt (yiliga)',(u.pr[0]===u.pr[1]?u.pr[0]:u.pr[0]+'–'+u.pr[1])+' <span>mln so\'m</span>']);
+    if(u.lg) stats.push(["O'qish tili",'<span>'+esc(tr(u.lg))+'</span>']);
+    if(u.ielts) stats.push(['Min. IELTS',u.ielts+'+']);
+    if(u.sat) stats.push(['SAT',u.sat+'+']);
     var chance=ch.pct===null?
       '<div class="chance" style="grid-template-columns:1fr"><div><b>Imkoniyatni bilish uchun portfoliongizni to\'ldiring</b><div class="adm-btns" style="margin-top:12px"><button type="button" class="btn small" data-port="1"><span>Portfolioni to\'ldirish</span></button></div></div></div>':
-      '<div class="chance" id="uniCh"><div class="ring" style="--p:'+ch.pct+'"><b>'+ch.pct+'%</b></div><div class="bars"><div style="font-weight:800"><span>Kirish ehtimoli (taxminiy)</span></div>'+
-      (ch.grant!==undefined?'<div class="bar"><div class="l"><span>Grant asosida</span><span><b>'+ch.grant+'%</b></span></div><div class="tr"><i class="ok" style="width:'+ch.grant+'%"></i></div></div>':'')+ch.bars.map(bar).join('')+'</div></div>';
+      '<div class="chance" id="uniCh"><div class="ring" style="--p:'+ch.pct+'"><b>'+ch.pct+'%</b></div><div class="bars"><div class="cap"><span>Kirish ehtimoli (taxminiy)</span></div>'+
+      (ch.grant!==undefined?'<div class="bar"><div class="l"><span>Grant asosida</span><span><b>'+ch.grant+'%</b></span></div><div class="tr"><i class="ok" style="width:'+ch.grant+'%"></i></div></div>':'')+ch.bars.map(bar).join('')+'</div></div><p class="ud-note">'+tr('Taxminiy hisob, rasmiy o\'tish bali emas.')+'</p>';
     $('#uniHT').textContent=u.ab;
-    $('#uniBody').innerHTML='<div class="ud-top">'+uLogo(u)+'<div style="min-width:0"><h2><span>'+esc(u.n)+'</span>'+(u.t==='d'?VB:'')+'</h2><div class="ud-tags"><span>'+tr(TYPE[u.t])+'</span><span>'+esc(u.c)+'</span></div></div></div>'+
-      '<p>'+esc(u.ds)+'</p><div class="ud-stats">'+stats.map(function(s){ return '<div class="ud-stat"><small>'+tr(s[0])+'</small><b>'+s[1]+'</b></div>'; }).join('')+'</div>'+
+    $('#uniBody').innerHTML='<div class="ud-top">'+uLogo(u)+'<div style="min-width:0"><h2>'+esc(u.n)+(u.t==='d'?VB:'')+'</h2><div class="ud-tags"><span>'+tr(TYPE[u.t])+'</span><span>'+esc(u.c)+'</span></div></div></div>'+
+      '<p class="ud-ds">'+esc(u.ds)+'</p>'+(stats.length?'<div class="ud-stats">'+stats.map(function(s){ return '<div class="ud-stat"><small>'+tr(s[0])+'</small><b>'+s[1]+'</b></div>'; }).join('')+'</div>':'')+
       '<div class="ud-sec"><h3>'+sv(I.clip)+'<span>Kirish talablari</span></h3><ul class="ud-req">'+uReq(u).map(function(r){ return '<li>'+sv(I.check)+'<span>'+esc(r)+'</span></li>'; }).join('')+'</ul></div>'+
       '<div class="ud-sec" id="uniChS"'+(showChance?'':' hidden')+'><h3>'+sv(I.target)+'<span>Mening imkoniyatim</span></h3>'+chance+'</div>'+
       '<div class="ud-act">'+(showChance?'':'<button type="button" class="btn" id="uniChk">'+sv(I.bolt)+'<span>Imkoniyatni hisoblash</span></button>')+
       '<button type="button" class="obtn'+(mine?' on':'')+'" id="uniTg">'+sv(I.target)+'<span>'+(mine?'Maqsadim':'Maqsad qilish')+'</span></button></div>'+
-      '<p class="ud-note"><span>Ma\'lumotlar taxminiy. Aniq raqamlarni universitetning rasmiy saytidan tekshiring.</span> <a href="https://'+esc(u.web)+'" target="_blank" rel="noopener"><span>Rasmiy sayt</span>: '+esc(u.web)+'</a></p>';
+      '<p class="ud-note"><span>Ma\'lumotlar taxminiy. Aniq raqamlarni universitetning rasmiy saytidan tekshiring.</span>'+(u.web?' <a href="https://'+esc(u.web)+'" target="_blank" rel="noopener"><span>Rasmiy sayt</span>: '+esc(u.web)+'</a>':'')+'</p>';
     $('#uniModal').hidden=false; $('#uniModal .sheet').scrollTop=0;
-    rtTr([u.ds,u.n].concat(uReq(u)));
+    rtTr([u.ds].concat(uReq(u)));
     if(showChance&&ch.pct!==null) logAct('chk',u.ab);
   }
-  function closeUni(){ $('#uniModal').hidden=true; openUni=''; }
+  /* the chance result appears after a ~5 second analysis animation */
+  var chkT=null, chkI=null;
+  function stopChk(){ clearTimeout(chkT); clearInterval(chkI); chkT=chkI=null; }
+  function runChance(){
+    var id=openUni, u=uniById(id); if(!u) return;
+    if(chanceOf(u).pct===null){ uniDetail(id,true); return; }
+    stopChk();
+    var s=$('#uniChS'), b=$('#uniChk'); if(b) b.hidden=true;
+    var msgs=['Portfolio tahlil qilinmoqda...','Universitet talablari solishtirilmoqda...','Imkoniyat hisoblanmoqda...'], i=0;
+    s.hidden=false;
+    s.innerHTML='<h3>'+sv(I.target)+'<span>Mening imkoniyatim</span></h3><div class="chk-load" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><b id="chkMsg">'+tr(msgs[0])+'</b><div class="prg" aria-hidden="true"><i></i></div></div>';
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+    chkI=setInterval(function(){ i=Math.min(i+1,msgs.length-1); var m=$('#chkMsg'); if(m) m.textContent=tr(msgs[i]); },1700);
+    chkT=setTimeout(function(){ stopChk(); if(openUni===id&&!$('#uniModal').hidden){ uniDetail(id,true); var c=$('#uniChS'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); } },5000);
+  }
+  function closeUni(){ stopChk(); $('#uniModal').hidden=true; openUni=''; }
   $('#uniX').addEventListener('click',closeUni);
   $('#uniModal').addEventListener('click',function(e){
     if(e.target.id==='uniModal'){ closeUni(); return; }
-    if(e.target.closest('#uniChk')){ uniDetail(openUni,true); var s=$('#uniChS'); if(s) s.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if(e.target.closest('#uniChk')){ runChance(); return; }
     if(e.target.closest('#uniTg')){
       var u=uniById(openUni), i=P.tg.indexOf(openUni);
       if(i>-1){ P.tg.splice(i,1); logAct('untgt',u.ab); }
@@ -4883,8 +4889,8 @@ Ha|Да|Yes|Иә`;
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!$('#uniModal').hidden) closeUni(); if(!$('#portModal').hidden) $('#portModal').hidden=true; } });
   document.addEventListener('click',function(e){
-    var u=e.target.closest('[data-uni]'); if(u&&!e.target.closest('#uniModal')){ uniDetail(u.getAttribute('data-uni'),!!e.target.closest('.tgt')); return; }
-    if(e.target.closest('[data-port]')) openPort();
+    if(e.target.closest('[data-port]')){ openPort(); return; }
+    var u=e.target.closest('[data-uni]'); if(u&&!e.target.closest('#uniModal')) uniDetail(u.getAttribute('data-uni'),!!e.target.closest('.tgt'));
   });
   function openPort(){
     var m={pAvg:'avg',pDtm:'dtm',pIelts:'ielts',pSat:'sat',pOl:'ol',pCe:'ce',pQ:'q'}; Object.keys(m).forEach(function(k){ $('#'+k).value=P[m[k]]||''; });
@@ -4925,9 +4931,9 @@ Ha|Да|Yes|Иә`;
     var tg=P.tg.map(uniById).filter(Boolean), tgs;
     if(!tg.length) tgs='<div class="tgt empty"><div class="tx" style="border:0;padding:0"><div class="tt">Maqsad qilingan universitet yo\'q</div><p class="sub2" style="margin-top:6px">Universitetlar ro\'yxatidan tanlang va «Maqsad qilish» tugmasini bosing.</p><button type="button" class="obtn" data-qt="uni"><span>Universitetni tanlash</span>'+sv(I.arrowR)+'</button></div></div>';
     else tgs=tg.map(function(u){ var c=chanceOf(u);
-      return '<div class="tgt">'+uLogo(u)+'<div class="tx"><div class="tt"><span>'+esc(u.n)+'</span> <span class="tbadge">Maqsad</span></div>'+
+      return '<div class="tgt" data-uni="'+u.id+'">'+uLogo(u)+'<div class="tx"><div class="tt"><span>'+esc(u.n)+'</span> <span class="tbadge">Maqsad</span></div>'+
         (c.pct===null?'<div class="pct">—</div><div class="sub2">Imkoniyatni bilish uchun portfoliongizni to\'ldiring</div><button type="button" class="obtn" data-port="1"><span>Portfolioni to\'ldirish</span>'+sv(I.arrowR)+'</button>':
-        '<div class="pct">'+c.pct+'%</div><div class="sub2">Kirish ehtimoli (taxminiy)</div><button type="button" class="obtn" data-uni="'+u.id+'"><span>Batafsil</span>'+sv(I.arrowR)+'</button>')+'</div></div>'; }).join('');
+        '<div class="pct">'+c.pct+'%</div><div class="sub2">Kirish ehtimoli (taxminiy)</div>')+'</div>'+sv(I.chev,'chv')+'</div>'; }).join('');
     var g=goalsOf(tg[0]), done=g.filter(function(x){return x[1]}).length, pc=Math.round(done/g.length*100);
     var road='<div class="card road pf-box" data-open="0"><div class="sec-h">'+sv(I.target,'c-blue')+'<h2>Universitet yo\'l xaritasi</h2><button type="button" class="smore" data-road="1"><span>Rejani ko\'rish</span>'+sv(I.arrowR)+'</button></div>'+
       '<div class="prog"><div class="tr"><i style="width:'+pc+'%"></i></div><b>'+pc+'%</b></div><p class="msg">'+sv(I.trend)+'<span>'+done+' / '+g.length+' asosiy maqsad bajarildi</span><span>•</span><span>Davom eting!</span></p>'+
@@ -5200,17 +5206,4 @@ Ha|Да|Yes|Иә`;
   setTimeout(hide,12000); // safety: never block the site if something fails to load
 })();
 </script>
-  <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/pwa-service-worker.js')
-      .then(function(registration) {
-        console.log('MySchool PWA activated!');
-      })
-      .catch(function(error) {
-        console.error('PWA registration failed:', error);
-      });
-  });
-}
-  </script>
 </html>
