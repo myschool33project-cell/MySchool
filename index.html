@@ -1483,6 +1483,17 @@ body[data-v="tashabbuslar"] .cfab:not([hidden]),body[data-v="asosiy"] .cfab:not(
 .ch-zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px}
 .ch-zoom img{max-width:100%;max-height:100%;border-radius:12px}
 body[data-v="sinf"] .fab{display:none!important}
+
+/* ---------- Round 8: chat full-screen, back button, big video, unread ---------- */
+body[data-v="sinf"] #tabs,body[data-v="sinf"] .cfab,body[data-v="sinf"] .fab{display:none!important}
+body[data-v="sinf"] .content{padding-bottom:12px}
+.chatv:not([hidden]){height:calc(100dvh - 150px)!important;min-height:340px}
+.ch-back{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}
+.ch-back .ic{width:20px;height:20px}
+.ch-vp{display:flex;align-items:center;gap:8px;width:230px;max-width:100%;height:120px;justify-content:center;border:0;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;margin:2px 0 4px;font-weight:700;font-size:13px}
+.ch-vp .ic{width:34px;height:34px;fill:currentColor}
+.ch-vp.ld{opacity:.5;pointer-events:none}
+.cfab.unread::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ff3b3b;border:2px solid var(--bg,#0a1230)}
 </style>
 
 
@@ -4817,7 +4828,8 @@ Yutuqlar|Достижения|Achievements|Жетістіктер`;
     send2:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
     clip2:'<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>',
     trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-    play:'<path d="m8 5 11 7-11 7z"/>'
+    play:'<path d="m8 5 11 7-11 7z"/>',
+    back:'<path d="M15 5l-7 7 7 7"/>'
   };
   var VB='<svg class="vb" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3d7dff" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3L2.6 15.8l1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path d="m8 12.2 2.7 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
@@ -5464,7 +5476,7 @@ Yutuqlar|Достижения|Achievements|Жетістіктер`;
   function chKey(){ var k=(normKlass(profile.klass)+'_'+normName(profile.school)).toLowerCase().replace(/[^a-z0-9Ѐ-ӿ]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60); return k||'sinf'; }
   function chGate(){ return GUEST||isAdmin; }
   var CH={key:'',last:'',ids:{},tick:0,timer:0,busy:0,lastSend:0,err:''};
-  var chView=el('<section class="view chatv" data-view="sinf" hidden><div class="ch-head">'+sv(I.chat,'c-blue')+'<div><b id="chT"></b><small id="chS"></small></div>'+sv(I.lock,'ch-lk')+'</div><div class="ch-list" id="chList" aria-live="polite"></div>'+
+  var chView=el('<section class="view chatv" data-view="sinf" hidden><div class="ch-head"><button type="button" class="ch-back" id="chBack" aria-label="Orqaga">'+sv(I.back)+'</button><div><b id="chT"></b><small id="chS"></small></div>'+sv(I.lock,'ch-lk')+'</div><div class="ch-list" id="chList" aria-live="polite"></div>'+
     '<div class="ch-emo" id="chEmo" hidden></div><form class="ch-bar" id="chForm" autocomplete="off"><button type="button" class="ch-b" id="chE" aria-label="Emoji">'+sv(I.smile)+'</button><button type="button" class="ch-b" id="chA" aria-label="Rasm / video">'+sv(I.clip2)+'</button><input type="file" id="chF" accept="image/*,video/*" hidden>'+
     '<input class="field" id="chIn" maxlength="500" placeholder="Xabar..." aria-label="Xabar"><button type="submit" class="ch-b ch-send" id="chSend" aria-label="Yuborish">'+sv(I.send2)+'</button></form></section>');
   mc.appendChild(chView);
@@ -5476,12 +5488,14 @@ Yutuqlar|Достижения|Achievements|Жетістіктер`;
   $('#chA').addEventListener('click',function(){ $('#chF').click(); });
   function chTok(){ return ensureToken(); }
   function chUrl(t,path,q){ return FB.url+'/chats/'+encodeURIComponent(CH.key)+'/m'+(path||'')+'.json?auth='+encodeURIComponent(t)+(q||''); }
+  function chMUrl(t,id){ return FB.url+'/chatmedia/'+encodeURIComponent(CH.key)+'/'+id+'.json?auth='+encodeURIComponent(t); }
   function chTime(ts){ var d=new Date(ts||0); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
   function chNode(id,m){
     var mine=m.u&&m.u===portUid(), n=document.createElement('div'); n.className='ch-m'+(mine?' me':''); n.setAttribute('data-id',id);
     var body='';
     if(m.i) body+='<img class="ch-img" alt="" src="'+esc(m.i)+'">';
-    if(m.v) body+='<video class="ch-vid" controls preload="metadata" playsinline src="'+esc(m.v)+'"></video>';
+    if(m.v===1||m.v==='1') body+='<button type="button" class="ch-vp" data-vid="'+id+'">'+sv(I.play)+'<span>'+(m.sz?(m.sz/1048576).toFixed(1)+' MB':'')+'</span></button>';
+    else if(m.v) body+='<video class="ch-vid" controls preload="metadata" playsinline src="'+esc(m.v)+'"></video>';
     if(m.t) body+='<p>'+esc(m.t)+'</p>';
     n.innerHTML=(mine?'':'<button type="button" class="ch-av" data-pn="'+esc(m.n||'')+'" aria-label="'+esc(m.n||'')+'">'+avBox(m.n||'?',profile.klass,'')+'</button>')+
       '<div class="ch-bub">'+(mine?'':'<button type="button" class="ch-nm" data-pn="'+esc(m.n||'')+'">'+esc(m.n||'')+'</button>')+body+'<small>'+chTime(m.ts)+(mine?'<button type="button" class="ch-del" data-del="'+id+'" aria-label="O\'chirish">'+sv(I.trash)+'</button>':'')+'</small></div>';
@@ -5522,29 +5536,65 @@ Yutuqlar|Достижения|Achievements|Жетістіктер`;
       .catch(function(){ toast(tr("Yuborib bo'lmadi")); });
   }
   $('#chForm').addEventListener('submit',function(e){ e.preventDefault(); var i=$('#chIn'), v=i.value.trim(); if(!v) return; i.value=''; $('#chEmo').hidden=true; chSend({t:v.slice(0,500)}); });
+  var CHMAX=6000000;
+  function chSendVid(data,sz){
+    if(!FB.url||!portUid()){ toast(tr("Avval tizimga kiring")); return; }
+    toast(tr("Video yuborilmoqda..."));
+    var tk, id;
+    chTok().then(function(t){ tk=t; if(!t) throw 0; return fetch(chUrl(t),{method:'POST',body:JSON.stringify({u:portUid(),n:profile.name||'',ts:Date.now(),v:1,sz:sz})}); })
+      .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
+      .then(function(j){ id=j.name; return fetch(chMUrl(tk,id),{method:'PUT',body:JSON.stringify(data)}); })
+      .then(function(r){ if(!r.ok) throw r.status; return chPoll(false); })
+      .catch(function(){ toast(tr("Yuborib bo'lmadi")); if(id&&tk) fetch(chUrl(tk,'/'+id),{method:'DELETE'}); });
+  }
   function chImg(file){
     return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){ var s=Math.min(1,960/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.72)); }; im.onerror=rej; im.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); });
   }
   $('#chF').addEventListener('change',function(){
     var f=this.files&&this.files[0]; this.value=''; if(!f) return;
     if(/^image\//.test(f.type)){ chImg(f).then(function(d){ chSend({i:d}); },function(){ toast(tr("Rasmni o'qib bo'lmadi")); }); }
-    else if(/^video\//.test(f.type)){ if(f.size>1200000){ toast(tr("Video 1 MB dan oshmasin")); return; } var fr=new FileReader(); fr.onload=function(){ chSend({v:fr.result}); }; fr.readAsDataURL(f); }
+    else if(/^video\//.test(f.type)){ if(f.size>CHMAX){ toast(tr("Video 6 MB dan oshmasin")); return; } var fr=new FileReader(); fr.onload=function(){ chSendVid(fr.result,f.size); }; fr.readAsDataURL(f); }
     else toast(tr("Faqat rasm yoki video"));
   });
   $('#chList').addEventListener('click',function(e){
-    var d=e.target.closest('[data-del]'); if(d){ var id=d.getAttribute('data-del'); chTok().then(function(t){ return fetch(chUrl(t,'/'+id),{method:'DELETE'}); }).then(function(){ var n=CH.ids[id]; if(n&&n.parentNode) n.parentNode.removeChild(n); delete CH.ids[id]; }); return; }
+    var d=e.target.closest('[data-del]'); if(d){ var id=d.getAttribute('data-del'); chTok().then(function(t){ fetch(chMUrl(t,id),{method:'DELETE'}).catch(function(){}); return fetch(chUrl(t,'/'+id),{method:'DELETE'}); }).then(function(){ var n=CH.ids[id]; if(n&&n.parentNode) n.parentNode.removeChild(n); delete CH.ids[id]; }); return; }
+    var vp=e.target.closest('[data-vid]'); if(vp){ var vid=vp.getAttribute('data-vid'); vp.classList.add('ld'); chTok().then(function(t){ return fetch(chMUrl(t,vid)); }).then(function(r){ return r.json(); }).then(function(d){ if(!d) throw 0; var v=document.createElement('video'); v.className='ch-vid'; v.controls=true; v.autoplay=true; v.playsInline=true; v.src=d; vp.replaceWith(v); }).catch(function(){ vp.classList.remove('ld'); toast(tr("Yuborib bo'lmadi")); }); return; }
     var p=e.target.closest('[data-pn]'); if(p){ openPeople(p.getAttribute('data-pn'),profile.klass); return; }
     var im=e.target.closest('.ch-img'); if(im){ var z=el('<div class="ch-zoom"><img alt="" src="'+im.getAttribute('src')+'"></div>'); z.addEventListener('click',function(){ z.remove(); }); document.body.appendChild(z); }
   });
+  $('#chBack').addEventListener('click',function(){ go(CH.prev&&CH.prev!=='sinf'?CH.prev:'asosiy'); });
   var _validCh=valid; valid=function(id){ return id==='sinf'||_validCh(id); };
   var _showCh=show; show=function(id){
     if(id==='sinf'&&chGate()){ guestBlock(isAdmin?'admin':'idea'); id='tashabbuslar'; try{ location.hash='tashabbuslar'; }catch(e){} }
-    _showCh(id); var tbk=$('#topBack'); if(tbk) tbk.hidden=!(id==='goya'||id==='sinf');
-    cfab.hidden=chGate(); if(id==='sinf') chStart(); else chStop();
+    if(id==='sinf'&&curView!=='sinf') CH.prev=curView;
+    _showCh(id); var tbk=$('#topBack'); if(tbk) tbk.hidden=!(id==='goya');
+    cfab.hidden=chGate(); if(id==='sinf'){ chStart(); chSeen(CH.last); cfab.classList.remove('unread'); } else chStop();
   };
+  /* background check for new class messages + browser notifications for new posts */
+  function chSeenKey(){ return 'myschool-chseen-'+chKey(); }
+  function chSeen(k){ if(!k) return; try{ localStorage.setItem(chSeenKey(),k); }catch(e){} }
+  var CHBG={off:0};
+  function chNotify(title,body){ try{ if('Notification' in window&&Notification.permission==='granted'&&document.hidden){ new Notification(title,{body:body,icon:'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ff7a12"/><text x="32" y="43" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">MS</text></svg>')}); } }catch(e){} }
+  function chBg(){
+    if(CHBG.off||chGate()||!portUid()||!profile.klass||!FB.url||curView==='sinf') return;
+    var key=chKey(), sk=chSeenKey();
+    chTok().then(function(t){ if(!t) throw 0; return fetch(FB.url+'/chats/'+encodeURIComponent(key)+'/m.json?auth='+encodeURIComponent(t)+'&orderBy='+encodeURIComponent('"$key"')+'&limitToLast=1',{cache:'no-store'}); })
+      .then(function(r){ if(r.status===401||r.status===403){ CHBG.off=1; return null; } return r.ok?r.json():null; })
+      .then(function(d){ if(!d) return; var k=Object.keys(d)[0]; if(!k) return; var m=d[k], seen=''; try{ seen=localStorage.getItem(sk)||''; }catch(e){}
+        if(!seen){ chSeen(k); return; } if(k<=seen) return; chSeen(k);
+        if(m.u&&m.u!==portUid()){ cfab.classList.add('unread'); var tx=m.t||(m.i?'📷':'🎬'); toast((m.n||'')+': '+tx); chNotify(profile.klass+' · '+(m.n||''),tx); } })
+      .catch(function(){});
+  }
+  setInterval(chBg,15000); setTimeout(chBg,6000);
+  cfab.addEventListener('click',function(){ try{ if('Notification' in window&&Notification.permission==='default') Notification.requestPermission(); }catch(e){} });
+  var _buildNotes=buildNotes, notedSeed=0, notedKey='myschool-noted';
+  buildNotes=function(){ _buildNotes.apply(this,arguments); try{ var done=[]; try{ done=JSON.parse(localStorage.getItem(notedKey))||[]; }catch(e){} var first=!done.length, fresh=NOTES.filter(function(n){ return done.indexOf(n.key)<0; });
+    if(fresh.length){ localStorage.setItem(notedKey,JSON.stringify(done.concat(fresh.map(function(n){return n.key})).slice(-120))); if(!first&&contentLoaded) fresh.slice(0,2).forEach(function(n){ chNotify('MySchool',n.txt); }); } }catch(e){} };
   D["Hozircha xabar yo'q. Birinchi bo'lib yozing!"]={ru:'Пока нет сообщений. Напишите первым!',en:'No messages yet. Be the first to write!',kk:'Әзірге хабар жоқ. Бірінші жазыңыз!'};
   D["Chat hali yoqilmagan. Admin Firebase qoidasini qo'shishi kerak."]={ru:'Чат ещё не включён. Админ должен добавить правило Firebase.',en:'Chat is not enabled yet. The admin must add the Firebase rule.',kk:'Чат әлі қосылмаған. Әкімші Firebase ережесін қосуы керек.'};
   D["Yuborib bo'lmadi"]={ru:'Не удалось отправить',en:"Couldn't send",kk:'Жіберу мүмкін болмады'};
+  D["Video 6 MB dan oshmasin"]={ru:'Видео не более 6 МБ',en:'Video must be under 6 MB',kk:'Бейне 6 МБ-тан аспауы керек'};
+  D["Video yuborilmoqda..."]={ru:'Отправка видео...',en:'Sending video...',kk:'Бейне жіберілуде...'};
   D["Video 1 MB dan oshmasin"]={ru:'Видео не более 1 МБ',en:'Video must be under 1 MB',kk:'Бейне 1 МБ-тан аспауы керек'};
   D["Faqat rasm yoki video"]={ru:'Только фото или видео',en:'Photos or videos only',kk:'Тек сурет немесе бейне'};
   D["Rasmni o'qib bo'lmadi"]={ru:'Не удалось прочитать фото',en:"Couldn't read the photo",kk:'Суретті оқу мүмкін болмады'};
