@@ -1362,6 +1362,127 @@ details.fcard>.adm{padding-top:2px;max-width:none}
 .idea-cnt{margin:-2px 0 2px}
 .arow.urow>div:first-child{flex:1 1 100%}
 .arow.urow .act{margin-left:auto}
+
+/* ---------- Round 6: profile type scale, one-line facts, icon-only edit/update, public profile sheet ---------- */
+.view:not(:has(.prof-card.editing)) #pfEditLbl{display:none}
+#pfEdit{width:40px;height:40px;padding:0!important;border-radius:50%;display:inline-grid;place-items:center}
+.view:has(.prof-card.editing) #pfEdit{width:auto;padding:0 16px!important;border-radius:999px;display:inline-flex;gap:6px}
+.smore.ibtn2{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,122,18,.7);display:inline-grid;place-items:center;color:var(--brand);flex:none}
+.smore.ibtn2 .ic{width:17px;height:17px}
+.smore.ibtn2:hover{background:var(--brand-soft)}
+.prof h2{font-size:clamp(18px,5vw,22px)!important}
+.pf-chips>span{font-size:12px;padding:4px 10px}
+.pf-quote{font-size:13px}
+.facts-h{font-size:13.5px}
+.fact small{font-size:11.5px}
+.fact b{font-size:14px}
+.fact [data-pf=phone],.fact [data-pf=email],.fact [data-pf=dob]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-box .sec-h{gap:10px}
+.pf-box .sec-h h2{font-size:clamp(15px,4.2vw,19px)!important}
+.pf-st b{font-size:clamp(16px,4.4vw,21px)}
+.pf-st small{font-size:clamp(10.5px,2.8vw,12px)}
+.pf-port .pf-st b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-port .pf-st small{font-size:12px;font-weight:700}
+.road .prog b{font-size:16px}
+.road .msg{font-size:13px;flex-wrap:wrap}
+.road li{font-size:13px}
+.tgt .tt{font-size:clamp(13.5px,3.6vw,16px)}
+.tgt .pct{font-size:clamp(34px,9vw,52px)}
+.tgt .sub2{font-size:13px}
+.acts li{font-size:13px}
+@media (max-width:480px){
+  .facts{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .fact{padding:8px 12px!important;gap:10px!important;border-radius:14px!important}
+  .fact .tile{width:30px!important;height:30px!important;border-radius:9px!important}
+  .fact .tile .ic{width:16px;height:16px}
+  .fact>div{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:nowrap}
+  .fact>div>.field{flex:1;min-width:0;max-width:62%}
+  .fact small{white-space:nowrap;flex:none}
+  .fact b{text-align:right;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-port{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pf-port .pf-st{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i b" "i s";justify-items:start;align-items:center;column-gap:10px;row-gap:0;padding:10px 12px;text-align:left}
+  .pf-port .pf-st .ic{grid-area:i;width:24px;height:24px}
+  .pf-port .pf-st b{grid-area:b;font-size:12px;color:var(--muted);font-weight:700}
+  .pf-port .pf-st small{grid-area:s;font-size:14px;color:var(--ink);font-weight:800}
+  .pf-stats{gap:8px}
+}
+.chk{display:flex!important;align-items:center;gap:10px;margin:10px 0;font-size:13px;font-weight:600;color:var(--ink)}
+.chk input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+/* people sheet */
+[data-view="reyting"] tbody tr:has(.clc) .nw,[data-view="reyting"] .pod2:not(:has(.cl)){cursor:pointer}
+[data-view="reyting"] tbody tr:has(.clc) .nw:hover span{color:var(--brand)}
+.pp-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
+.pp-top .avt.lg{width:76px;height:76px}
+.pp-top h2{font-size:19px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.pp-stats{padding:0;margin:0 0 12px}
+.pp-facts{display:grid;gap:6px;margin-bottom:12px}
+.pp-f{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--surface-2);min-width:0}
+.pp-f .ic{width:17px;height:17px;color:var(--blue);flex:none}
+.pp-f small{color:var(--muted);font-weight:700;font-size:11.5px;flex:none}
+.pp-f b,.pp-f a{margin-left:auto;font-weight:800;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);text-decoration:none}
+.pp-f a{color:var(--brand)}
+.pp-tg{display:grid;gap:8px}
+.pp-u{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:700;font-size:13.5px}
+.pp-u .ulogo{width:40px;height:40px;border-radius:10px}
+.pp-u .ulogo b{font-size:9px}
+.hint-box{font-size:13px}
+.pf-stats .pf-st small{font-size:10px;letter-spacing:-.1px;white-space:nowrap;overflow:visible;text-overflow:clip}
+
+/* ---------- Round 7: privacy switches + class chat ---------- */
+.pv-box{padding:12px 14px}
+.pv-box .sec-h{align-items:center;flex-wrap:nowrap}
+.pv-row{margin-left:auto;display:flex;gap:8px}
+.pvb{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:0;transition:.15s}
+.pvb .ic{width:18px;height:18px}
+.pvb.on{background:var(--brand-soft,rgba(255,122,18,.16));border-color:var(--brand);color:var(--brand)}
+.pvb:not(.on)::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;background:currentColor;transform:rotate(-40deg);border-radius:2px;opacity:.8}
+.pvd{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--surface,#0e1a3a);display:grid;place-items:center;border:1px solid var(--line)}
+.pvd .ic{width:10px;height:10px}
+.pvb.on .pvd{color:#2ecc71;border-color:#2ecc71}
+.pv-hint{margin:8px 2px 0;font-size:11.5px}
+@media (max-width:400px){.pv-box .sec-h h2{display:none}.pv-row{margin-left:0;width:100%;justify-content:space-between}}
+/* chat button */
+.cfab{display:none;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:26;width:56px;height:56px;border:0;border-radius:50%;background:var(--brand);color:#fff;place-items:center;padding:0;box-shadow:0 8px 22px rgba(255,122,18,.4)}
+.cfab .ic{width:27px;height:27px;stroke-width:2.1}
+.cfab:active{transform:scale(.94)}
+body[data-v="tashabbuslar"] .cfab:not([hidden]),body[data-v="asosiy"] .cfab:not([hidden]){display:grid}
+@media (min-width:880px){.cfab{bottom:96px}}
+/* chat page */
+.chatv:not([hidden]){display:flex;flex-direction:column;height:calc(100dvh - 270px);min-height:340px;gap:8px}
+.ch-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.ch-head .ic{width:22px;height:22px;flex:none}
+.ch-head div{min-width:0;flex:1}
+.ch-head b{display:block;font-size:15px}
+.ch-head small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-head .ch-lk{width:16px;height:16px;color:var(--muted)}
+.ch-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;overscroll-behavior:contain}
+.ch-empty{margin:auto;text-align:center;color:var(--muted);font-size:13px;display:grid;gap:8px;justify-items:center;max-width:260px}
+.ch-empty .ic{width:34px;height:34px}
+.ch-m{display:flex;gap:8px;align-items:flex-end;max-width:86%}
+.ch-m.me{align-self:flex-end;flex-direction:row-reverse}
+.ch-av{border:0;background:none;padding:0;flex:none;width:30px;height:30px}
+.ch-av .avt{width:30px;height:30px;font-size:11px}
+.ch-bub{min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 11px;color:var(--ink)}
+.ch-m.me .ch-bub{background:var(--brand);border-color:var(--brand);color:#fff;border-radius:16px 16px 4px 16px}
+.ch-bub p{margin:0;font-size:14px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
+.ch-nm{display:block;border:0;background:none;padding:0 0 2px;font-size:11.5px;font-weight:800;color:var(--brand);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-bub small{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:10px;opacity:.7;margin-top:2px}
+.ch-del{border:0;background:none;color:inherit;padding:0;display:inline-grid}
+.ch-del .ic{width:12px;height:12px}
+.ch-img,.ch-vid{display:block;max-width:100%;width:230px;max-height:260px;object-fit:cover;border-radius:12px;margin:2px 0 4px;background:#000}
+.ch-img{cursor:zoom-in}
+.ch-emo{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.ch-emo[hidden]{display:none}
+.ch-emo button{border:0;background:none;font-size:22px;padding:4px;border-radius:10px}
+.ch-emo button:active{background:var(--brand-soft,rgba(255,122,18,.2))}
+.ch-bar{display:flex;gap:6px;align-items:center}
+.ch-bar .field{flex:1;min-width:0;height:42px;border-radius:21px;padding:0 14px}
+.ch-b{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:0}
+.ch-b .ic{width:20px;height:20px}
+.ch-send{background:var(--brand);border-color:var(--brand);color:#fff}
+.ch-zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px}
+.ch-zoom img{max-width:100%;max-height:100%;border-radius:12px}
+body[data-v="sinf"] .fab{display:none!important}
 </style>
 
 
@@ -4648,7 +4769,18 @@ Klublar va kurslar|Клубы и курсы|Clubs & courses|Клубтар ме�
 Faollik|Активность|Activity|Белсенділік
 Qo'shilish|Вступить|Join|Қосылу
 Qatnashish|Участвовать|Participate|Қатысу
-Yozilish|Записаться|Enroll|Жазылу`;
+Yozilish|Записаться|Enroll|Жазылу
+Boshqa o'quvchilar ma'lumotlarimni ko'ra olsin|Другие ученики могут видеть мои данные|Other students can see my details|Басқа оқушылар менің деректерімді көре алсын
+Bu foydalanuvchi hali profilini ulashmagan.|Этот пользователь ещё не открыл свой профиль.|This user hasn't shared their profile yet.|Бұл пайдаланушы профилін әлі бөліспеген.
+Foydalanuvchi shaxsiy ma'lumotlarini yashirgan.|Пользователь скрыл личные данные.|This user keeps their details private.|Пайдаланушы жеке деректерін жасырған.
+Boshqalar profilini ko'rish uchun tizimga kiring.|Войдите, чтобы смотреть профили других.|Sign in to view other profiles.|Басқалардың профилін көру үшін жүйеге кіріңіз.
+Yuklanmoqda...|Загрузка...|Loading...|Жүктелуде...
+Maqsad universitetlar|Университеты-цели|Target universities|Мақсатты университеттер
+Maktab|Школа|School|Мектеп
+Sinf|Класс|Grade|Сынып
+Telefon raqami|Номер телефона|Phone number|Телефон нөмірі
+Tug'ilgan sana|Дата рождения|Date of birth|Туған күні
+Yutuqlar|Достижения|Achievements|Жетістіктер`;
   NEWT.split('\n').forEach(function(r){ var p=r.split('|'); if(p.length===4) D[p[0].trim()]={ru:p[1].trim(),en:p[2].trim(),kk:p[3].trim()}; });
 
   function sv(p,c){ return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
@@ -4676,7 +4808,16 @@ Yozilish|Записаться|Enroll|Жазылу`;
     globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     sort:'<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
     edit2:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
-    bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
+    bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1"/>',
+    chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',
+    smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+    send2:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+    clip2:'<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>',
+    trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    play:'<path d="m8 5 11 7-11 7z"/>'
   };
   var VB='<svg class="vb" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3d7dff" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3L2.6 15.8l1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path d="m8 12.2 2.7 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
@@ -4716,13 +4857,14 @@ Yozilish|Записаться|Enroll|Жазылу`;
 
   /* ================= Portfolio, targets, activity ================= */
   var PK='myschool-port';
-  var P={avg:'',dtm:'',sat:'',ielts:'',ol:'',ce:'',q:'',tg:[],act:[],ts:0};
+  var P={avg:'',dtm:'',sat:'',ielts:'',ol:'',ce:'',q:'',tg:[],act:[],ts:0,sh:1,pv:{ph:0,em:0,d:0,pt:1,tg:1}};
   try{ var p0=JSON.parse(localStorage.getItem(PK)||'null'); if(p0&&typeof p0==='object') for(var k0 in P){ if(k0 in p0) P[k0]=p0[k0]; } }catch(e){}
-  if(!Array.isArray(P.tg)) P.tg=[]; if(!Array.isArray(P.act)) P.act=[];
+  if(!P.pv||typeof P.pv!=='object') P.pv={}; P.pv=Object.assign({ph:0,em:0,d:0,pt:1,tg:1},P.pv); if(!Array.isArray(P.tg)) P.tg=[]; if(!Array.isArray(P.act)) P.act=[];
   function pv(k){ var v=parseFloat(P[k]); return isFinite(v)?v:0; }
   function portUid(){ try{ return localStorage.getItem('myschool-uid')||''; }catch(e){ return ''; } }
   function portSave(){
     P.ts=Date.now(); try{ localStorage.setItem(PK,JSON.stringify(P)); }catch(e){}
+    setTimeout(pubProfile,300);
     if(!FB.url||GUEST||isAdmin) return; var u=portUid(); if(!u) return;
     ensureToken().then(function(t){ if(!t) return; return fetch(FB.url+'/users/'+encodeURIComponent(u)+'/port.json?auth='+encodeURIComponent(t),{method:'PUT',body:JSON.stringify(P)}); }).catch(function(){});
   }
@@ -4905,15 +5047,21 @@ Yozilish|Записаться|Enroll|Жазылу`;
     return '<span class="stat '+a.status+'">'+tr(STAT[a.status]||STAT.pending)+'</span>';
   };
   /* ---------- text buttons for edit / delete / block / ... become small icon buttons (label stays as tooltip + screen-reader text) ---------- */
-  var IBW={"Tahrirlash":['edit',I.edit2],"O'chirish":['trash','<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'],"Bloklash":['block','<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>'],"Blokdan chiqarish":['unlock','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'],"Faollik":['act','<path d="M3 12h4l3-8 4 16 3-8h4"/>'],"CSV yuklab olish":['dl',I.dl]};
+  var IBW={"Tahrirlash":['edit',I.edit2],"O'chirish":['trash','<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'],"Bloklash":['block','<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>'],"Blokdan chiqarish":['unlock','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'],"Faollik":['act','<path d="M3 12h4l3-8 4 16 3-8h4"/>'],"CSV yuklab olish":['dl',I.dl],"Yangilash":['save','<path d="m5 12.5 4.5 4.5L19 7.5"/>'],"Rejani ko'rish":['road',I.arrowR]};
   var IBM=null;
-  function ibNorm(t){ return String(t||'').replace(/[\u2018\u2019\u02bb\u02bc`]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(); }
+  function ibNorm(t){ return String(t||'').replace(/[‘’ʻʼ`]/g,"'").replace(/\s+/g,' ').trim().toLowerCase(); }
   function iconize(){
     if(!IBM){ IBM={}; Object.keys(IBW).forEach(function(k){ [k].concat(['ru','en','kk'].map(function(l){ return D[k]&&D[k][l]; })).forEach(function(v){ if(v) IBM[ibNorm(v)]=k; }); }); }
-    $$('main.content button.pill, main.content button.btn, main.content button.link').forEach(function(b){
-      if(b.classList.contains('ibtn')||b.id==='pfEdit'||b.children.length) return;
-      var k=IBM[ibNorm(b.textContent)]; if(!k) return; var d=IBW[k], t=b.textContent.trim();
-      b.classList.add('ibtn','t-'+d[0]); b.setAttribute('aria-label',t); b.title=t; b.innerHTML=sv(d[1]);
+    $$('main.content .ibtn').forEach(function(b){ if(!b.querySelector('svg')) b.className=b.className.replace(/\b(ibtn|t-(edit|trash|block|unlock|act|dl|save|road))\b/g,'').replace(/\s+/g,' ').trim(); });
+    $$('main.content button.pill, main.content button.btn, main.content button.link, main.content button.smore').forEach(function(b){
+      if(b.classList.contains('ibtn')||b.classList.contains('ibtn2')||b.id==='pfEdit') return;
+      if(!b.children.length){
+        var k=IBM[ibNorm(b.textContent)]; if(!k) return; var d=IBW[k], t=b.textContent.trim();
+        b.classList.add('ibtn','t-'+d[0]); b.setAttribute('aria-label',t); b.title=t; b.innerHTML=sv(d[1]); return;
+      }
+      var leaf=[].filter.call(b.querySelectorAll('span'),function(x){ return !x.children.length&&x.textContent.trim(); })[0]; if(!leaf) return;
+      var k2=IBM[ibNorm(leaf.textContent)]; if(!k2) return;
+      leaf.classList.add('vh'); b.classList.add('ibtn2','t-'+IBW[k2][0]); b.setAttribute('aria-label',leaf.textContent.trim()); b.title=leaf.textContent.trim();
     });
   }
   var ibQ=0; function ibSched(){ if(ibQ) return; ibQ=requestAnimationFrame(function(){ ibQ=0; iconize(); }); }
@@ -5117,7 +5265,7 @@ Yozilish|Записаться|Enroll|Жазылу`;
     var f=$('#pfCard .facts'); if(f) f.insertAdjacentHTML('beforebegin','<p class="facts-h">Shaxsiy ma\'lumotlar</p>');
     $('#pfCard').insertAdjacentHTML('afterend','<div id="pfMore"></div>');
     $('#pfGear').addEventListener('click',function(){ $('#pfEdit').click(); });
-    $('#pfMore').addEventListener('click',function(e){ var r=e.target.closest('[data-road]'); if(r){ var c=r.closest('.road'); c.setAttribute('data-open',c.getAttribute('data-open')==='1'?'0':'1'); } });
+    $('#pfMore').addEventListener('click',function(e){ var pb=e.target.closest('[data-pv]'); if(pb){ var k=pb.getAttribute('data-pv'); P.pv[k]=P.pv[k]?0:1; portSave(); drawProfile(); return; } var r=e.target.closest('[data-road]'); if(r){ var c=r.closest('.road'); c.setAttribute('data-open',c.getAttribute('data-open')==='1'?'0':'1'); } });
   })();
   function stat(icn,cls,v,l){ return '<div class="pf-st">'+sv(icn,cls)+'<b>'+v+'</b><small>'+l+'</small></div>'; }
   function drawProfile(){
@@ -5129,6 +5277,9 @@ Yozilish|Записаться|Enroll|Жазылу`;
       stat('<path d="M6 20V11M12 20V5M18 20v-6"/>','c-blue',P.dtm||'—','DTM ball')+stat(I.globe,'c-cyan',P.ielts||'—','IELTS');
     var port='<div class="card pf-box"><div class="sec-h">'+sv(I.brief,'c-blue')+'<h2>Mening portfoliom</h2><button type="button" class="smore" data-port="1"><span>Tahrirlash</span>'+ic('edit')+'</button></div><div class="pf-port">'+
       stat(I.doc,'c-blue','SAT',P.sat||'—')+stat(I.head,'c-cyan','IELTS',P.ielts||'—')+stat(ICONS.trophy,'c-gold','Olimpiadalar',pv('ol')+' sovrin')+stat(I.cert,'c-blue','Sertifikatlar',pv('ce')+' ta')+'</div></div>';
+    var pvs=[['ph','phone','Telefon raqami'],['em','mail','Email'],['d','calendar',"Tug'ilgan sana"],['pt','trophy','Portfolio'],['tg','target','Maqsad universitetlar']];
+    var priv='<div class="card pf-box pv-box"><div class="sec-h">'+sv(I.lock,'c-blue')+'<h2>Maxfiylik</h2><div class="pv-row">'+pvs.map(function(r){ var on=!!P.pv[r[0]], ico=I[r[1]]?sv(I[r[1]]):ic(r[1]);
+      return '<button type="button" class="pvb'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" data-pv="'+r[0]+'" aria-label="'+tr(r[2])+'" title="'+tr(r[2])+'">'+ico+'<i class="pvd">'+sv(on?I.eye:I.eyeoff)+'</i></button>'; }).join('')+'</div></div><p class="hint pv-hint">'+tr("Rasm va ism doim ko'rinadi. Yoqilgan belgilar boshqa o'quvchilarga ham ko'rinadi.")+'</p></div>';
     var tg=P.tg.map(uniById).filter(Boolean), tgs;
     if(!tg.length) tgs='<div class="tgt empty"><div class="tx" style="border:0;padding:0"><div class="tt">Maqsad qilingan universitet yo\'q</div><p class="sub2" style="margin-top:6px">Universitetlar ro\'yxatidan tanlang va «Maqsad qilish» tugmasini bosing.</p><button type="button" class="obtn" data-qt="uni"><span>Universitetni tanlash</span>'+sv(I.arrowR)+'</button></div></div>';
     else tgs=tg.map(function(u){ var c=chanceOf(u);
@@ -5141,9 +5292,73 @@ Yozilish|Записаться|Enroll|Жазылу`;
       '<ul>'+g.map(function(x){ return '<li class="'+(x[1]?'ok':'')+'">'+sv(x[1]?I.check:I.circle)+'<span>'+x[0]+'</span>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</li>'; }).join('')+'</ul></div>';
     var acts=P.act.slice(0,4), act='<div class="card pf-box"><div class="sec-h">'+sv(I.bolt,'c-gold')+'<h2>So\'nggi faollik</h2></div>'+(acts.length?'<ul class="acts">'+acts.map(function(a){ var d=ACT[a.k]||ACT.port;
       return '<li><span class="dot2"></span>'+sv(I[d[1]]||ICONS[d[1]]||I.check,d[2])+'<span class="t">'+d[0]+(a.x?': '+esc(a.x):'')+'</span><small>'+ago(a.t)+'</small></li>'; }).join('')+'</ul>':'<p class="hint">Hozircha faollik yo\'q.</p>')+'</div>';
-    more.innerHTML=port+tgs+road+act;
+    more.innerHTML=priv+port+tgs+road+act;
   }
   var _fillProfile=fillProfile; fillProfile=function(){ _fillProfile(); drawProfile(); };
+
+  /* ---------- Public profiles: every signed-in user can open another user's profile (/profiles/<uid> in Firebase) ---------- */
+  var pubLast='';
+  function pubProfile(){
+    if(!FB.url||GUEST||isAdmin) return; var u=portUid(); if(!u||!profile) return;
+    var pv=P.pv||{}, rec={n:profile.name||'',k:profile.klass||'',s:profile.school||'',ck:chKey(),sh:1};
+    if(pv.d) rec.d=profile.dob||''; if(pv.ph) rec.ph=profile.phone||''; if(pv.em) rec.em=profile.email||'';
+    if(pv.pt) rec.pt={avg:P.avg,dtm:P.dtm,sat:P.sat,ielts:P.ielts,ol:P.ol,ce:P.ce,q:P.q};
+    if(pv.tg) rec.tg=P.tg;
+    var h=JSON.stringify(rec); if(h===pubLast) return; pubLast=h; rec.ts=Date.now();
+    ensureToken().then(function(t){ if(!t){ pubLast=''; return; }
+      return fetch(FB.url+'/profiles/'+encodeURIComponent(u)+'.json?auth='+encodeURIComponent(t),{method:'PUT',body:JSON.stringify(rec)}).then(function(r){ if(!r.ok){ pubLast=''; console.warn('MySchool: profile not published (HTTP '+r.status+'). Add the "profiles" rule in Firebase.'); } });
+    }).catch(function(){ pubLast=''; });
+  }
+  var _persistProfile=persistProfile; persistProfile=function(){ var r=_persistProfile.apply(this,arguments); setTimeout(pubProfile,400); return r; };
+  setTimeout(pubProfile,4000);
+  var PPL=null, pplT=0;
+  function pplLoad(){
+    if(PPL&&Date.now()-pplT<60000) return Promise.resolve(PPL);
+    if(!FB.url) return Promise.resolve(null);
+    return ensureToken().then(function(t){ if(!t) return null; return fetch(FB.url+'/profiles.json?auth='+encodeURIComponent(t),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }); })
+      .then(function(d){ if(d&&typeof d==='object'){ PPL=d; pplT=Date.now(); } return PPL; }).catch(function(){ return PPL; });
+  }
+  function pplFind(name,klass){
+    var n=normName(name), hit=null; if(!PPL) return null;
+    Object.keys(PPL).forEach(function(k){ var x=PPL[k]; if(hit||!x||normName(x.n)!==n) return; if(klass?sameCls(x.k,klass):true) hit=x; });
+    return hit;
+  }
+  mc.appendChild(el('<div class="modal" id="pplModal" hidden><div class="card sheet" role="dialog" aria-modal="true" aria-labelledby="pplHT"><div class="sh-h"><button type="button" class="icon-btn" id="pplX" aria-label="Yopish">'+sv(I.x)+'</button><b id="pplHT"></b></div><div class="sh-b" id="pplBody"></div></div></div>'));
+  function closePpl(){ $('#pplModal').hidden=true; }
+  $('#pplX').addEventListener('click',closePpl);
+  $('#pplModal').addEventListener('click',function(e){ if(e.target.id==='pplModal') closePpl(); });
+  function pplDraw(name,klass,x){
+    var pt=(x&&x.pt)||{}, chips='', body='', anyv=!!(x&&(x.pt||x.d||x.ph||x.em||(x.tg&&x.tg.length)));
+    var kk=(x&&x.k)||klass||'', ss=(x&&x.s)||'';
+    chips=(kk?'<span>'+esc(kk)+'</span>':'')+(ss?'<span>'+esc(ss)+'</span>':'');
+    body='<div class="pp-top">'+avBox(name,kk,'lg')+'<div><h2>'+esc(name)+'</h2><div class="pf-chips">'+chips+'</div>'+(pt.q?'<p class="pf-quote">“'+esc(pt.q)+'”</p>':'')+'</div></div>';
+    if(!x) body+='<p class="hint-box">'+tr('Bu foydalanuvchi hali profilini ulashmagan.')+'</p>';
+    else if(!anyv) body+='<p class="hint-box">'+tr("Foydalanuvchi shaxsiy ma'lumotlarini yashirgan.")+'</p>';
+    else{
+      if(x.pt){ var n=function(k){ var v=parseFloat(pt[k]); return isFinite(v)?v:0; };
+      body+='<div class="pf-stats pp-stats">'+stat(ICONS.trophy,'c-gold',n('ol')+n('ce'),'Yutuqlar')+stat('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor" stroke="none"/>','c-orange',pt.avg||'—',"O'rtacha baho")+
+        stat('<path d="M6 20V11M12 20V5M18 20v-6"/>','c-blue',pt.dtm||'—','DTM ball')+stat(I.globe,'c-cyan',pt.ielts||'—','IELTS')+'</div>'; }
+      var rows=[['building','Maktab',x.s],['calendar',"Tug'ilgan sana",x.d],['phone','Telefon raqami',x.ph,x.ph?'tel:'+String(x.ph).replace(/[^\d+]/g,''):''],['mail','Email',x.em,x.em?'mailto:'+x.em:'']].filter(function(r){ return r[2]; });
+      if(rows.length) body+='<div class="pp-facts">'+rows.map(function(r){ return '<div class="pp-f">'+ic(r[0])+'<small>'+tr(r[1])+'</small>'+(r[3]?'<a href="'+esc(r[3])+'">'+esc(r[2])+'</a>':'<b>'+esc(r[2])+'</b>')+'</div>'; }).join('')+'</div>';
+      var tg=normArr(x.tg).map(uniById).filter(Boolean);
+      if(tg.length) body+='<div class="ud-sec"><h3>'+sv(I.target)+'<span>Maqsad universitetlar</span></h3><div class="pp-tg">'+tg.map(function(u){ return '<button type="button" class="pp-u" data-uni="'+u.id+'">'+uLogo(u)+'<span>'+esc(u.n)+'</span></button>'; }).join('')+'</div></div>';
+    }
+    $('#pplBody').innerHTML=body;
+  }
+  function openPeople(name,klass){
+    if(!name) return;
+    if(!GUEST&&!isAdmin&&profile&&normName(profile.name)===normName(name)&&(!klass||sameCls(profile.klass,klass))){ go('profil'); return; }
+    $('#pplHT').textContent=name; $('#pplModal').hidden=false; $('#pplModal .sheet').scrollTop=0;
+    if(GUEST){ $('#pplBody').innerHTML='<div class="pp-top">'+avBox(name,klass,'lg')+'<div><h2>'+esc(name)+'</h2><div class="pf-chips">'+(klass?'<span>'+esc(klass)+'</span>':'')+'</div></div></div><p class="hint-box">'+tr("Boshqalar profilini ko'rish uchun tizimga kiring.")+'</p>'; return; }
+    $('#pplBody').innerHTML='<p class="hint">'+tr('Yuklanmoqda...')+'</p>';
+    pplLoad().then(function(){ if($('#pplModal').hidden||$('#pplHT').textContent!==name) return; pplDraw(name,klass,pplFind(name,klass)); });
+  }
+  document.addEventListener('click',function(e){
+    var r=e.target.closest('[data-view="reyting"] tbody tr:not(.gap) .nw'), p=e.target.closest('[data-view="reyting"] .pod2');
+    if(r){ var tr0=r.closest('tr'), c=tr0.querySelector('.clc'); if(c) openPeople(r.textContent.trim(),c.textContent.trim()); }
+    else if(p&&!p.querySelector('.avt .cl')){ var nm=p.querySelector('.nm2'); if(nm) openPeople(nm.textContent.trim(),''); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('#pplModal').hidden) closePpl(); });
 
   /* ---------- Admin: section tiles, folded form, list search, auto-translation ---------- */
   (function(){
@@ -5244,7 +5459,100 @@ Yozilish|Записаться|Enroll|Жазылу`;
       '<div class="adm-btns"><button type="button" class="btn" id="fqSave">'+(fe.id?'Yangilash':'Joylash')+'</button>'+(fe.id?'<button type="button" class="btn ghost" id="fqCancel">Bekor qilish</button>':'')+'<button type="button" class="btn ghost" id="fqReset">Standart savollarga qaytish</button></div></div></details>';
     $('#aList').innerHTML=form+faqItems().map(function(it){ return '<div class="card arow"><div><b>'+esc(it.t.uz[0])+'</b></div><div class="act"><button type="button" class="pill" data-fqe="'+esc(it.id)+'">Tahrirlash</button><button type="button" class="pill" data-fqd="'+esc(it.id)+'">O\'chirish</button></div></div>'; }).join('');
   };
-  })();
+  
+  /* ================= Class chat (one group per class, Firebase /chats/<classKey>/m) ================= */
+  function chKey(){ var k=(normKlass(profile.klass)+'_'+normName(profile.school)).toLowerCase().replace(/[^a-z0-9Ѐ-ӿ]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60); return k||'sinf'; }
+  function chGate(){ return GUEST||isAdmin; }
+  var CH={key:'',last:'',ids:{},tick:0,timer:0,busy:0,lastSend:0,err:''};
+  var chView=el('<section class="view chatv" data-view="sinf" hidden><div class="ch-head">'+sv(I.chat,'c-blue')+'<div><b id="chT"></b><small id="chS"></small></div>'+sv(I.lock,'ch-lk')+'</div><div class="ch-list" id="chList" aria-live="polite"></div>'+
+    '<div class="ch-emo" id="chEmo" hidden></div><form class="ch-bar" id="chForm" autocomplete="off"><button type="button" class="ch-b" id="chE" aria-label="Emoji">'+sv(I.smile)+'</button><button type="button" class="ch-b" id="chA" aria-label="Rasm / video">'+sv(I.clip2)+'</button><input type="file" id="chF" accept="image/*,video/*" hidden>'+
+    '<input class="field" id="chIn" maxlength="500" placeholder="Xabar..." aria-label="Xabar"><button type="submit" class="ch-b ch-send" id="chSend" aria-label="Yuborish">'+sv(I.send2)+'</button></form></section>');
+  mc.appendChild(chView);
+  var cfab=el('<button type="button" class="cfab" data-go="sinf" aria-label="Sinf chati" title="Sinf chati">'+sv(I.chat)+'</button>'); document.body.appendChild(cfab);
+  var EMO=['😀','😂','🥹','😍','😎','🤔','😭','😡','👍','👎','👏','🙏','🔥','💯','🎉','❤️','💙','⭐','📚','✏️','🏆','🎓','🥳','😴','🤝','💪','🙌','😅','🤩','😇','🫡','👀'];
+  $('#chEmo').innerHTML=EMO.map(function(e){ return '<button type="button" data-em="'+e+'">'+e+'</button>'; }).join('');
+  $('#chE').addEventListener('click',function(){ $('#chEmo').hidden=!$('#chEmo').hidden; });
+  $('#chEmo').addEventListener('click',function(e){ var b=e.target.closest('[data-em]'); if(!b) return; var i=$('#chIn'); i.value=(i.value+b.getAttribute('data-em')).slice(0,500); i.focus(); });
+  $('#chA').addEventListener('click',function(){ $('#chF').click(); });
+  function chTok(){ return ensureToken(); }
+  function chUrl(t,path,q){ return FB.url+'/chats/'+encodeURIComponent(CH.key)+'/m'+(path||'')+'.json?auth='+encodeURIComponent(t)+(q||''); }
+  function chTime(ts){ var d=new Date(ts||0); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function chNode(id,m){
+    var mine=m.u&&m.u===portUid(), n=document.createElement('div'); n.className='ch-m'+(mine?' me':''); n.setAttribute('data-id',id);
+    var body='';
+    if(m.i) body+='<img class="ch-img" alt="" src="'+esc(m.i)+'">';
+    if(m.v) body+='<video class="ch-vid" controls preload="metadata" playsinline src="'+esc(m.v)+'"></video>';
+    if(m.t) body+='<p>'+esc(m.t)+'</p>';
+    n.innerHTML=(mine?'':'<button type="button" class="ch-av" data-pn="'+esc(m.n||'')+'" aria-label="'+esc(m.n||'')+'">'+avBox(m.n||'?',profile.klass,'')+'</button>')+
+      '<div class="ch-bub">'+(mine?'':'<button type="button" class="ch-nm" data-pn="'+esc(m.n||'')+'">'+esc(m.n||'')+'</button>')+body+'<small>'+chTime(m.ts)+(mine?'<button type="button" class="ch-del" data-del="'+id+'" aria-label="O\'chirish">'+sv(I.trash)+'</button>':'')+'</small></div>';
+    return n;
+  }
+  function chApply(data,full){
+    var L=$('#chList'), near=L.scrollHeight-L.scrollTop-L.clientHeight<120, first=!CH.last, ids=data?Object.keys(data).sort():[];
+    if(full){ Object.keys(CH.ids).forEach(function(k){ if(!data||!data[k]){ var x=CH.ids[k]; if(x&&x.parentNode) x.parentNode.removeChild(x); delete CH.ids[k]; } }); }
+    var add=0; ids.forEach(function(k){ var m=data[k]; if(!m||CH.ids[k]||typeof m!=='object') return; var n=chNode(k,m); CH.ids[k]=n; L.appendChild(n); add++; });
+    if(ids.length&&ids[ids.length-1]>CH.last) CH.last=ids[ids.length-1];
+    var emp=L.querySelector('.ch-empty'); if(emp&&Object.keys(CH.ids).length) emp.remove();
+    if(!Object.keys(CH.ids).length&&!L.querySelector('.ch-empty')) L.innerHTML='<p class="ch-empty">'+sv(I.chat)+'<span>'+tr("Hozircha xabar yo'q. Birinchi bo'lib yozing!")+'</span></p>';
+    if(add&&(near||first)) L.scrollTop=L.scrollHeight;
+  }
+  function chPoll(full){
+    if(CH.busy||CH.err==='x') return; CH.busy=1;
+    return chTok().then(function(t){ if(!t) throw 0;
+      var q='&orderBy='+encodeURIComponent('"$key"')+(full||!CH.last?'&limitToLast=40':'&startAt='+encodeURIComponent('"'+CH.last+'"'));
+      return fetch(chUrl(t,'',q),{cache:'no-store'}); })
+    .then(function(r){ if(r.status===401||r.status===403){ CH.err='x'; chErr(); return null; } return r.ok?r.json():null; })
+    .then(function(d){ if(d===null&&!CH.last) { /* nothing yet */ } if(CH.err!=='x') chApply(d&&typeof d==='object'?d:{},!!(full||!CH.last)); })
+    .catch(function(){}).then(function(){ CH.busy=0; });
+  }
+  function chErr(){ clearInterval(CH.timer); $('#chList').innerHTML='<p class="ch-empty">'+sv(I.lock)+'<span>'+tr("Chat hali yoqilmagan. Admin Firebase qoidasini qo'shishi kerak.")+'</span></p>'; }
+  function chStart(){
+    var key=chKey(); if(CH.key!==key){ CH.key=key; CH.last=''; CH.ids={}; CH.err=''; $('#chList').innerHTML=''; }
+    $('#chT').textContent=profile.klass||''; $('#chS').textContent=profile.school||'';
+    CH.err=''; pubProfile(); setTimeout(function(){ chPoll(true); },600);
+    clearInterval(CH.timer); CH.tick=0; CH.timer=setInterval(function(){ if(document.hidden||curView!=='sinf') return; CH.tick++; chPoll(CH.tick%20===0); },3000);
+  }
+  function chStop(){ clearInterval(CH.timer); }
+  function chSend(m){
+    if(!FB.url||!portUid()){ toast(tr("Avval tizimga kiring")); return Promise.resolve(); }
+    if(Date.now()-CH.lastSend<700) return Promise.resolve(); CH.lastSend=Date.now();
+    m.u=portUid(); m.n=profile.name||''; m.ts=Date.now();
+    return chTok().then(function(t){ if(!t) throw 0; return fetch(chUrl(t),{method:'POST',body:JSON.stringify(m)}); })
+      .then(function(r){ if(!r.ok){ if(r.status===401||r.status===403){ CH.err='x'; chErr(); } else toast(tr("Yuborib bo'lmadi")); return; } return chPoll(false); })
+      .catch(function(){ toast(tr("Yuborib bo'lmadi")); });
+  }
+  $('#chForm').addEventListener('submit',function(e){ e.preventDefault(); var i=$('#chIn'), v=i.value.trim(); if(!v) return; i.value=''; $('#chEmo').hidden=true; chSend({t:v.slice(0,500)}); });
+  function chImg(file){
+    return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){ var s=Math.min(1,960/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.72)); }; im.onerror=rej; im.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); });
+  }
+  $('#chF').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; this.value=''; if(!f) return;
+    if(/^image\//.test(f.type)){ chImg(f).then(function(d){ chSend({i:d}); },function(){ toast(tr("Rasmni o'qib bo'lmadi")); }); }
+    else if(/^video\//.test(f.type)){ if(f.size>1200000){ toast(tr("Video 1 MB dan oshmasin")); return; } var fr=new FileReader(); fr.onload=function(){ chSend({v:fr.result}); }; fr.readAsDataURL(f); }
+    else toast(tr("Faqat rasm yoki video"));
+  });
+  $('#chList').addEventListener('click',function(e){
+    var d=e.target.closest('[data-del]'); if(d){ var id=d.getAttribute('data-del'); chTok().then(function(t){ return fetch(chUrl(t,'/'+id),{method:'DELETE'}); }).then(function(){ var n=CH.ids[id]; if(n&&n.parentNode) n.parentNode.removeChild(n); delete CH.ids[id]; }); return; }
+    var p=e.target.closest('[data-pn]'); if(p){ openPeople(p.getAttribute('data-pn'),profile.klass); return; }
+    var im=e.target.closest('.ch-img'); if(im){ var z=el('<div class="ch-zoom"><img alt="" src="'+im.getAttribute('src')+'"></div>'); z.addEventListener('click',function(){ z.remove(); }); document.body.appendChild(z); }
+  });
+  var _validCh=valid; valid=function(id){ return id==='sinf'||_validCh(id); };
+  var _showCh=show; show=function(id){
+    if(id==='sinf'&&chGate()){ guestBlock(isAdmin?'admin':'idea'); id='tashabbuslar'; try{ location.hash='tashabbuslar'; }catch(e){} }
+    _showCh(id); var tbk=$('#topBack'); if(tbk) tbk.hidden=!(id==='goya'||id==='sinf');
+    cfab.hidden=chGate(); if(id==='sinf') chStart(); else chStop();
+  };
+  D["Hozircha xabar yo'q. Birinchi bo'lib yozing!"]={ru:'Пока нет сообщений. Напишите первым!',en:'No messages yet. Be the first to write!',kk:'Әзірге хабар жоқ. Бірінші жазыңыз!'};
+  D["Chat hali yoqilmagan. Admin Firebase qoidasini qo'shishi kerak."]={ru:'Чат ещё не включён. Админ должен добавить правило Firebase.',en:'Chat is not enabled yet. The admin must add the Firebase rule.',kk:'Чат әлі қосылмаған. Әкімші Firebase ережесін қосуы керек.'};
+  D["Yuborib bo'lmadi"]={ru:'Не удалось отправить',en:"Couldn't send",kk:'Жіберу мүмкін болмады'};
+  D["Video 1 MB dan oshmasin"]={ru:'Видео не более 1 МБ',en:'Video must be under 1 MB',kk:'Бейне 1 МБ-тан аспауы керек'};
+  D["Faqat rasm yoki video"]={ru:'Только фото или видео',en:'Photos or videos only',kk:'Тек сурет немесе бейне'};
+  D["Rasmni o'qib bo'lmadi"]={ru:'Не удалось прочитать фото',en:"Couldn't read the photo",kk:'Суретті оқу мүмкін болмады'};
+  D["Avval tizimga kiring"]={ru:'Сначала войдите',en:'Please sign in first',kk:'Алдымен кіріңіз'};
+  D["Rasm va ism doim ko'rinadi. Yoqilgan belgilar boshqa o'quvchilarga ham ko'rinadi."]={ru:'Фото и имя видны всегда. Включённые значки видны другим ученикам.',en:'Photo and name are always visible. Switched-on icons are visible to other students.',kk:'Сурет пен аты әрдайым көрінеді. Қосулы белгілер басқа оқушыларға көрінеді.'};
+  D["Maxfiylik"]={ru:'Приватность',en:'Privacy',kk:'Құпиялылық'};
+  D["Foydalanuvchi shaxsiy ma'lumotlarini yashirgan."]=D["Foydalanuvchi shaxsiy ma'lumotlarini yashirgan."]||{ru:'Пользователь скрыл личные данные.',en:'This user keeps their details private.',kk:'Пайдаланушы жеке деректерін жасырған.'};
+})();
 
   /* ---------- Start ---------- */
   (function(){ if(GUEST||isAdmin) return; var nk=normKlass(profile.klass); if(nk!==profile.klass&&KLASS_LIST.indexOf(nk)>-1){ profile.klass=nk; persistProfile(); } })();
