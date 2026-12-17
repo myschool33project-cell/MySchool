@@ -1517,6 +1517,22 @@ body[data-v="sinf"] .content{padding-bottom:12px}
 @media (min-width:1300px){.view:not(.chatv){zoom:1.15}}
 @media (min-width:1700px){.view:not(.chatv){zoom:1.25}}
 
+/* ---------- sign-up wizard ---------- */
+#gate:has(#gInfo:not([hidden])){background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent) 0 0/130px 150px,radial-gradient(1px 1px at 90px 100px,#9fb6ff,transparent) 0 0/170px 190px,#06113a}
+#gate:has(#gInfo:not([hidden]))::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;background:linear-gradient(90deg,#ff6a00,#ffa336);clip-path:polygon(0 30%,15% 45%,35% 80%,55% 75%,75% 45%,90% 20%,100% 0,100% 100%,0 100%);pointer-events:none}
+#gate:has(#gInfo:not([hidden])) .g-side,#gate:has(#gInfo:not([hidden])) .g-acc,#gate:has(#gInfo:not([hidden])) .g-brand,#gate:has(#gInfo:not([hidden])) #gInfo>h2,#gate:has(#gInfo:not([hidden])) #gInfo>.g-sub{display:none}
+#gate:has(#gInfo:not([hidden])) .g-box{display:block;width:440px;min-height:0;background:#0b1a4d;border:1.5px solid #3558d6;box-shadow:0 0 30px rgba(53,88,214,.45);border-radius:30px;overflow:visible;position:relative;z-index:1}
+#gate:has(#gInfo:not([hidden])) .g-main{padding:24px 20px;--ink:#fff;--muted:#93aef5;--line:#33499a;--surface-2:#0b1a4d;color:#fff;color-scheme:dark}
+#gate:has(#gInfo:not([hidden])) .g-main input,#gate:has(#gInfo:not([hidden])) .g-main select{height:52px;border-radius:999px;padding:0 20px}
+.wz-top{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:12px}
+.wz-logo{width:74px;height:74px}.wz-logo img{width:100%!important;height:100%!important}
+#gate .wz-top h2{font-size:23px;margin:0}
+.wz-top p,.wz-top small{margin:0;color:var(--muted);font-weight:600}
+.wz-opt{display:block;width:100%;margin-top:8px;padding:12px;border-radius:999px;border:1px solid var(--line);background:none;color:#fff;font-weight:700}
+.wz-opt[aria-pressed="true"]{border-color:#ff7a12;background:rgba(255,122,18,.25)}
+.wz-list{max-height:220px;overflow:auto;display:grid;gap:6px;margin-top:6px}
+.wz-list .wz-opt{margin:0;border-radius:14px;text-align:left;font-size:13px}
+
 </style>
 
 
@@ -2056,7 +2072,9 @@ window.fmtPhone=function(d){ return '+998 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.
 
   function showStep(n){ $('#gStart').hidden=n!=='start'; $('#gInfo').hidden=n!=='info'; $('#gAdmin').hidden=n!=='admin'; }
   function getProf(uid){ try{ return JSON.parse(localStorage.getItem('myschool-prof-'+uid)); }catch(e){ return null; } }
+  var wiz=null;
   function fillInfo(u){
+    if(wiz) wiz.reset();
     var dn=(u.displayName||'').trim(), parts=dn?dn.split(/\s+/):[], em=u.email||'';
     $('#uName').value=parts[0]||''; $('#uSur').value=parts.slice(1).join(' ');
     ['#uSchool','#uKlass','#uDob','#uPhone'].forEach(function(k){ $(k).value=''; }); fillGateSelects();
@@ -2321,14 +2339,88 @@ window.fmtPhone=function(d){ return '+998 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.
     var u=cur, btn=$('#fInfo button[type=submit]'); btn.disabled=true; msg('gMsg2','');
     function fail(t){ btn.disabled=false; msg('gMsg2',t); }
     claimPhone(u,d.phone,null).then(function(st){
-      if(st==='dup'){ fail(S.dupphone); return; }
+      if(st==='dup'){ wiz.go(4); fail(S.dupphone); return; }
       return Promise.race([saveUser(u,p,true,false),new Promise(function(res){ setTimeout(function(){ res(false); },10000); })]).then(function(ok){
         if(!ok){ fail(S.regfail); return; }
         try{ localStorage.setItem('myschool-prof-'+u.uid,JSON.stringify(p)); localStorage.removeItem('myschool-uid'); }catch(e){}
-        btn.disabled=false; activate(u,p);
+        wiz.save(u).then(function(){ btn.disabled=false; activate(u,p); });
       });
     }).catch(function(){ fail(S.regfail); });
   });
+
+  /* ---- step-by-step sign-up ---- */
+  (function(){
+    function L(t){ var a=t.split('|'), i=['uz','ru','en','kk'].indexOf(root.lang); return a[i<0?0:i]; }
+    var T=["Ismingiz va familiyangiz|Имя и фамилия|Your name and surname|Аты-жөніңіз","Tug'ilgan sanangiz|Дата рождения|Your date of birth|Туған күніңіз","Maktabingiz|Ваша школа|Your school|Мектебіңіз","Sinfingiz|Ваш класс|Your class|Сыныбыңыз","Telefon raqamingiz|Номер телефона|Your phone number|Телефон нөміріңіз",
+      "Olimpiada va yutuqlar|Олимпиады и достижения|Competitions and achievements|Олимпиадалар мен жетістіктер","O'rtacha baho (GPA)|Средний балл (GPA)|Your GPA|Орташа баға (GPA)","DTM ball|Балл DTM|DTM score|DTM балы","IELTS balingiz|Балл IELTS|IELTS score|IELTS балы","SAT balingiz|Балл SAT|SAT score|SAT балы","Qaysi universitetda o'qimoqchisiz?|Где хотите учиться?|Which university do you want?|Қай университетте оқығыңыз келеді?","Maxfiylik|Приватность|Privacy|Құпиялық"];
+    var NUM={6:[['avg',1,5,'0.01']],7:[['dtm',0,189,'0.1']],8:[['ielts',0,9,'0.5']],9:[['sat',400,1600,'10']]};
+    var PV=[['ph',T[4]],['em','Email|Email|Email|Email'],['d',T[1]],['pt','Portfolio (natijalar)|Портфолио|Portfolio (results)|Портфолио'],['tg','Maqsad universitet|Целевой университет|Target university|Мақсат университет']];
+    var SKIP="O'tkazib yuborish|Пропустить|Skip|Өткізіп жіберу", NONE="Menda yo'q|У меня нет|I don't have any|Менде жоқ";
+    var form=$('#fInfo'), btn=$('#fInfo button[type=submit]'), n=0, D;
+    btn.removeAttribute('data-g');
+    function fresh(){ return {ol:'',ce:'',avg:'',dtm:'',ielts:'',sat:'',tg:[],und:0,pv:{ph:0,em:0,d:0,pt:1,tg:1}}; }
+    D=fresh();
+    var top=document.createElement('div'); top.className='wz-top'; form.parentNode.insertBefore(top,form);
+    var extra=document.createElement('div'); form.insertBefore(extra,btn);
+    var back=document.createElement('button'); back.type='button'; back.className='wz-opt'; back.style.border='0'; form.appendChild(back);
+    var fields=[[$('#uName').parentNode],[$('label[for=uDob]'),$('#uDob')],[$('#uSchool')],[$('#uKlass')],[$('#uPhone')]];
+    function opt(attr,label,on){ return '<button type="button" class="wz-opt" '+attr+' aria-pressed="'+!!on+'">'+esc(label)+'</button>'; }
+    function inp(k,lo,hi,st,ph){ return '<input type="number" inputmode="decimal" data-k="'+k+'" min="'+lo+'" max="'+hi+'" step="'+st+'" value="'+esc(D[k])+'" placeholder="'+esc(ph)+'">'; }
+    function unis(q){
+      q=q.toLowerCase(); var a=(window.__msUnis||[]).filter(function(u){ return (u.n+' '+(u.ab||'')+' '+(u.c||'')).toLowerCase().indexOf(q)>-1; }).slice(0,30);
+      $('#wzList').innerHTML=a.map(function(u){ return opt('data-u="'+esc(u.id)+'"',u.n,D.tg[0]===u.id); }).join('');
+    }
+    function draw(){
+      var logo=document.getElementById('logoMark2');
+      top.innerHTML='<span class="wz-logo">'+(logo?logo.innerHTML:'')+'</span><small>'+(n+1)+' / '+T.length+'</small><h2>'+esc(L(T[n]))+'</h2>';
+      fields.forEach(function(f,i){ f.forEach(function(e){ e.hidden=i!==n; }); });
+      var h='';
+      if(n===5) h=inp('ol',0,100,'1',L("Olimpiada sovrinlari soni|Число призовых мест|Olympiad and competition prizes|Жүлделер саны"))+inp('ce',0,100,'1',L("Sertifikatlar soni|Число сертификатов|Certificates|Сертификаттар саны"))+opt('data-skip',L(NONE));
+      else if(NUM[n]){ var f=NUM[n][0]; h=inp(f[0],f[1],f[2],f[3],f[1]+' – '+f[2])+opt('data-skip',L(SKIP)); }
+      else if(n===10) h='<input type="search" id="wzQ" placeholder="'+esc(L("Universitetni qidiring|Поиск университета|Search universities|Университетті іздеу"))+'"><div class="wz-list" id="wzList"></div>'+opt('data-und',L("Hali qaror qilmadim|Ещё не решил(а)|Undecided|Әлі шешпедім"),D.und);
+      else if(n===11) h='<p class="g-sub">'+esc(L("Ism va rasm doim ko'rinadi. Boshqalar nimani ko'rishini tanlang.|Имя и фото видны всегда. Выберите, что видят другие.|Name and photo are always visible. Choose what others see.|Аты мен сурет әрқашан көрінеді. Басқалар не көретінін таңдаңыз."))+'</p>'+PV.map(function(r){ var on=D.pv[r[0]]; return opt('data-p="'+r[0]+'"',L(r[1])+': '+L(on?"Ko'rinadi|Видно|Visible|Көрінеді":'Yashirin|Скрыто|Hidden|Жасырын'),on); }).join('');
+      extra.innerHTML=h; if(n===10) unis('');
+      btn.textContent=L(n===T.length-1?'Saytga kirish|Войти на сайт|Enter the site|Сайтқа кіру':'Davom etish|Продолжить|Continue|Жалғастыру')+' →';
+      back.textContent='← '+L('Orqaga qaytish|Назад|Go back|Артқа');
+    }
+    function go(i){ n=i; msg('gMsg2',''); draw(); gate.scrollTop=0; }
+    function check(){
+      if(n===0&&(!$('#uName').value.trim()||!$('#uSur').value.trim())) return S.fill;
+      if(n===1){ var d=new Date($('#uDob').value); if(!$('#uDob').value||d>new Date()||d.getFullYear()<1980) return S.baddob; }
+      if(n===2&&!$('#uSchool').value) return S.fill;
+      if(n===3&&!$('#uKlass').value) return S.fill;
+      if(n===4&&!window.uzPhone($('#uPhone').value)) return S.badphone;
+      var bad=$$('input[type=number]',extra).some(function(e){ return e.validity.badInput||(e.value!==''&&(+e.value<+e.min||+e.value>+e.max)); });
+      if(bad) return L("Qiymat noto'g'ri|Неверное значение|Invalid value|Қате мән");
+      if(NUM[n]&&D[NUM[n][0][0]]==='') return L("Qiymat kiriting yoki o'tkazib yuboring|Введите значение или пропустите|Enter a value or skip|Мән енгізіңіз немесе өткізіп жіберіңіз");
+      if(n===5&&D.ol===''&&D.ce==='') return L("Son kiriting yoki «Menda yo'q»ni bosing|Введите число или нажмите «У меня нет»|Enter a number or tap “I don't have any”|Сан енгізіңіз немесе «Менде жоқ» басыңыз");
+      if(n===10&&!D.tg.length&&!D.und) return L("Universitetni tanlang|Выберите университет|Pick a university|Университетті таңдаңыз");
+      return '';
+    }
+    gate.addEventListener('submit',function(e){
+      if(e.target!==form||n===T.length-1) return;
+      e.preventDefault(); e.stopPropagation(); var err=check(); if(err) msg('gMsg2',err); else go(n+1);
+    },true);
+    extra.addEventListener('input',function(e){ var k=e.target.getAttribute('data-k'); if(k) D[k]=e.target.value; if(e.target.id==='wzQ') unis(e.target.value); });
+    extra.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      if(b.hasAttribute('data-skip')){ if(n===5){ D.ol=D.ce=''; } else D[NUM[n][0][0]]=''; go(n+1); }
+      else if(b.hasAttribute('data-und')){ D.und=1; D.tg=[]; go(11); }
+      else if(b.hasAttribute('data-u')){ D.tg=[b.getAttribute('data-u')]; D.und=0; $$('.wz-opt',extra).forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); msg('gMsg2',''); }
+      else if(b.hasAttribute('data-p')){ var k=b.getAttribute('data-p'); D.pv[k]=D.pv[k]?0:1; draw(); }
+    });
+    back.addEventListener('click',function(){ if(n) go(n-1); else $('#gSwitch').click(); });
+    new MutationObserver(function(){ draw(); }).observe(root,{attributes:true,attributeFilter:['lang']});
+    draw(); window.addEventListener('load',draw);
+    wiz={ go:go, reset:function(){ D=fresh(); go(0); },
+      save:function(u){
+        var P={avg:D.avg,dtm:D.dtm,sat:D.sat,ielts:D.ielts,ol:D.ol,ce:D.ce,q:'',tg:D.tg,act:[],ts:Date.now(),sh:1,pv:D.pv};
+        try{ localStorage.setItem('myschool-port',JSON.stringify(P)); }catch(e){}
+        if(demo||!DBU||!fb||!fb.currentUser) return Promise.resolve();
+        var send=fb.currentUser.getIdToken().then(function(t){ return fetch(DBU+'/users/'+encodeURIComponent(u.uid)+'/port.json?auth='+t,{method:'PUT',body:JSON.stringify(P)}); }).catch(function(){});
+        return Promise.race([send,new Promise(function(r){ setTimeout(r,4000); })]);
+      } };
+  })();
 
   /* Sign out (user menu in the top bar and the profile page) */
   document.addEventListener('click',function(e){
@@ -4891,6 +4983,7 @@ Yutuqlar|Достижения|Achievements|Жетістіктер`;
   }
 
   /* ================= Portfolio, targets, activity ================= */
+  window.__msUnis=UNIS;
   var PK='myschool-port';
   var P={avg:'',dtm:'',sat:'',ielts:'',ol:'',ce:'',q:'',tg:[],act:[],ts:0,sh:1,pv:{ph:0,em:0,d:0,pt:1,tg:1}};
   try{ var p0=JSON.parse(localStorage.getItem(PK)||'null'); if(p0&&typeof p0==='object') for(var k0 in P){ if(k0 in p0) P[k0]=p0[k0]; } }catch(e){}
